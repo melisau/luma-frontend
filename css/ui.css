@@ -14,7 +14,7 @@
   --color-bg:var(--brand-background,#F8F5EF);
   --color-surface:var(--brand-surface,#FFFDFA);
   --color-text:var(--brand-ink,#242B27);
-  --color-text-muted:#5A6459; /* 5.9:1 on bg (was #646F65 ~5.0:1) */
+  --color-text-muted:#5A6459; /* 5.67:1 on bg (was #646F65 4.82:1) */
   --color-border:var(--brand-border,#E3E1D7);
   --color-border-strong:#8A9387; /* 3.1:1 for input outlines */
   --color-primary:var(--brand-primary,#25463B);
