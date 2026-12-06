@@ -273,6 +273,7 @@ window.LumaUpload = {
         statusBox.classList.add('hidden');
         successBox.textContent = `✓ ${resultMessage} Onaylandıktan sonra albümde görünecek.${guestUploadEntry ? ' Dilersen daha fazla ekleyebilirsin.' : ''}`;
         successBox.classList.remove('hidden');
+        window.LumaGallery?.forgetPhotos?.();
         await onComplete(result, uploaderName);
 
         // Keep only the photos that did not go, so the guest can simply press Gönder again.
