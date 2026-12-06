@@ -84,7 +84,21 @@ window.LumaGallery = {
     return path;
   },
 
-  async fetchPhotos(token = LumaConfig.getEventToken(), { admin = false } = {}) {
+  // Guests' photo list is shared for a few seconds, so opening the invitation asks once, not three times.
+  publicPhotosCache: new Map(),
+  forgetPhotos() { this.publicPhotosCache.clear(); },
+
+  fetchPhotos(token = LumaConfig.getEventToken(), { admin = false } = {}) {
+    if (admin || !token) return this.loadPhotos(token, { admin });
+    const cached = this.publicPhotosCache.get(token);
+    if (cached && Date.now() - cached.at < 3000) return cached.promise;
+    const promise = this.loadPhotos(token, { admin: false });
+    this.publicPhotosCache.set(token, { at: Date.now(), promise });
+    promise.catch(() => this.publicPhotosCache.delete(token));
+    return promise;
+  },
+
+  async loadPhotos(token, { admin = false } = {}) {
     if (!token) throw new Error('Önce bir etkinlik seçin veya yeni etkinlik oluşturun.');
     const url = admin ? LumaConfig.adminPhotosUrl(token) : LumaConfig.photosUrl(token);
     const headers = admin ? LumaConfig.adminAuthHeaders() : {};

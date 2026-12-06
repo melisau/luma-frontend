@@ -20,9 +20,11 @@
     const panel=document.createElement('section');panel.className='editor-panel visual-editor';
     panel.innerHTML=`<div class="editor-panel-head"><span>✧</span><div><h2>Sticker ve görsel katmanlar</h2><p>Davetiyenin üzerine eklenecek dekorları topluca yükleyin. Ayrıntıları istediğiniz görselde açın.</p></div></div>
       <div class="visual-upload-bar"><label class="visual-add">+ Sticker veya görsel ekle<input id="visualFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden></label><small>JPG, PNG veya WebP · Her biri en fazla 5 MB</small></div>
-      <details class="visual-preset-library"><summary>Hazır Halloween stickerları</summary><div>${Object.entries(this.stickerPresets).map(([key,label])=>`<button type="button" data-sticker="${key}"><img src="/assets/images/stickers/halloween-${key}.png" alt=""><span>${label}</span></button>`).join('')}</div></details>
+      <details class="visual-preset-library"><summary>Hazır Halloween stickerları</summary><div>${Object.entries(this.stickerPresets).map(([key,label])=>`<button type="button" data-sticker="${key}"><img data-src="/assets/images/stickers/halloween-${key}.png" alt="" decoding="async"><span>${label}</span></button>`).join('')}</div></details>
       <div id="visualLayerRows" class="visual-card-grid"></div>`;
     document.getElementById('coverDropzone').closest('.editor-panel').after(panel);
+    const library=panel.querySelector('.visual-preset-library');
+    library?.addEventListener('toggle',()=>{if(library.open)library.querySelectorAll('img[data-src]').forEach(img=>{img.src=img.dataset.src;img.removeAttribute('data-src')})});
     panel.querySelector('#visualFiles').onchange=e=>{this.addFiles(e.target.files,'decor');e.target.value=''};
     panel.querySelectorAll('[data-sticker]').forEach(button=>button.onclick=async()=>{button.disabled=true;try{await this.addSticker(button.dataset.sticker)}catch{toast('Sticker eklenemedi. Lütfen tekrar deneyin.')}finally{button.disabled=false}});
   };
