@@ -693,7 +693,7 @@ function hydrateEventUI(){
   if(!document.getElementById('qrView').classList.contains('hidden'))LumaQr.render();
 }
 function applyEventMeta(meta){
-  if(!meta)return;document.querySelector('.hero-copy h1').textContent=meta.name;document.querySelector('.hero-place').textContent=`${meta.venue} · ${meta.city}`.toLocaleUpperCase('tr-TR');const venueText=document.querySelector('.detail-grid article:nth-child(2) p');venueText.replaceChildren(document.createTextNode(meta.venue),document.createElement('br'),document.createTextNode(meta.city));const footer=document.querySelector('.invite-footer p'),footerDate=document.createElement('span');footerDate.id='footerDate';footer.replaceChildren(document.createTextNode(`${meta.name} · `),footerDate);
+  if(!meta)return;document.querySelector('.hero-copy h1').textContent=meta.name;document.querySelector('.hero-place').textContent=`${meta.venue} · ${meta.city}`.toLocaleUpperCase('tr-TR');const venueText=document.querySelector('.detail-grid article:nth-child(2) p');venueText.replaceChildren(document.createTextNode(meta.venue),document.createElement('br'),document.createTextNode(meta.city));const footer=document.querySelector('.invite-footer p'),footerDate=document.createElement('span');footerDate.id='footerDate';footer.replaceChildren(document.createTextNode(meta.name||''),footerDate);
 }
 function setupEventSwitcher(){const select=document.getElementById('eventSelect'),events=eventList();if(!select)return;if(!events.length){select.innerHTML='<option value="">Etkinlik yok</option>';return}select.innerHTML=events.map(item=>`<option value="${escapeHtml(item.id)}">${escapeHtml(item.name)}</option>`).join('');const activeId=currentEventId();select.value=events.some(item=>item.id===activeId)?activeId:events[0].id;select.disabled=Boolean(LumaConfig.publicEventToken());select.onchange=async()=>{const selected=events.find(item=>item.id===select.value);if(!selected||selected.id===currentEventId())return;select.disabled=true;try{await switchActiveEvent(selected.id)}finally{select.disabled=Boolean(LumaConfig.publicEventToken())}}}
 function contactList(){return window._lumaContacts||[]}
@@ -801,11 +801,12 @@ function applyInvitationContent(data){
   const footerName=document.getElementById('footerEventName');
   const footerDate=document.getElementById('footerDate');
   if(footerName){
-    footerName.textContent=names?`${names} · `:'';
+    footerName.textContent=names||'';
     footerName.classList.toggle('hidden',!names);
   }
-  if(footerDate&&isGuestDraft()&&!dateInput.value)footerDate.textContent='';
+  if(footerDate&&!hasEventDate())footerDate.textContent='';
   else if(footerDate&&!footerDate.textContent&&eventDate&&!Number.isNaN(eventDate.getTime()))footerDate.textContent=trDate(eventDate,{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('detailDate')?.closest('article')?.classList.toggle('hidden',!hasEventDate());
   LumaPresentation.apply(data.presentation||{});
 }
 function loadInvitationContentEditor(){
@@ -960,8 +961,23 @@ document.getElementById('inviteEditorForm').onsubmit=async e=>{
   }catch(err){toast(err?.message||'Davetiye ayarları kaydedilemedi.')}
   finally{if(button){button.disabled=false;button.textContent=originalLabel}}
 };
+// An event may not have a date yet: then nothing pretends the day has come.
+function hasEventDate(meta=currentEventMeta()){return Boolean((typeof dateInput!=='undefined'&&dateInput?.value)||LumaEventData.cache.invitation?.event_date||meta?.date)}
+function greetingFor(hour){return hour>=5&&hour<12?'Günaydın':hour>=12&&hour<18?'İyi günler':hour>=18&&hour<22?'İyi akşamlar':'İyi geceler'}
+function dashboardSummaryFor(dated,days,now=new Date(),date=null){
+  if(!dated)return 'Başlamak için etkinlik tarihini “Davetiye” bölümünden seçin.';
+  if(date&&date.toDateString()===now.toDateString())return 'Bugün büyük gün! Yanıtlar ve anılar burada toplanıyor.';
+  if(days>0)return `Etkinliğe ${days} gün kaldı. İşte bugünkü özet.`;
+  return 'Etkinlik geride kaldı; misafirlerinizin anıları burada toplanmaya devam ediyor.';
+}
+function renderDashboardHeading(dated,days,date){
+  const now=new Date(),today=document.getElementById('dashboardToday');if(!today)return;
+  today.textContent=trDate(now,{day:'numeric',month:'long',year:'numeric',weekday:'long'}).toLocaleUpperCase('tr-TR');
+  document.getElementById('dashboardGreeting').textContent=greetingFor(now.getHours());
+  document.getElementById('dashboardSummary').textContent=dashboardSummaryFor(dated,days,now,date);
+}
 function eventDateFor(meta){return LumaDates.parse(meta.date||LumaEventData.cache.invitation?.event_date||Date.now())}
-function tick(){const meta=currentEventMeta(),date=Number.isNaN(eventDate.getTime())?eventDateFor(meta):eventDate,countdown=countdownValues(date);document.getElementById('daysRemaining').textContent=countdown.diff?`${countdown.days} gün kaldı`:'Etkinlik tarihi geldi';document.getElementById('dashboardDateTime').textContent=`${meta.name||'Etkinlik'} · ${trDate(date,{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}`;document.getElementById('sidebarDaysRemaining').textContent=countdown.diff?`Etkinliğinize ${countdown.days} gün kaldı.`:'Etkinlik tarihi geldi.';document.querySelectorAll('.mini-countdown b').forEach((el,i)=>el.childNodes[0].nodeValue=countdown.nums[i]);document.querySelectorAll('#publicCountdown b').forEach((el,i)=>el.textContent=countdown.nums[i])}
+function tick(){const meta=currentEventMeta(),dated=hasEventDate(meta),date=Number.isNaN(eventDate.getTime())?eventDateFor(meta):eventDate,countdown=countdownValues(date);renderDashboardHeading(dated,countdown.diff?countdown.days:0,dated?date:null);if(!dated){document.getElementById('daysRemaining').textContent='Tarih henüz seçilmedi';document.getElementById('dashboardDateTime').textContent=`${meta.name||'Etkinlik'} · Tarihi “Davetiye” bölümünden seçebilirsiniz`;document.getElementById('sidebarDaysRemaining').textContent='Etkinlik tarihini seçin.';document.getElementById('dashboardDate').textContent='Tarih seçilmedi';document.querySelectorAll('.mini-countdown b').forEach(el=>el.childNodes[0].nodeValue='–');return}document.getElementById('daysRemaining').textContent=countdown.diff?`${countdown.days} gün kaldı`:'Etkinlik günü geldi';document.getElementById('dashboardDateTime').textContent=`${meta.name||'Etkinlik'} · ${trDate(date,{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}`;document.getElementById('sidebarDaysRemaining').textContent=countdown.diff?`Etkinliğinize ${countdown.days} gün kaldı.`:'Etkinlik günü geldi.';document.querySelectorAll('.mini-countdown b').forEach((el,i)=>el.childNodes[0].nodeValue=countdown.nums[i]);document.querySelectorAll('#publicCountdown b').forEach((el,i)=>el.textContent=countdown.nums[i])}
 function countdownValues(date){const diff=Math.max(0,date-new Date()),values=[Math.floor(diff/864e5),Math.floor(diff/36e5)%24,Math.floor(diff/6e4)%60,Math.floor(diff/1e3)%60];return {diff,days:values[0],nums:values.map(value=>String(value).padStart(2,'0'))}}
 LumaGallery.bindFavoriteFilter();
 LumaGallery.bindStatusFilters();
