@@ -28,11 +28,7 @@
   --text-xs:12px;--text-sm:13px;--text-md:14px;
 }
 
-/* ---- Readability: lift sub-12px panel text to 12px minimum ---- */
-.app .stat-card small,.stat-card small,.editor-field>span,.nav-label,.eyebrow{font-size:var(--text-xs)}
-.stat-card p,.panel-head p,.section-title p,.quick-card small,.editor-panel-head p,.opening-description{font-size:var(--text-sm);line-height:20px}
-.quick-card strong{font-size:var(--text-md)}
-.ghost-btn,.icon-btn,.text-btn,.create-btn,.submit-btn,.danger-outline{font-size:var(--text-xs)}
+/* ---- Muted text: AA contrast (sizes come from the readability pass in styles.css) ---- */
 .nav-label,.eyebrow,.editor-panel-head p,.panel-head p,.section-title p,.stat-card p,.quick-card small,.editor-field>span,.opening-description{color:var(--color-text-muted)}
 
 /* ---- Buttons ---- */
