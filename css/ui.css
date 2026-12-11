@@ -1,0 +1,89 @@
+/* Luma UI layer: shared design tokens + panel/editor primitives.
+   Loaded last in app.html. Never targets .invitation themes (guest designs stay untouched),
+   except focus/tap-target rules for guest action buttons. */
+:root{
+  /* spacing (8px grid) */
+  --space-1:4px;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:32px;--space-6:48px;--space-7:64px;
+  /* radius */
+  --radius-sm:4px;--radius-md:8px;--radius-lg:12px;--radius-xl:16px;--radius-full:999px;
+  /* elevation */
+  --shadow-sm:0 1px 2px rgba(36,43,39,.06),0 1px 3px rgba(36,43,39,.08);
+  --shadow-md:0 4px 12px rgba(36,43,39,.10);
+  --shadow-lg:0 16px 40px rgba(36,43,39,.18);
+  /* color roles (map onto brand.css) */
+  --color-bg:var(--brand-background,#F8F5EF);
+  --color-surface:var(--brand-surface,#FFFDFA);
+  --color-text:var(--brand-ink,#242B27);
+  --color-text-muted:#5A6459; /* 5.67:1 on bg (was #646F65 4.82:1) */
+  --color-border:var(--brand-border,#E3E1D7);
+  --color-border-strong:#8A9387; /* 3.1:1 for input outlines */
+  --color-primary:var(--brand-primary,#25463B);
+  --color-primary-hover:var(--brand-primary-hover,#1C382F);
+  --color-primary-contrast:#fff;
+  --color-danger:#A3393A;
+  --focus-ring:0 0 0 2px var(--color-bg),0 0 0 4px var(--color-primary);
+  /* motion */
+  --dur-fast:150ms;--dur-panel:220ms;--ease-out:cubic-bezier(.2,.8,.2,1);
+  /* type */
+  --text-xs:12px;--text-sm:13px;--text-md:14px;
+}
+
+/* ---- Muted text: AA contrast (sizes come from the readability pass in styles.css) ---- */
+.nav-label,.eyebrow,.editor-panel-head p,.panel-head p,.section-title p,.stat-card p,.quick-card small,.editor-field>span,.opening-description{color:var(--color-text-muted)}
+
+/* ---- Buttons ---- */
+.create-btn,.submit-btn,.ghost-btn,.icon-btn,.danger-outline{
+  min-height:40px;border-radius:var(--radius-md);
+  transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);
+}
+.icon-btn{min-width:40px}
+.create-btn:active,.submit-btn:active,.ghost-btn:active,.icon-btn:active{transform:translateY(1px)}
+.ghost-btn:hover,.icon-btn:hover{border-color:var(--color-border-strong)}
+.text-btn{min-height:32px}
+button:disabled,.create-btn:disabled,.submit-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+/* ---- Inputs ---- */
+.auth-card input,.editor-field input,.editor-field select,.editor-field textarea,.field input,.field select,.field textarea{
+  border-radius:var(--radius-md);border-color:var(--color-border);
+  transition:border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);
+}
+.auth-card input:hover,.editor-field input:hover,.editor-field select:hover,.editor-field textarea:hover,.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--color-border-strong)}
+.auth-card input:focus-visible,.editor-field input:focus-visible,.editor-field select:focus-visible,.editor-field textarea:focus-visible,.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:none;border-color:var(--color-primary);box-shadow:0 0 0 3px rgba(37,70,59,.22)}
+
+/* ---- Cards ---- */
+.panel,.stat-card,.quick-card,.editor-panel,.settings-card,.auth-card{border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+.quick-card{transition:box-shadow var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.quick-card:hover{box-shadow:var(--shadow-md)}
+.modal-card{border-radius:var(--radius-xl);box-shadow:var(--shadow-lg)}
+
+/* ---- Focus-visible everywhere in the panel ---- */
+:where(button,a,summary,[role="button"],[tabindex]:not([tabindex="-1"]),input[type="checkbox"],input[type="radio"],input[type="range"],input[type="color"]):focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.nav-item:focus-visible{outline-offset:-2px}
+
+/* ---- Empty states ---- */
+.empty-state,.manager-empty,.guest-empty{gap:var(--space-2);padding:var(--space-6) var(--space-4)}
+.empty-state p,.manager-empty p,.guest-empty p{color:var(--color-text-muted);max-width:44ch;line-height:22px}
+.empty-icon{border-radius:var(--radius-xl);margin-bottom:var(--space-3)}
+
+/* ---- Toast ---- */
+.toast{border-radius:var(--radius-md);box-shadow:var(--shadow-md)}
+
+/* ---- Mobile: tap targets >=44px, 8px-grid spacing ---- */
+@media (max-width:700px){
+  .create-btn,.submit-btn,.ghost-btn,.icon-btn,.danger-outline,.nav-item,.text-btn{min-height:44px}
+  .icon-btn{min-width:44px}
+  .auth-card input,.editor-field input,.editor-field select,.field input,.field select{min-height:44px;font-size:16px} /* 16px stops iOS zoom-on-focus */
+  .editor-field textarea,.field textarea{font-size:16px}
+  .stat-card p,.panel-head p,.section-title p,.quick-card small{font-size:var(--text-md);line-height:20px}
+}
+
+/* ---- Guest invitation: only accessibility helpers, no visual theme change ---- */
+.invitation :where(button,a):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (max-width:700px){
+  .invitation .memory-actions button,.invitation .rsvp-form button,.invitation .invite-actions button{min-height:44px}
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}

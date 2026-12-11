@@ -232,3 +232,5 @@ html.envelope-locked,html.envelope-locked body{overflow:hidden!important;overscr
 
 /* The " · " before the footer date shows only when there is a date. */
 #footerDate:not(:empty)::before{content:" · "}
+/* UI review (11 Dec): denser dashboard and looks on phones, a tappable step link. */
+@media(max-width:700px){.stats-grid{grid-template-columns:1fr 1fr;gap:10px}.stat-card{flex-direction:column;gap:8px;padding:14px;min-height:0}.stat-card strong{font-size:24px}}
