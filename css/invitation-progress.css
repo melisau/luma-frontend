@@ -13,3 +13,4 @@
 @media(max-width:1050px){.invitation-progress-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.invitation-progress{padding:16px}.invitation-progress-head{flex-direction:column;gap:10px}.invitation-progress-steps{grid-template-columns:1fr}.invitation-progress-step{gap:5px}.invitation-progress-step-top small{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.invitation-progress-track span{transition:none}}
+.invitation-progress-step button{min-height:44px;padding:10px 0;font-size:14px}

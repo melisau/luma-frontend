@@ -804,6 +804,9 @@ function applyInvitationContent(data){
     footerName.textContent=names||'';
     footerName.classList.toggle('hidden',!names);
   }
+  // The guest sees the couple's monogram in the corner, not the product name.
+  const monogram=inviteMonogram(data.names||(isGuestDraft()?'':meta.name)||'');
+  document.querySelectorAll('#invitation .invite-brand').forEach(el=>el.textContent=monogram||'Luma');
   if(footerDate&&!hasEventDate())footerDate.textContent='';
   else if(footerDate&&!footerDate.textContent&&eventDate&&!Number.isNaN(eventDate.getTime()))footerDate.textContent=trDate(eventDate,{day:'numeric',month:'long',year:'numeric'});
   document.getElementById('detailDate')?.closest('article')?.classList.toggle('hidden',!hasEventDate());
@@ -961,6 +964,12 @@ document.getElementById('inviteEditorForm').onsubmit=async e=>{
   }catch(err){toast(err?.message||'Davetiye ayarları kaydedilemedi.')}
   finally{if(button){button.disabled=false;button.textContent=originalLabel}}
 };
+function inviteMonogram(names){
+  const parts=String(names||'').split(/\s*(?:&|\+|,|\s(?:ve|and)\s)\s*/i).map(part=>part.trim()).filter(Boolean);
+  if(!parts.length)return '';
+  if(parts.length===1){const word=parts[0].split(/\s+/)[0];return word.length<=12?word:word[0].toLocaleUpperCase('tr-TR')}
+  return parts.slice(0,2).map(part=>part[0].toLocaleUpperCase('tr-TR')).join(' & ');
+}
 // An event may not have a date yet: then nothing pretends the day has come.
 function hasEventDate(meta=currentEventMeta()){return Boolean((typeof dateInput!=='undefined'&&dateInput?.value)||LumaEventData.cache.invitation?.event_date||meta?.date)}
 function greetingFor(hour){return hour>=5&&hour<12?'Günaydın':hour>=12&&hour<18?'İyi günler':hour>=18&&hour<22?'İyi akşamlar':'İyi geceler'}
