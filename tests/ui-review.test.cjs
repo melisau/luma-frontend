@@ -24,3 +24,9 @@ test('landing sample invitations use plain, natural copy',()=>{
  assert.doesNotMatch(i18n,/Müzik için gel, anılarla kal/);
  assert.match(i18n,/party: \{[^}]*message: 'Bu yaz akşamını birlikte kutlayalım\.'/);
 });
+test('the text above the envelope has its own colour, picked next to the envelope colour',()=>{
+ const p=read('js/presentation.js'),c=read('js/ceremony-opening.js');
+ assert.match(p,/data-presentation="opening_text_color"/);
+ assert.match(p,/getElementById\('envelope_color'\)\?\.closest\('\.editor-field'\)\?\.after\(openingText\.closest/);
+ assert.match(c,/opening_text_color[\s\S]*\.s1-stage"\)\.style\.color=textColor/);
+});
