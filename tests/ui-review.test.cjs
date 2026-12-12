@@ -19,3 +19,8 @@ test('phones get two stat cards and two looks per row, and a 44px step link',()=
  assert.match(read('css/looks.css'),/\.looks-panel \.look-grid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/);
  assert.match(read('css/invitation-progress.css'),/\.invitation-progress-step button\{min-height:44px/);
 });
+test('landing sample invitations use plain, natural copy',()=>{
+ const i18n=read('js/landing-i18n.js');
+ assert.doesNotMatch(i18n,/Müzik için gel, anılarla kal/);
+ assert.match(i18n,/party: \{[^}]*message: 'Bu yaz akşamını birlikte kutlayalım\.'/);
+});
