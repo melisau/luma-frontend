@@ -74,7 +74,7 @@ test('panel helper grays use one readable muted tone, photo overlays excluded', 
 });
 
 test('every page links the Luma favicon and the icon files exist', () => {
-  for (const file of ['index.html', 'app.html', 'slideshow.html', 'gizlilik.html', 'aydinlatma.html', 'kosullar.html']) {
+  for (const file of ['index.html', 'app.html', 'slideshow.html', 'gizlilik.html', 'aydinlatma.html', 'kosullar.html', '404.html']) {
     const html = read(file);
     assert.match(html, /<link rel="icon" href="\/assets\/icons\/favicon\.svg" type="image\/svg\+xml">/, file);
     assert.match(html, /<link rel="apple-touch-icon" href="\/assets\/icons\/apple-touch-icon\.png">/, file);
@@ -83,4 +83,11 @@ test('every page links the Luma favicon and the icon files exist', () => {
     assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'icons', icon)), icon);
   }
   assert.match(read('assets/icons/favicon.svg'), /fill="#25463b"/);
+});
+
+test('404 page is branded, not indexed, and links home', () => {
+  const html = read('404.html');
+  assert.match(html, /<meta name="robots" content="noindex" \/>/);
+  assert.match(html, /<a class="primary" href="\/">Ana sayfaya dön<\/a>/);
+  assert.doesNotMatch(html, /<script/);
 });
