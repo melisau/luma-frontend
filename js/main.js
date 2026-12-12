@@ -967,7 +967,7 @@ document.getElementById('inviteEditorForm').onsubmit=async e=>{
   finally{if(button){button.disabled=false;button.textContent=originalLabel}}
 };
 function inviteMonogram(names){
-  const parts=String(names||'').split(/\s*(?:&|\+|,|\s(?:ve|and)\s)\s*/i).map(part=>part.trim()).filter(Boolean);
+  const parts=String(names||'').split(/\s*(?:&|\+|,|\s(?:ve|ile|and)\s)\s*/i).map(part=>part.trim()).filter(Boolean);
   if(!parts.length)return '';
   if(parts.length===1){const word=parts[0].split(/\s+/)[0];return word.length<=12?word:word[0].toLocaleUpperCase('tr-TR')}
   return parts.slice(0,2).map(part=>part[0].toLocaleUpperCase('tr-TR')).join(' & ');
