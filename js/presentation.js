@@ -22,7 +22,7 @@ window.LumaPresentation={
     preset.onchange=()=>{if(preset.value==='custom'){radius.focus();return}radius.value=preset.value;this.preview()};
     radius.oninput=()=>this.preview();
     const handField=document.createElement('label');handField.className='editor-field';
-    handField.innerHTML='<span>KURDELEYİ AÇAN ELLER</span><select data-presentation="opening_hand"><option value="gloved">Klasik · Beyaz eldivenli</option><option value="witch">Halloween · Cadı elleri</option></select>';
+    handField.innerHTML='<span>KURDELEYİ AÇAN ELLER</span><select data-presentation="opening_hand"><option value="gloved">Klasik · Beyaz eldivenli</option><option value="witch" hidden>Cadı elleri (eski seçim)</option></select>';
     document.querySelector('.envelope-customization').appendChild(handField);
     handField.querySelector('select').oninput=()=>this.preview();
     document.getElementById('openingStyle').addEventListener('change',()=>this.preview());
