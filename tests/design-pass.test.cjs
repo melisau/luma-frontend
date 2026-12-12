@@ -54,3 +54,10 @@ test('login shows the invitation photo on wide screens only', () => {
   assert.match(css, /\.auth-visual\{display:none\}/);
   assert.match(css, /@media\(min-width:1050px\)\{[\s\S]*\.auth-visual\{display:block/);
 });
+
+test('editor checklist lives in the form column with short step copy', () => {
+  const progress = read('js/invitation-progress.js');
+  assert.match(progress, /document\.getElementById\('inviteEditorForm'\)\.prepend\(section\)/);
+  assert.doesNotMatch(progress, /bölümün sonundaki/);
+  assert.match(read('css/invitation-progress.css'), /#inviteEditorForm>\.invitation-progress\{grid-column:1\/-1/);
+});

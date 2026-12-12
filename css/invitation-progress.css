@@ -14,3 +14,10 @@
 @media(max-width:600px){.invitation-progress{padding:16px}.invitation-progress-head{flex-direction:column;gap:10px}.invitation-progress-steps{grid-template-columns:1fr}.invitation-progress-step{gap:5px}.invitation-progress-step-top small{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.invitation-progress-track span{transition:none}}
 .invitation-progress-step button{min-height:44px;padding:10px 0;font-size:14px}
+/* Editor first screen (12 Dec 2026): the checklist sits in the form column so the live preview
+   starts at the top, and the step cards are compact rows. */
+#inviteEditorForm>.invitation-progress{grid-column:1/-1;margin:0 0 8px;padding:16px 18px}
+.invitation-progress-track{margin:12px 0}
+.invitation-progress-step{padding:10px 12px;gap:4px}
+.invitation-progress-step p{line-height:1.45}
+.invitation-progress-note{margin:10px 0 0}

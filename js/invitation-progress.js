@@ -1,15 +1,15 @@
 /* Invitation checklist: saved progress comes from the event, never from browser storage. */
 window.LumaInvitationProgress={
   steps:[
-    {key:'appearance',title:'1. aşama · Zarf ve açılış',help:'Zarfı ve kurdeleli kapağı incele, bölümün sonundaki “Bu adımı tamamla” düğmesine bas ve davetiyeyi kaydet.',target:'.opening-style-panel'},
-    {key:'colors',title:'2. aşama · Davetiye renkleri',help:'Renkleri incele, bölümün sonundaki “Bu adımı tamamla” düğmesine bas ve davetiyeyi kaydet.',target:'.invitation-colors-panel'},
-    {key:'date',title:'Tarih ve saat',help:'Etkinlik tarihini ve saatini seç. Bu bilgi geri sayımda ve davetiyede görünür.',target:'#eventDateInput'},
-    {key:'details',title:'Temel bilgiler',help:'Etkinlik / ev sahibi adını ve mekân ya da şehir/konum alanlarından en az birini doldur.',target:'.content-editor-panel'}
+    {key:'appearance',title:'1. aşama · Zarf ve açılış',help:'Zarfı ve açılışı seç, beğenince onayla.',target:'.opening-style-panel'},
+    {key:'colors',title:'2. aşama · Davetiye renkleri',help:'Davetiye renklerini seç, beğenince onayla.',target:'.invitation-colors-panel'},
+    {key:'date',title:'Tarih ve saat',help:'Geri sayımda ve davetiyede görünür.',target:'#eventDateInput'},
+    {key:'details',title:'Temel bilgiler',help:'Ev sahibi adı ve mekân ya da şehir.',target:'.content-editor-panel'}
   ],
   init(){
     const section=document.createElement('section');section.className='invitation-progress';section.setAttribute('aria-labelledby','invitationProgressTitle');
-    section.innerHTML='<div class="invitation-progress-head"><div><h2 id="invitationProgressTitle">Davetiyeni adım adım hazırla</h2><p>Bu dört temel adımı tamamla. Müzik, sticker ve sergi fotoğrafları isteğe bağlıdır.</p></div><strong id="invitationProgressCount" aria-live="polite"></strong></div><div class="invitation-progress-track" role="progressbar" aria-label="Davetiye hazırlık ilerlemesi" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span></span></div><div id="invitationProgressSteps" class="invitation-progress-steps"></div><p class="invitation-progress-note">İlerleme, “Değişiklikleri Kaydet” düğmesine bastığında hesabında saklanır.</p>';
-    document.querySelector('#inviteEditorView .editor-heading').after(section);this.element=section;
+    section.innerHTML='<div class="invitation-progress-head"><div><h2 id="invitationProgressTitle">Davetiyeni adım adım hazırla</h2><p>Onaylanan adımlar kaydettiğinde tamamlanır. Müzik, sticker ve fotoğraflar isteğe bağlı.</p></div><strong id="invitationProgressCount" aria-live="polite"></strong></div><div class="invitation-progress-track" role="progressbar" aria-label="Davetiye hazırlık ilerlemesi" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span></span></div><div id="invitationProgressSteps" class="invitation-progress-steps"></div><p class="invitation-progress-note">İlerleme, “Değişiklikleri Kaydet” düğmesine bastığında hesabında saklanır.</p>';
+    document.getElementById('inviteEditorForm').prepend(section);this.element=section;
     const rows=section.querySelector('#invitationProgressSteps');
     for(const [index,step] of this.steps.entries()){
       const card=document.createElement('article');card.className='invitation-progress-step';card.dataset.step=step.key;
