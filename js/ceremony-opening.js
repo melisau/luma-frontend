@@ -39,6 +39,9 @@ window.LumaCeremony={
     layer.dataset.font=window.LumaPresentation?.current?.font||'classic';
     const backdropColor=window.LumaPresentation?.current?.opening_background_color;
     if(/^#[0-9a-f]{6}$/i.test(backdropColor||""))layer.querySelector(".s1-stage").style.background=backdropColor;
+    // Owner-chosen colour for "Bir davetiniz var.", the date, the names and the first hint.
+    const textColor=window.LumaPresentation?.current?.opening_text_color;
+    if(/^#[0-9a-f]{6}$/i.test(textColor||"")){layer.style.setProperty("--opening-text",textColor);layer.querySelector(".s1-stage").style.color=textColor}
     const openingBackground=window.LumaVisualLayers?.openingBackground;
     if(openingBackground){const src=LumaEventData.coverFullUrl(openingBackground.src);layer.querySelectorAll('.opening-stage').forEach(stage=>{stage.style.backgroundImage=`url(${JSON.stringify(src)})`;stage.style.backgroundPosition='center';stage.style.backgroundSize=openingBackground.background_fit==='repeat'?'420px auto':openingBackground.background_fit||'cover';stage.style.backgroundRepeat=openingBackground.background_fit==='repeat'?'repeat':'no-repeat'})}
 
@@ -107,7 +110,7 @@ window.LumaCeremony={
         else this.scrubTween=gsap.to(this.timeline,{time:furthestProgress*this.timeline.duration(),duration:.35,ease:'power1.out'});
         if(self.progress>.01)begin();
         const stage=furthestProgress>=gateProgress-.015?2:1;
-        if(stage!==currentStage){currentStage=stage;s1.tabIndex=stage===1?0:-1;s2.tabIndex=stage===2?0:-1;hint.style.color=stage===1?'#E0C998':'var(--card-ink)';hint.style.textShadow=stage===1?'0 1px 5px #0005':'none';hint.textContent=stage===1?'Mühüre dokunun veya yukarı kaydırın':'Fiyonka dokunun veya kaydırmaya devam edin';(stage===1?s1:s2).focus({preventScroll:true});}
+        if(stage!==currentStage){currentStage=stage;s1.tabIndex=stage===1?0:-1;s2.tabIndex=stage===2?0:-1;hint.style.color=stage===1?'var(--opening-text,#E0C998)':'var(--card-ink)';hint.style.textShadow=stage===1?'0 1px 5px #0005':'none';hint.textContent=stage===1?'Mühüre dokunun veya yukarı kaydırın':'Fiyonka dokunun veya kaydırmaya devam edin';(stage===1?s1:s2).focus({preventScroll:true});}
         if(!advancing&&self.progress>.04&&currentStage===1){advance();}
         else if(!advancing&&currentStage===2&&self.progress>gateProgress+.04){advance();}
         if(furthestProgress>=.999&&!this.finishCall){this.finishCall=gsap.delayedCall(reduced?.01:.45,finish);}
