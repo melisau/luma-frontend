@@ -1,0 +1,56 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+
+test('landing.html stays identical to index.html', () => {
+  assert.equal(read('landing.html'), read('index.html'));
+});
+
+test('landing has a features section with four translated cards', () => {
+  const html = read('index.html');
+  const i18n = read('js/landing-i18n.js');
+  assert.match(html, /<section class="features wrap" id="features"/);
+  assert.equal((html.match(/<div class="feature-grid">[\s\S]*?<\/div>/)[0].match(/<article>/g) || []).length, 4);
+  for (let n = 1; n <= 4; n++) {
+    assert.ok(i18n.includes(`.feature-grid article:nth-child(${n}) h3`), `card ${n} title translated`);
+    assert.ok(i18n.includes(`.feature-grid article:nth-child(${n}) p`), `card ${n} text translated`);
+  }
+  assert.ok(i18n.includes("'Özellikler'"));
+});
+
+test('landing says Luma is free right now, in both languages', () => {
+  const html = read('index.html');
+  const i18n = read('js/landing-i18n.js');
+  assert.match(html, /Is Luma free\?/);
+  assert.match(html, /class="closing-note"/);
+  assert.match(i18n, /şu anda tüm özellikler ücretsiz/);
+  assert.match(i18n, /Şu anda ücretsiz/);
+});
+
+test('landing text is never smaller than 12px and the occasions label is translated', () => {
+  const css = read('css/landing.css');
+  assert.doesNotMatch(css, /font-size:(?:[0-9]|1[01])px/);
+  assert.match(read('js/landing-i18n.js'), /\['\.occasions', 'Her tür kutlama için', 'aria-label'\]/);
+});
+
+test('hero text sits above the photo up to 1150px and motion respects reduced motion', () => {
+  const css = read('css/landing.css');
+  assert.match(css, /@media\(max-width:1150px\)\{\s*\.hero\{flex-direction:column/);
+  assert.match(css, /@media\(prefers-reduced-motion:no-preference\)\{\s*\.hero-copy>\*\{animation:hero-rise/);
+});
+
+test('login copy no longer calls the couple an admin', () => {
+  const main = read('js/main.js');
+  assert.doesNotMatch(main, /'Yönetici girişi'/);
+  assert.doesNotMatch(main, /yeni bir yönetici hesabı/);
+  assert.match(main, /'Hesabına giriş yap'/);
+});
+
+test('login shows the invitation photo on wide screens only', () => {
+  assert.match(read('app.html'), /<figure class="auth-visual" aria-hidden="true"><img src="\/assets\/images\/landing\/hero-stationery\.webp"/);
+  const css = read('css/ui.css');
+  assert.match(css, /\.auth-visual\{display:none\}/);
+  assert.match(css, /@media\(min-width:1050px\)\{[\s\S]*\.auth-visual\{display:block/);
+});
