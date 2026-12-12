@@ -22,6 +22,9 @@ def page(slug, title, description, body):
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title} · Luma Event</title>
   <meta name="description" content="{description}" />
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="/css/legal.css?v=2" />
 </head>
 <body>
