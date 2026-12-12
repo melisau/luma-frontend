@@ -98,3 +98,15 @@ button:disabled,.create-btn:disabled,.submit-btn:disabled{opacity:.55;cursor:not
   .auth-visual figcaption em{color:#9d5f5e}
   .auth-screen:not(.hidden)>.auth-card{align-self:center;justify-self:center;margin:24px}
 }
+
+/* Panel contrast (12 Dec 2026): helper and label grays measured below 4.5:1 on the panel's light
+   surfaces are darkened to one muted tone (#5f625b, about 5.9:1 on #f3f6f2). Decorative font
+   samples and text on photos are left alone. */
+:root{--muted-readable:#5f625b}
+.editor-stage-divider p,.editor-stage-divider span,.wording-help,.invite-mode-settings legend,#eventSettingsForm>p,#eventSettingsForm fieldset p,.slideshow-help,.story-help,
+.editor-preview-title small,.editor-mobile-preview>p,.look-option small,.form-notice,.personal-link-note,
+.invitation-progress-head p,.invitation-progress-note,.invitation-progress-step p,.invitation-progress-step small,
+.user-card button,.welcome-row>div>p:last-child,.empty-state>p:not(.eyebrow),.editor-heading>div>p:last-child,.editor-field>span,.add-guest-form label span,
+.auth-card>p:not(.eyebrow),.auth-card label span,.settings-card label span,.plan-option>span,.plan-option small,.auth-switch,.invite-message-field span,
+.editor-actions span,.user-card small,.legend small,.rsvp-foot small,.activity small,.quick-card small,.editor-panel-head p,.date-preview small,
+.add-guest-form p,.guest-table th,.guest-identity small,.guest-empty,.visual-empty,.editor-panel small:not(.cover-overlay small),.visual-upload-bar small,.visual-upload-bar p,.exhibition-editor-head p{color:var(--muted-readable)}

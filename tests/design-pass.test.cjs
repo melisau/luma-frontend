@@ -61,3 +61,14 @@ test('editor checklist lives in the form column with short step copy', () => {
   assert.doesNotMatch(progress, /bölümün sonundaki/);
   assert.match(read('css/invitation-progress.css'), /#inviteEditorForm>\.invitation-progress\{grid-column:1\/-1/);
 });
+
+test('panel helper grays use one readable muted tone, photo overlays excluded', () => {
+  const css = read('css/ui.css');
+  const block = css.slice(css.indexOf(':root{--muted-readable:#5f625b}'));
+  assert.ok(block.length > 40, 'muted tone block exists');
+  for (const selector of ['.editor-field>span', '.invitation-progress-note', '.editor-preview-title small', '.look-option small', '.date-preview small', '.visual-empty']) {
+    assert.ok(block.includes(selector), selector);
+  }
+  assert.match(block, /\.editor-panel small:not\(\.cover-overlay small\)/);
+  assert.match(read('app.html'), /\/css\/ui\.css\?v=5/);
+});
