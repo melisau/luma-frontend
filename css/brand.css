@@ -46,9 +46,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--brand-primary);outl
 .countdown-banner strong{font-size:29px;font-weight:600}
 .stat-card strong,.donut strong,.mini-countdown b{font-family:var(--sans);font-variant-numeric:tabular-nums}
 .stat-card strong{font-size:25px;font-weight:500}
-.stat-card small{font-size:9px;color:var(--brand-muted);letter-spacing:.7px}
-.stat-card p{font-size:10px;line-height:1.6}
-.panel-head p,.section-title p,.quick-card small{font-size:11px;line-height:1.5}
+.stat-card small{font-size:12px;color:var(--brand-muted);letter-spacing:.7px}
+.stat-card p{font-size:13px;line-height:1.6}
+.panel-head p,.section-title p,.quick-card small{font-size:13px;line-height:1.5}
 .quick-card strong{font-size:12px}
 .rose{background:var(--brand-rose-soft);color:#925551}
 .green{background:var(--brand-sage-soft);color:#4D755D}
@@ -58,7 +58,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--brand-primary);outl
 .auth-card h1,.modal-card h2{font-family:var(--serif);font-weight:600;color:var(--brand-primary)}
 .auth-card input,.editor-field input,.editor-field select,.editor-field textarea,.field input,.field select,.field textarea{border-color:var(--brand-border);background:var(--brand-surface)}
 .auth-card input:focus,.editor-field input:focus,.editor-field select:focus,.editor-field textarea:focus{border-color:var(--brand-primary);box-shadow:0 0 0 3px #25463B15}
-.editor-field>span{font-size:10px;letter-spacing:.7px;color:var(--brand-muted)}
+.editor-field>span{font-size:13px;letter-spacing:.7px;color:var(--brand-muted)}
 .editor-panel-head p,.opening-description{color:var(--brand-muted);line-height:1.6}
 .editor-panel-head>span,.date-preview{background:var(--brand-sage-soft);color:var(--brand-primary)}
 .text-btn,.auth-switch button{color:var(--brand-primary)}
@@ -75,5 +75,5 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--brand-primary);outl
   .welcome-row h1{font-size:30px}
   .editor-heading h1{font-size:32px}
   .countdown-banner strong{font-size:27px}
-  .stat-card small{font-size:10px}
+  .stat-card small{font-size:13px}
 }
