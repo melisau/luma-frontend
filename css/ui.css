@@ -87,3 +87,14 @@ button:disabled,.create-btn:disabled,.submit-btn:disabled{opacity:.55;cursor:not
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
 }
+
+/* Login: photo on the left half on wide screens (design pass, 12 Dec 2026) */
+.auth-visual{display:none}
+@media(min-width:1050px){
+  .auth-screen:not(.hidden){grid-template-columns:minmax(0,1.1fr) minmax(430px,1fr);padding:0;place-items:stretch}
+  .auth-visual{display:block;position:relative;margin:0;overflow:hidden;min-height:100vh;background:#EBEEE3}
+  .auth-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% center}
+  .auth-visual figcaption{position:absolute;left:48px;bottom:44px;max-width:440px;padding:22px 26px;border-radius:14px;background:rgba(248,245,239,.9);font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;line-height:1.08;color:#25463b}
+  .auth-visual figcaption em{color:#9d5f5e}
+  .auth-screen:not(.hidden)>.auth-card{align-self:center;justify-self:center;margin:24px}
+}

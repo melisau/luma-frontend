@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="/css/looks.css?v=ui-2" />
   <link rel="stylesheet" href="/css/editor-preview.css?v=read-1" />
   <link rel="stylesheet" href="/css/ceremony-opening.css?v=text-1" />
-  <link rel="stylesheet" href="/css/ui.css?v=3" />
+  <link rel="stylesheet" href="/css/ui.css?v=4" />
   <style>@media(max-width:1050px){.editor-grid{grid-template-columns:1fr}.add-guest-form{grid-template-columns:1fr 1fr}}@media(max-width:700px){.editor-heading{align-items:flex-start}.editor-heading .ghost-btn{width:38px;padding:0;font-size:0}.editor-panel{padding:18px}.cover-dropzone{height:240px}.editor-actions{position:sticky;bottom:10px;z-index:2}.add-guest-form{grid-template-columns:1fr}.guest-toolbar{align-items:stretch;flex-direction:column}.guest-search{margin:0}.guest-search input{width:100%}}</style>
   <style>@media(max-width:700px){.content-fields{grid-template-columns:1fr}.content-fields .full{grid-column:1}}</style>
 </head>
@@ -30,6 +30,7 @@
   <div id="toast" class="toast" aria-live="polite"></div>
 
   <section id="authScreen" class="auth-screen hidden">
+    <figure class="auth-visual" aria-hidden="true"><img src="/assets/images/landing/hero-stationery.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><figcaption>Her kutlama kişisel bir<br><em>dokunuşla başlar.</em></figcaption></figure>
     <div class="auth-card"><a class="brand auth-brand" href="/" aria-label="Luma ana sayfaya dön"><span class="brand-mark">L</span><span>Luma</span></a><p class="eyebrow">DAVETİYENİ TAMAMLA</p><h1 id="authTitle">Giriş yap</h1><p id="authDescription">Davetiyeni kaydetmek ve paylaşmak için giriş yap.</p><form id="authForm"><div id="authFeedback" class="auth-feedback hidden" role="alert"></div><label id="authDisplayNameWrap" class="hidden"><span>GÖRÜNEN AD</span><input id="authDisplayName" type="text" autocomplete="name" placeholder="Adınız (isteğe bağlı)"></label><label><span>E-POSTA</span><input id="authEmail" type="email" required autocomplete="email" placeholder="ornek@email.com"></label><label><span>ŞİFRE</span><input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="En az 8 karakter"></label><label id="authTermsWrap" class="auth-terms hidden"><input id="authTerms" type="checkbox"><span><a href="/kosullar" target="_blank" rel="noopener">Kullanım Koşulları</a>'nı okudum ve kabul ediyorum. Kişisel verilerimin <a href="/aydinlatma" target="_blank" rel="noopener">Aydınlatma Metni</a> kapsamında işleneceğini biliyorum.</span></label><button id="authSubmitBtn" class="create-btn" type="submit">Giriş Yap</button></form><p class="auth-switch"><span id="authSwitchText">Hesabınız yok mu?</span> <button type="button" id="authSwitchBtn">Kayıt olun</button></p><button id="backToDraftBtn" class="text-btn hidden" type="button">← Taslağa dön</button><small>Yönetim bilgileri misafir davetiyesinde gösterilmez.</small><nav class="legal-links" aria-label="Yasal metinler"><a href="/gizlilik">Gizlilik</a> · <a href="/aydinlatma">Aydınlatma Metni</a> · <a href="/kosullar">Kullanım Koşulları</a> · İletişim: <a href="mailto:kvkk@melisauyar.com">kvkk@melisauyar.com</a></nav></div>
   </section>
 
@@ -283,6 +284,6 @@
   <script src="/js/invite-sender.js?v=1"></script>
   <script src="/js/story-image.js?v=2"></script>
   <script src="/js/admin-session.js?v=1"></script>
-  <script src="/js/main.js?v=lowrisk-2"></script>
+  <script src="/js/main.js?v=design-1"></script>
   <script src="/js/modal-focus.js?v=1"></script></body>
 </html>

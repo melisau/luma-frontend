@@ -535,8 +535,8 @@ let authMode='login';
 function setAuthMode(mode){
   authMode=mode;
   const isRegister=mode==='register';
-  document.getElementById('authTitle').textContent=isRegister?'Hesap oluşturun':'Yönetici girişi';
-  document.getElementById('authDescription').textContent=isRegister?'E-posta ve şifrenizle yeni bir yönetici hesabı oluşturun.':'Yönetici e-posta adresiniz ve şifrenizle giriş yapın.';
+  document.getElementById('authTitle').textContent=isRegister?'Hesap oluştur':'Hesabına giriş yap';
+  document.getElementById('authDescription').textContent=isRegister?'Birkaç saniyede hesabını aç, davetiyeni kaydet ve paylaş.':'Davetiyene kaldığın yerden devam et.';
   document.getElementById('authDisplayNameWrap').classList.toggle('hidden',!isRegister);
   document.getElementById('authTermsWrap').classList.toggle('hidden',!isRegister);document.getElementById('authTerms').required=isRegister;
   document.getElementById('authSubmitBtn').textContent=isRegister?'Kayıt Ol':'Giriş Yap';
