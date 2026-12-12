@@ -70,7 +70,7 @@ test('panel helper grays use one readable muted tone, photo overlays excluded', 
     assert.ok(block.includes(selector), selector);
   }
   assert.match(block, /\.editor-panel small:not\(\.cover-overlay small\)/);
-  assert.match(read('app.html'), /\/css\/ui\.css\?v=5/);
+  assert.match(read('app.html'), /\/css\/ui\.css\?v=\d+/);
 });
 
 test('every page links the Luma favicon and the icon files exist', () => {
@@ -90,4 +90,15 @@ test('404 page is branded, not indexed, and links home', () => {
   assert.match(html, /<meta name="robots" content="noindex" \/>/);
   assert.match(html, /<a class="primary" href="\/">Ana sayfaya dön<\/a>/);
   assert.doesNotMatch(html, /<script/);
+});
+
+test('panel uses the landing wordmark, no round L badge', () => {
+  assert.doesNotMatch(read('app.html'), /class="brand-mark"/);
+  const css = read('css/ui.css');
+  assert.match(css, /\.brand\{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:36px/);
+  assert.match(css, /\.brand-mark\{display:none\}/);
+});
+
+test('draft editor logo has no inherited sidebar height or padding', () => {
+  assert.match(read('css/ui.css'), /body\.guest-draft \.guest-draft-home\{[^}]*height:auto;padding:0;margin:0 0 22px\}/);
 });

@@ -110,3 +110,13 @@ button:disabled,.create-btn:disabled,.submit-btn:disabled{opacity:.55;cursor:not
 .auth-card>p:not(.eyebrow),.auth-card label span,.settings-card label span,.plan-option>span,.plan-option small,.auth-switch,.invite-message-field span,
 .editor-actions span,.user-card small,.legend small,.rsvp-foot small,.activity small,.quick-card small,.editor-panel-head p,.date-preview small,
 .add-guest-form p,.guest-table th,.guest-identity small,.guest-empty,.visual-empty,.editor-panel small:not(.cover-overlay small),.visual-upload-bar small,.visual-upload-bar p,.exhibition-editor-head p{color:var(--muted-readable)}
+
+/* Wordmark (12 Dec 2026): the panel uses the landing page's "Luma" wordmark, no round L badge. */
+.brand{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:36px;line-height:1;letter-spacing:-1.2px;color:#25463b}
+.brand-mark{display:none}
+.auth-brand{font-size:40px}
+@media(max-width:600px){.brand{font-size:32px}}
+/* The draft editor's logo inherited the sidebar's 78px height and 25px padding: extra top space and
+   a logo out of line with the heading. */
+body.guest-draft .guest-draft-home{font-size:40px;letter-spacing:-1.2px;line-height:1;height:auto;padding:0;margin:0 0 22px}
+@media(max-width:700px){body.guest-draft .guest-draft-home{font-size:34px}}
