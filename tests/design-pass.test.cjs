@@ -72,3 +72,15 @@ test('panel helper grays use one readable muted tone, photo overlays excluded', 
   assert.match(block, /\.editor-panel small:not\(\.cover-overlay small\)/);
   assert.match(read('app.html'), /\/css\/ui\.css\?v=5/);
 });
+
+test('every page links the Luma favicon and the icon files exist', () => {
+  for (const file of ['index.html', 'app.html', 'slideshow.html', 'gizlilik.html', 'aydinlatma.html', 'kosullar.html']) {
+    const html = read(file);
+    assert.match(html, /<link rel="icon" href="\/assets\/icons\/favicon\.svg" type="image\/svg\+xml">/, file);
+    assert.match(html, /<link rel="apple-touch-icon" href="\/assets\/icons\/apple-touch-icon\.png">/, file);
+  }
+  for (const icon of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png']) {
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'icons', icon)), icon);
+  }
+  assert.match(read('assets/icons/favicon.svg'), /fill="#25463b"/);
+});
