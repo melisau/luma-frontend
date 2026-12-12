@@ -1,3 +1,11 @@
+// Seal letters: one initial per person ("Selin Kaya & Emre Yılmaz" -> "SE"); one person -> first name
+// and surname ("Melisa Uyar" -> "MU"). "ve"/"ile"/"and" only split as whole words, never inside a name.
+function sealInitials(name){
+  const initial=word=>(Array.from(word.trim())[0]||'').toLocaleUpperCase('tr-TR');
+  const people=String(name||'').split(/\s*(?:&|\+|,|\s(?:ve|ile|and)\s)\s*/i).map(part=>part.trim()).filter(Boolean);
+  if(people.length>=2)return people.slice(0,2).map(person=>initial(person.split(/\s+/)[0])).join('');
+  return (people[0]||'').split(/\s+/).filter(Boolean).slice(0,2).map(initial).join('');
+}
 window.LumaEnvelope={
   timer:null,layer:null,envelopeTexture:'linen',
   defaults:{envelope_color:'#25463B',seal_color:'#C9AA78',paper_color:'#fffdf7',ribbon_color:'#718CA2',envelope_texture:'linen',envelope_pattern:'plain',seal_motif:'original'},
@@ -27,7 +35,7 @@ window.LumaEnvelope={
     layer.dataset.texture=options.envelope_texture;
     layer.dataset.pattern=options.envelope_pattern;
     if(options.envelope_pattern==='lace'){for(const selector of ['.envelope-flap','.envelope-pocket']){const part=layer.querySelector(selector);if(part)part.innerHTML=this.laceArtwork();}}
-    const motif=options.seal_motif==='monogram'?String(name||'').split(/\s*(?:&|ve|and)\s*|\s+/i).filter(Boolean).slice(0,2).map(part=>Array.from(part)[0]).join('').toLocaleUpperCase('tr-TR'):'';
+    const motif=options.seal_motif==='monogram'?sealInitials(name):'';
     layer.querySelector('.wax-seal>span').textContent=motif;
     layer.querySelector('.wax-seal').dataset.motif=options.seal_motif==='monogram'?'monogram':'original';
   },

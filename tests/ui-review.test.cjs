@@ -33,3 +33,17 @@ test('the text above the envelope has its own colour, picked next to the envelop
 test('the first hint follows the chosen opening text colour from the start',()=>{
  assert.match(read('css/ceremony-opening.css'),/\.opening-instruction\{[^}]*color:var\(--opening-text,#E0C998\)/);
 });
+test('the seal shows one initial per person, also with surnames',()=>{
+ const src=read('js/envelope.js');const start=src.indexOf('function sealInitials(');let depth=0,i=src.indexOf('{',start);
+ for(;i<src.length;i++){if(src[i]==='{')depth++;if(src[i]==='}'&&--depth===0)break}
+ const f=new Function(`${src.slice(start,i+1)}\nreturn sealInitials`)();
+ assert.equal(f('Ayşe & Mehmet'),'AM');
+ assert.equal(f('Selin Kaya & Emre Yılmaz'),'SE');
+ assert.equal(f('irem ve ömer'),'İÖ');
+ assert.equal(f('Elif ile Can'),'EC');
+ assert.equal(f('Merve & Evren'),'ME');
+ assert.equal(f('Melisa Uyar'),'MU');
+ assert.equal(f('Deniz'),'D');
+ assert.equal(f(''),'');
+ assert.match(src,/seal_motif==='monogram'\?sealInitials\(name\)/);
+});
