@@ -11,8 +11,8 @@ for(const slug of ['gizlilik','aydinlatma','kosullar']){
   assert.match(html,/name="viewport"/);
  });
 }
-test('legal texts are marked as drafts until the lawyer signs off',()=>{
- for(const slug of ['gizlilik','aydinlatma','kosullar'])assert.match(read(`${slug}.html`),/id="draftNote"/);
+test('published legal texts have no draft note or unfilled blanks',()=>{
+ for(const slug of ['gizlilik','aydinlatma','kosullar']){const html=read(`${slug}.html`);assert.doesNotMatch(html,/draftNote|class="todo"|avukat|\[/);assert.match(html,/Son güncelleme: 12 Aralık 2026/)}
 });
 test('every page has the legal links in its footer',()=>{
  for(const file of ['index.html','landing.html'])assert.match(read(file),/class="legal-links"[^>]*>.*href="\/gizlilik".*href="\/aydinlatma".*href="\/kosullar"/s);

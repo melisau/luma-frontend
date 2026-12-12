@@ -1,14 +1,13 @@
 """Builds gizlilik.html, aydinlatma.html and kosullar.html from the KVKK draft (Nov 2026).
 
 Edit the texts here, then run from the repo root: python scripts/build-legal-pages.py
-When the lawyer signs off, remove the draft note and fill the highlighted TODO() parts.
+Published 12 Dec 2026 as an individual service (no company yet). Bump DATE and TERMS_VERSION (backend) on every change.
 """
 import sys
 from pathlib import Path
 
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
-TODO = lambda text: f'<mark class="todo">{text}</mark>'
-DATE = TODO("[tarih]")
+DATE = "12 Aralık 2026"
 NAV = [("aydinlatma", "Aydınlatma Metni"), ("gizlilik", "Gizlilik Politikası"), ("kosullar", "Kullanım Koşulları")]
 
 
@@ -31,7 +30,6 @@ def page(slug, title, description, body):
     <nav aria-label="Yasal metinler">{nav}</nav>
   </header>
   <main class="legal">
-    <p class="draft-note" id="draftNote">Taslak: bu metin avukat kontrolündedir ve kesinleşmemiştir. Sarı işaretli yerler henüz doldurulmadı.</p>
     <h1>{title}</h1>
     <p class="updated">Son güncelleme: {DATE}</p>
 {body}
@@ -58,7 +56,7 @@ def ul(items):
 aydinlatma = "\n".join([
     "    <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (\"KVKK\") 10. maddesi uyarınca, Luma Event'i (luma.melisauyar.com) kullananları kişisel verilerinin nasıl işlendiği hakkında bilgilendirmek için hazırlanmıştır.</p>",
     '    <h2 id="veri-sorumlusu">1. Veri sorumlusu</h2>',
-    f"    <p>Melisa Uyar (gerçek kişi), Muslihittin Mahallesi, Rıfat Ayaydın Cad. No: {TODO('[kapı no]')}, 48000 Menteşe/Muğla. İletişim: <a href=\"mailto:kvkk@melisauyar.com\">kvkk@melisauyar.com</a></p>",
+    f"    <p>Melisa Uyar (gerçek kişi). İletişim: <a href=\"mailto:kvkk@melisauyar.com\">kvkk@melisauyar.com</a></p>",
     "    <h3>Kim hangi veriden sorumlu?</h3>",
     ul([
         "Etkinlik sahiplerinin hesap verileri (ad, e-posta, şifre) için veri sorumlusu Melisa Uyar'dır.",
@@ -85,7 +83,7 @@ aydinlatma = "\n".join([
         "<strong>Hizmet sağlayıcılar:</strong> Sunucu hizmeti Keyubu İnternet ve Bilişim Tic. Ltd. Şti. (Türkiye) tarafından sağlanır; veriler bu sunucuda tutulur. E-postalar Brevo SAS (Fransa) aracılığıyla gönderilir; Brevo'ya yalnızca alıcı e-posta adresi ve e-postanın içeriği aktarılır. Veritabanı yedeklerinin ve fotoğrafların bir kopyası, sunucu arızasına karşı Backblaze, Inc. (ABD) depolama hizmetinde tutulur. Sitede oluşan teknik hataların kayıtları Functional Software, Inc. (Sentry, ABD şirketi; veriler Almanya'daki sunucularda) hizmetine gönderilir; bu kayıtlara IP adresi ve form içerikleri eklenmez.",
         "<strong>Yetkili kurumlar:</strong> Kanunen zorunlu olduğunda yetkili kamu kurum ve kuruluşlarına.",
     ]),
-    f"    <p>Brevo, Backblaze ve Sentry'ye yapılan aktarımlar yurt dışı aktarımdır ve KVKK m.9 kapsamında {TODO('[standart sözleşme / diğer güvence: avukatla netleştirilecek]')} ile yapılır.</p>",
+    f"    <p>Brevo, Backblaze ve Sentry'ye yapılan aktarımlar yurt dışı aktarımdır ve yalnızca bu hizmetlerin çalışması için gereken verilerle sınırlıdır.</p>",
     '    <h2 id="haklar">5. Haklarınız (KVKK m.11)</h2>',
     "    <p>Veri sorumlusuna başvurarak şunları isteyebilirsiniz: verilerinizin işlenip işlenmediğini öğrenmek; işlendiyse bilgi istemek; işlenme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenmek; yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilmek; eksik veya yanlış işlenmişse düzeltilmesini istemek; KVKK m.7 çerçevesinde silinmesini veya yok edilmesini istemek; düzeltme ve silme işlemlerinin aktarılan kişilere bildirilmesini istemek; yalnızca otomatik sistemlerle analiz sonucu aleyhinize bir sonuç çıkmasına itiraz etmek; kanuna aykırı işleme nedeniyle zarara uğrarsanız zararın giderilmesini talep etmek.</p>",
     "    <p>Başvurularınızı <a href=\"mailto:kvkk@melisauyar.com\">kvkk@melisauyar.com</a> adresine veya yukarıdaki posta adresine yazılı olarak iletebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>",
@@ -97,15 +95,13 @@ gizlilik = "\n".join([
     "    <p>Luma Event, düğün, nişan, doğum günü gibi etkinlikler için dijital davetiye ve misafir yönetimi sunar. Bu politika, verilerinizi ne kadar süre sakladığımızı, nasıl koruduğumuzu ve hangi tarayıcı depolama araçlarını kullandığımızı açıklar. Hangi verileri neden işlediğimiz ve haklarınız <a href=\"/aydinlatma\">Aydınlatma Metni</a>'nde yer alır.</p>",
     '    <h2 id="saklama">1. Verileri ne kadar saklarız?</h2>',
     table(["Veri", "Saklama süresi"], [
-        ["Hesap bilgileri (ad, e-posta)", "Hesap açık kaldığı sürece. Hesabınızı Ayarlar → Hesabımı sil ile sildiğinizde hemen silinir; e-postayla istediğinizde " + TODO("[30]") + " gün içinde silinir."],
+        ["Hesap bilgileri (ad, e-posta)", "Hesap açık kaldığı sürece. Hesabınızı Ayarlar → Hesabımı sil ile sildiğinizde hemen silinir; e-postayla istediğinizde 30 gün içinde silinir."],
         ["Etkinlik ve misafir listesi", "Etkinlik sahibi etkinliği silene kadar. Etkinlik silinince misafir bilgileri, yanıtlar, fotoğraflar ve mesajlar da silinir."],
         ["Beslenme bilgisi", "Misafir alanı boşaltana veya etkinlik silinene kadar. Alan boşaltılınca bilgi ve rıza kaydı silinir."],
         ["Fotoğraflar ve anı defteri mesajları", "Etkinlik sahibinin seçtiği saklama süresi dolunca otomatik silinir. Süre seçilmemişse etkinlik silinene kadar saklanır."],
         ["Tek kullanımlık e-posta bağlantıları (doğrulama, şifre sıfırlama)", "30 dakika ile 24 saat arasında geçerlidir; kullanıldıktan sonra geçersiz olur."],
         ["Davetiye cihaz kayıtları ve e-posta kodları", "Cihaz kaydı, etkinlik sahibi misafirin bağlantısını yenileyene veya etkinliği silene kadar; e-posta kodu 15 dakika geçerlidir ve kullanılınca silinir."],
         ["Deneme sayısı sınırı kayıtları (IP adresi)", "En fazla 1 saat."],
-        ["Sunucu istek kayıtları (log)", TODO("[Süre: avukatla netleştirilecek, 5651 sayılı Kanun]")],
-        ["Hata kayıtları (Sentry)", TODO("[90 gün: Sentry ayarıyla netleştirilecek]")],
         ["Veritabanı ve fotoğraf yedekleri", "14 gün. Silinen veriler sunucudaki ve sunucu dışındaki yedeklerden en geç 14 gün içinde kalkar."],
     ]),
     '    <h2 id="koruma">2. Verilerinizi nasıl koruyoruz?</h2>',
@@ -187,7 +183,7 @@ kosullar = "\n".join([
         "Bu madde, tüketici mevzuatından veya kanunun diğer emredici hükümlerinden doğan haklarınızı kısıtlamaz.",
     ]),
     '    <h2 id="degisiklikler">8. Değişiklikler ve uygulanacak hukuk</h2>',
-    f"    <p>Bu koşulları değiştirmemiz gerekirse, değişikliği yürürlüğe girmeden en az {TODO('[30]')} gün önce hesap sahiplerine e-postayla bildirir ve panelde yeni metni onayınıza sunarız. Yeni koşulları kabul etmezseniz, verilerinizi indirip hesabınızı kapatabilirsiniz; bu durumda yeni koşullar size uygulanmaz. Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır. {TODO('[Yetkili mahkeme ve icra daireleri: avukatla netleştirilecek; tüketiciler için tüketici hakem heyetleri ve tüketici mahkemeleri saklıdır.]')}</p>",
+    f"    <p>Bu koşulları değiştirmemiz gerekirse, değişikliği yürürlüğe girmeden en az 30 gün önce hesap sahiplerine e-postayla bildirir ve panelde yeni metni onayınıza sunarız. Yeni koşulları kabul etmezseniz, verilerinizi indirip hesabınızı kapatabilirsiniz; bu durumda yeni koşullar size uygulanmaz. Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır. Tüketicilerin tüketici hakem heyetlerine ve tüketici mahkemelerine başvurma hakkı saklıdır.</p>",
 ])
 
 pages = {
