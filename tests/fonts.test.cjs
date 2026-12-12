@@ -5,7 +5,7 @@ test('no page loads anything from Google Fonts',()=>{
  assert.doesNotMatch(read('_headers'),/googleapis|gstatic/);
 });
 test('pages that use the brand fonts load the local fonts.css',()=>{
- for(const file of ['app.html','index.html','landing.html'])assert.match(read(file),/href="\/css\/fonts\.css\?v=\d+"/,file);
+ for(const file of ['app.html','index.html'])assert.match(read(file),/href="\/css\/fonts\.css\?v=\d+"/,file);
 });
 test('every font file named in fonts.css exists and is woff2, with Turkish letters covered',()=>{
  const css=read('css/fonts.css');

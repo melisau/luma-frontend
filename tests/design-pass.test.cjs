@@ -4,8 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
-test('landing.html stays identical to index.html', () => {
-  assert.equal(read('landing.html'), read('index.html'));
+test('there is no copied landing.html; the server serves index.html at /landing.html', () => {
+  assert.equal(fs.existsSync(path.join(__dirname, '..', 'landing.html')), false);
 });
 
 test('landing has a features section with four translated cards', () => {

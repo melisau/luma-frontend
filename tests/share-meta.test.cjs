@@ -1,7 +1,7 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 test('landing has Open Graph tags and the image exists at 1200x630',()=>{
- for(const file of ['index.html','landing.html']){
+ for(const file of ['index.html']){
   const html=read(file);
   for(const prop of ['og:title','og:description','og:url','og:type'])assert.match(html,new RegExp(`property="${prop}" content="[^"]+"`));
   const image=html.match(/property="og:image" content="https:\/\/luma\.melisauyar\.com\/([^"]+)"/);
