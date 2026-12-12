@@ -79,7 +79,7 @@
     wedding: { names: 'Elif & Deniz', date: '20 Haziran 2027', intro: 'En sevdiklerimizle birlikte', message: 'Bu güzel günü seninle kutlamak isteriz.' },
     engagement: { names: 'Elif & Deniz', date: '14 Şubat 2027', intro: 'Birlikte yeni bir başlangıç', message: 'Nişan sevincimize ortak ol.' },
     birthday: { names: 'Yeni bir yaş', date: '10 Temmuz 2027', intro: 'Yeni yaş, yeni maceralar', message: 'Pasta, mumlar ve en sevdiklerimiz.' },
-    party: { names: 'Yıldızların altında', date: '21 Ağustos 2027', intro: 'Güzel dostlarla güzel bir akşam', message: 'Müzik için gel, anılarla kal.' }
+    party: { names: 'Yıldızların altında', date: '21 Ağustos 2027', intro: 'Güzel dostlarla güzel bir akşam', message: 'Bu yaz akşamını birlikte kutlayalım.' }
   };
   let language = 'tr';
   try { language = localStorage.getItem('lumaLandingLanguage') || (navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en'); } catch (_) {}
