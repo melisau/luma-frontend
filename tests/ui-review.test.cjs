@@ -30,3 +30,6 @@ test('the text above the envelope has its own colour, picked next to the envelop
  assert.match(p,/getElementById\('envelope_color'\)\?\.closest\('\.editor-field'\)\?\.after\(openingText\.closest/);
  assert.match(c,/opening_text_color[\s\S]*\.s1-stage"\)\.style\.color=textColor/);
 });
+test('the first hint follows the chosen opening text colour from the start',()=>{
+ assert.match(read('css/ceremony-opening.css'),/\.opening-instruction\{[^}]*color:var\(--opening-text,#E0C998\)/);
+});

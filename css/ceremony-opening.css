@@ -32,7 +32,7 @@
 .s2-plaque>span{display:block;font-size:11px;letter-spacing:.16em}.s2-plaque>strong{display:block;margin-top:8px;font-family:var(--serif);font-size:clamp(22px,3vw,32px);font-weight:500;overflow-wrap:anywhere}
 .s2-bow{position:absolute;left:0;top:38%;width:100%;z-index:5;pointer-events:auto;padding:0;border:0;border-radius:0;cursor:pointer;appearance:none}.s2-bow img{display:block;width:100%;height:auto}
 .s2-bow:focus-visible{outline:none;filter:drop-shadow(0 0 4px #C9AA78)}
-.opening-instruction{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:20px;right:20px;z-index:10;margin:0;text-align:center;color:#E0C998;font-family:var(--sans);font-size:12px;letter-spacing:.02em;text-shadow:0 1px 5px #0005;pointer-events:none}
+.opening-instruction{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:20px;right:20px;z-index:10;margin:0;text-align:center;color:var(--opening-text,#E0C998);font-family:var(--sans);font-size:12px;letter-spacing:.02em;text-shadow:0 1px 5px #0005;pointer-events:none}
 @media(max-width:600px){.s1-heading{margin-bottom:36px}.s1-stationery{width:114vw}.gatefold-card{width:min(84vw,52vh);height:70dvh}.s2-stage{padding:18px}.s2-plaque{left:15%;width:70%}.opening-instruction{font-size:13px;bottom:max(28px,env(safe-area-inset-bottom))}}
 @media(max-height:500px){.s1-stage{flex-direction:row;gap:0}.s1-heading{width:45%;margin:0}.s1-heading h1{font-size:32px}.s1-stationery{width:55vw}.gatefold-card{height:76dvh;width:52vh}.s2-plaque{padding:8px}.s2-plaque>strong{font-size:20px}}
 
