@@ -11,7 +11,7 @@ test('the guest invitation shows the couple, not the product name',()=>{
  assert.equal(m('irem ve ömer'),'İ & Ö');
  assert.equal(m('Deniz'),'Deniz');
  assert.equal(m(''),'');
- assert.match(read('js/main.js'),/#invitation \.invite-brand'\)\.forEach\(el=>el\.textContent=monogram\|\|'Luma'\)/);
+ assert.match(read('js/main.js'),/#invitation \.invite-brand'\)\.forEach\(el=>el\.textContent=monogram\|\|'Liora'\)/);
 });
 test('phones get two stat cards and two looks per row, and a 44px step link',()=>{
  const css=read('css/styles.css');

@@ -12,7 +12,7 @@ for(const slug of ['gizlilik','aydinlatma','kosullar']){
  });
 }
 test('published legal texts have no draft note or unfilled blanks',()=>{
- for(const slug of ['gizlilik','aydinlatma','kosullar']){const html=read(`${slug}.html`);assert.doesNotMatch(html,/draftNote|class="todo"|avukat|\[/);assert.match(html,/Son güncelleme: 12 Aralık 2026/)}
+ for(const slug of ['gizlilik','aydinlatma','kosullar']){const html=read(`${slug}.html`);assert.doesNotMatch(html,/draftNote|class="todo"|avukat|\[/);assert.match(html,/Son güncelleme: 13 Aralık 2026/)}
 });
 test('every page has the legal links in its footer',()=>{
  for(const file of ['index.html'])assert.match(read(file),/class="legal-links"[^>]*>.*href="\/gizlilik".*href="\/aydinlatma".*href="\/kosullar"/s);

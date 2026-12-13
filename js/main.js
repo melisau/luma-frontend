@@ -410,7 +410,7 @@ function downloadCalendarEvent(){
   const token=currentEventToken()||LumaConfig.publicEventToken();
   const description=token?`Davetiye: ${LumaConfig.inviteUrl(token)}`:'';
   const uid=`luma-${meta.slug||meta.id||'event'}-${start.getTime()}@luma.planner`;
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Luma Planner//TR','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',`UID:${uid}`,`DTSTAMP:${formatIcsDate(new Date())}`,`DTSTART:${formatIcsDate(start)}`,`DTEND:${formatIcsDate(end)}`,`SUMMARY:${escapeIcsText(title)}`,location?`LOCATION:${escapeIcsText(location)}`:null,description?`DESCRIPTION:${escapeIcsText(description)}`:null,'END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Liora Planner//TR','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',`UID:${uid}`,`DTSTAMP:${formatIcsDate(new Date())}`,`DTSTART:${formatIcsDate(start)}`,`DTEND:${formatIcsDate(end)}`,`SUMMARY:${escapeIcsText(title)}`,location?`LOCATION:${escapeIcsText(location)}`:null,description?`DESCRIPTION:${escapeIcsText(description)}`:null,'END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
   const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const link=document.createElement('a');
@@ -810,7 +810,7 @@ function applyInvitationContent(data){
   }
   // The guest sees the couple's monogram in the corner, not the product name.
   const monogram=inviteMonogram(data.names||(isGuestDraft()?'':meta.name)||'');
-  document.querySelectorAll('#invitation .invite-brand').forEach(el=>el.textContent=monogram||'Luma');
+  document.querySelectorAll('#invitation .invite-brand').forEach(el=>el.textContent=monogram||'Liora');
   if(footerDate&&!hasEventDate())footerDate.textContent='';
   else if(footerDate&&!footerDate.textContent&&eventDate&&!Number.isNaN(eventDate.getTime()))footerDate.textContent=trDate(eventDate,{day:'numeric',month:'long',year:'numeric'});
   document.getElementById('detailDate')?.closest('article')?.classList.toggle('hidden',!hasEventDate());

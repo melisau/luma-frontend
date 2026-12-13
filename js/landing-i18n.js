@@ -9,7 +9,7 @@
     ['.site-header nav a[href="#questions"],#mobile-menu a[href="#questions"]', 'Sorular'],
     ['a[href="/app.html"]', 'Davetiyeni hazırla'],
     ['#hero-title', 'Her kutlama<br>kişisel bir<br><em>dokunuşla başlar.</em>', 'html'],
-    ['.hero-copy>p', 'Güzel bir davetiye. Kolay bir katılım yanıtı. Her fotoğraf ve mesaj için tek bir yer. Sevdiklerini Luma ile bir araya getir.'],
+    ['.hero-copy>p', 'Güzel bir davetiye. Kolay bir katılım yanıtı. Her fotoğraf ve mesaj için tek bir yer. Sevdiklerini Liora ile bir araya getir.'],
     ['.hero-actions .text-link', 'Örnek davetiyeyi gör ', 'firstText'],
     ['.hero-copy small', 'Kendine göre hazırla. Herkesle paylaş.'],
     ['.occasions span:nth-child(1)', 'Düğün'],
@@ -33,7 +33,7 @@
     ['.feature-grid article:nth-child(3) p', 'QR kodu masalara koy. Misafirler uygulama indirmeden, hesap açmadan fotoğraf ve mesaj paylaşsın.'],
     ['.feature-grid article:nth-child(4) h3', 'Slayt gösterisi ve anı defteri'],
     ['.feature-grid article:nth-child(4) p', 'Fotoğrafları gecede slayt gösterisi olarak oynat; tüm mesajlar tek bir anı defterinde kalsın.'],
-    ['.faq-list details:nth-child(4) summary', 'Luma ücretli mi?', 'firstText'],
+    ['.faq-list details:nth-child(4) summary', 'Liora ücretli mi?', 'firstText'],
     ['.faq-list details:nth-child(4) p', 'Hayır, şu anda tüm özellikler ücretsiz.'],
     ['.closing-note', 'Şu anda ücretsiz. Kart bilgisi gerekmez.'],
     ['#moments-title', 'Senin<br>güzel anın.', 'html'],
@@ -49,7 +49,7 @@
     ['.faq-list details:nth-child(3) summary', 'Fotoğraflar ve mesajlar nerede görünür?', 'firstText'],
     ['.faq-list details:nth-child(3) p', 'Etkinliğinin galerisinde ve anı defterinde bir arada durur. Yönetim panelinden görüntüleyip yönetebilirsin.'],
     ['#closing-title', 'İlk izlenim<br>hep hatırlansın.', 'html'],
-    ['.closing>p', 'Kutlaman Luma ile başlasın.'],
+    ['.closing>p', 'Kutlaman Liora ile başlasın.'],
     ['.site-footer>p', 'Bizi bir araya getiren anlar için.'],
     ['.site-footer .text-link', 'Yukarı dön ', 'firstText'],
     ['.demo-label', 'Davetlisin'],
@@ -62,7 +62,7 @@
     ['.demo-note', 'Misafir deneyiminden küçük bir önizleme.<br>Demo yanıtları kaydedilmez veya gönderilmez.', 'html'],
     ['.site-header nav', 'Ana gezinme', 'aria-label'],
     ['#mobile-menu', 'Mobil gezinme', 'aria-label'],
-    ['.wordmark', 'Luma ana sayfa', 'aria-label'],
+    ['.wordmark', 'Liora ana sayfa', 'aria-label'],
     ['.event-tabs', 'Kutlama türü', 'aria-label'],
     ['.swatches', 'Davetiye rengi', 'aria-label'],
     ['.occasions', 'Her tür kutlama için', 'aria-label'],
@@ -105,8 +105,8 @@
   function setLanguage(next, persist = true) {
     language = next;
     document.documentElement.lang = language;
-    document.title = language === 'tr' ? 'Luma — Her kutlama özel bir davetle başlar' : title;
-    description.content = language === 'tr' ? 'Dijital davetiyeni oluştur, katılım yanıtlarını topla; fotoğraf ve mesajları Luma ile bir arada sakla.' : englishDescription;
+    document.title = language === 'tr' ? 'Liora — Her kutlama özel bir davetle başlar' : title;
+    description.content = language === 'tr' ? 'Dijital davetiyeni oluştur, katılım yanıtlarını topla; fotoğraf ve mesajları Liora ile bir arada sakla.' : englishDescription;
     nodes.forEach(entry => entry.set(language === 'tr' ? entry.turkish : entry.english));
     document.querySelectorAll('[data-language]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
     if (persist) { try { localStorage.setItem('lumaLandingLanguage', language); } catch (_) {} }

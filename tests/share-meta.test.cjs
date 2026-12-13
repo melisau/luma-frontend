@@ -4,7 +4,7 @@ test('landing has Open Graph tags and the image exists at 1200x630',()=>{
  for(const file of ['index.html']){
   const html=read(file);
   for(const prop of ['og:title','og:description','og:url','og:type'])assert.match(html,new RegExp(`property="${prop}" content="[^"]+"`));
-  const image=html.match(/property="og:image" content="https:\/\/luma\.melisauyar\.com\/([^"]+)"/);
+  const image=html.match(/property="og:image" content="https:\/\/liora\.melisauyar\.com\/([^"]+)"/);
   assert.ok(image,'absolute og:image');assert.ok(fs.existsSync(path.join(__dirname,'..',image[1])));
   assert.match(html,/name="twitter:card" content="summary_large_image"/);
  }
@@ -15,7 +15,7 @@ test('landing has Open Graph tags and the image exists at 1200x630',()=>{
 });
 test('sitemap lists the public landing and robots points to it',()=>{
  const sitemap=read('sitemap.xml');
- assert.match(sitemap,/<loc>https:\/\/luma\.melisauyar\.com\/<\/loc>/);
+ assert.match(sitemap,/<loc>https:\/\/liora\.melisauyar\.com\/<\/loc>/);
  assert.doesNotMatch(sitemap,/\/e\/|app\.html/);
- assert.match(read('robots.txt'),/^Sitemap: https:\/\/luma\.melisauyar\.com\/sitemap\.xml$/m);
+ assert.match(read('robots.txt'),/^Sitemap: https:\/\/liora\.melisauyar\.com\/sitemap\.xml$/m);
 });
