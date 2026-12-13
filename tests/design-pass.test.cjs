@@ -20,10 +20,10 @@ test('landing has a features section with four translated cards', () => {
   assert.ok(i18n.includes("'Özellikler'"));
 });
 
-test('landing says Luma is free right now, in both languages', () => {
+test('landing says Liora is free right now, in both languages', () => {
   const html = read('index.html');
   const i18n = read('js/landing-i18n.js');
-  assert.match(html, /Is Luma free\?/);
+  assert.match(html, /Is Liora free\?/);
   assert.match(html, /class="closing-note"/);
   assert.match(i18n, /şu anda tüm özellikler ücretsiz/);
   assert.match(i18n, /Şu anda ücretsiz/);
@@ -73,7 +73,7 @@ test('panel helper grays use one readable muted tone, photo overlays excluded', 
   assert.match(read('app.html'), /\/css\/ui\.css\?v=\d+/);
 });
 
-test('every page links the Luma favicon and the icon files exist', () => {
+test('every page links the Liora favicon and the icon files exist', () => {
   for (const file of ['index.html', 'app.html', 'slideshow.html', 'gizlilik.html', 'aydinlatma.html', 'kosullar.html', '404.html']) {
     const html = read(file);
     assert.match(html, /<link rel="icon" href="\/assets\/icons\/favicon\.svg" type="image\/svg\+xml">/, file);
