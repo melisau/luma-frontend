@@ -33,9 +33,9 @@ test('captions are escaped and optional',()=>{
  assert.equal(show.captionHtml({uploader_name:'',caption:''},esc),'');
 });
 test('slide show is reachable from the panel, the invitation and its own address',()=>{
- const app=read('app.html'),main=read('js/main.js');
+ const app=read('app.html'),main=require('./helpers/main-source.cjs')();
  assert.match(app,/id="openSlideshowEditor"/);assert.match(app,/id="watchSlideshowBtn"/);
- assert.ok(app.indexOf('/js/slideshow-editor.js')<app.indexOf('/js/main.js'));
+ assert.ok(app.indexOf('/js/slideshow-editor.js')<app.indexOf('/js/app/'));
  assert.match(main,/LumaSlideshowEditor\.open\(token\)/);
  assert.match(read('_redirects').split(/\r?\n/)[0],/^\/e\/\*\/slayt\s+\/slideshow\.html\s+200$/);
  const page=read('slideshow.html');assert.match(page,/\/js\/slideshow\.js/);assert.match(page,/noindex/);

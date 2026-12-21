@@ -27,7 +27,7 @@ test('the owner always gets a fresh list and failures are not kept',async()=>{
 });
 test('the list is refreshed after uploads and owner changes',()=>{
  assert.match(read('js/upload.js'),/forgetPhotos\?\.\(\);\r?\n\s*await onComplete/);
- const main=read('js/main.js');
+ const main=require('./helpers/main-source.cjs')();
  assert.match(main,/onGalleryPhotoDeleted=async\(\)=>\{LumaGallery\.forgetPhotos\(\)/);
  assert.match(main,/onGalleryPhotoUpdated=async\(\)=>\{LumaGallery\.forgetPhotos\(\)/);
 });
@@ -41,5 +41,5 @@ test('editor preset images are not downloaded on guest invitation links',()=>{
  const app=read('app.html');
  assert.doesNotMatch(app,/<img src="\/assets\/images\/memory-presets/);
  assert.equal((app.match(/data-src="\/assets\/images\/memory-presets\//g)||[]).length,4);
- assert.match(read('js/main.js'),/if\(!LumaConfig\.publicEventToken\(\)\)document\.querySelectorAll\('\.memory-preset-grid img\[data-src\]'\)/);
+ assert.match(require('./helpers/main-source.cjs')(),/if\(!LumaConfig\.publicEventToken\(\)\)document\.querySelectorAll\('\.memory-preset-grid img\[data-src\]'\)/);
 });

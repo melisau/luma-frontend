@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const source=fs.readFileSync(require('node:path').join(__dirname,'../js/main.js'),'utf8');
+const source=require('./helpers/main-source.cjs')();
 for(const id of ['addGuestForm','contactForm','passwordChangeForm']){
   test(`${id} preserves the form after asynchronous submission`,async()=>{
     let resets=0;

@@ -35,7 +35,7 @@ test('partial admin failures expose an error and clear stale rows',async()=>{
 });
 
 test('public route wins even while an administrator session exists',async()=>{
- const main=fs.readFileSync(path.join(__dirname,'../js/main.js'),'utf8');
+ const main=require('./helpers/main-source.cjs')();
  const snippet=main.slice(main.indexOf('async function ensureEventToken(){'),main.indexOf('window.ensureEventToken='));
  const context={LumaConfig:{publicEventToken:()=> 'invited-event'},sessionStorage:{getItem:()=> 'admin-jwt'},currentEventToken:()=> 'admin-event'};
  vm.runInNewContext(snippet,context);

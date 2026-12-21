@@ -88,7 +88,8 @@ index.html        Landing page
 app.html          Editor, host dashboard and guest invitation
 slideshow.html    Slideshow
 css/              Styles, one file per area
-js/               One script per feature (editor, opening, gallery, upload, RSVP access and more)
+js/               One script per feature (opening, gallery, upload, RSVP access and more)
+js/app/           Editor, host dashboard and invitation logic, split by area and loaded in file order
 assets/           Fonts and images
 tests/            Node tests
 scripts/          Deployment config and browser verification scripts

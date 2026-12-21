@@ -1,6 +1,6 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const vm=require('node:vm');const path=require('node:path');
 const source=fs.readFileSync(path.join(__dirname,'../js/dietary-consent.js'),'utf8');
-const main=fs.readFileSync(path.join(__dirname,'../js/main.js'),'utf8');
+const main=require('./helpers/main-source.cjs')();
 const app=fs.readFileSync(path.join(__dirname,'../app.html'),'utf8');
 function load(){const context={window:{}};vm.runInNewContext(source,context);return context.window.LumaDietaryConsent}
 
@@ -27,5 +27,5 @@ test('RSVP form and planner screens use the consent module',()=>{
  assert.match(main,/LumaDietaryConsent\.fieldMarkup\(\)/);
  assert.match(main,/LumaDietaryConsent\.payload\(/);
  assert.match(main,/LumaDietaryConsent\.plannerNote/);
- assert.ok(app.indexOf('/js/dietary-consent.js')>-1&&app.indexOf('/js/dietary-consent.js')<app.indexOf('/js/main.js'));
+ assert.ok(app.indexOf('/js/dietary-consent.js')>-1&&app.indexOf('/js/dietary-consent.js')<app.indexOf('/js/app/'));
 });

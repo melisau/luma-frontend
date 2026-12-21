@@ -1,5 +1,5 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
-const main=fs.readFileSync(path.join(__dirname,'../js/main.js'),'utf8');
+const main=require('./helpers/main-source.cjs')();
 const fn=name=>{const start=main.indexOf(`async function ${name}(`);return main.slice(start,main.indexOf('\nasync function',start+10))};
 test('sign-up treats 202 as "check your e-mail", without a session',()=>{
  const register=fn('registerBackendAdmin');
