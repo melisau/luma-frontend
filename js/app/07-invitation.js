@@ -55,6 +55,7 @@ initializeAccess();
     }else{document.getElementById('closeInvite').classList.add('hidden');loadSavedMusic().finally(()=>openInvitation())}
   }
   else loadSavedMusic();
+  if(isGuestDraft()&&isSampleRequest())openSampleInvitation();
   }finally{document.documentElement.classList.remove('luma-booting')}
 })();
 

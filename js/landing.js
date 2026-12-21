@@ -13,6 +13,7 @@
   };
   const colors = { forest: '#25463B', sage: '#63745B', rose: '#995E5D' };
   let selectedEvent = 'wedding';
+  let selectedColor = 'forest';
   const tabs = [...document.querySelectorAll('[data-event]')];
   const dialog = document.querySelector('#demo-dialog');
   const form = document.querySelector('#demo-rsvp');
@@ -45,15 +46,43 @@
   });
   document.querySelectorAll('[data-color]').forEach(swatch => swatch.addEventListener('click', () => {
     document.querySelectorAll('[data-color]').forEach(item => item.setAttribute('aria-pressed', String(item === swatch)));
+    selectedColor = swatch.dataset.color;
     document.documentElement.style.setProperty('--event-color', colors[swatch.dataset.color]);
   }));
-  document.querySelector('.preview-open').addEventListener('click', () => {
+  function showDemoDialog() {
     const event = activeEvents()[selectedEvent];
     document.querySelector('#demo-title').textContent = event.names;
     document.querySelector('#demo-date').textContent = event.date;
     document.querySelector('#demo-message').textContent = event.message;
     form.reset(); form.hidden = false; result.hidden = true;
     dialog.showModal();
+  }
+  // The invitation's real opening (envelope, ribbon, doors) plays first. Its scripts load only on the first click,
+  // so the landing page stays light; if they cannot load, the RSVP card opens on its own.
+  let openingReady = null;
+  function load(tag, attributes) {
+    return new Promise((resolve, reject) => {
+      const element = Object.assign(document.createElement(tag), attributes);
+      element.onload = resolve; element.onerror = reject;
+      document.head.append(element);
+    });
+  }
+  function loadOpening() {
+    openingReady ||= ['/js/vendor/gsap.min.js', '/js/vendor/ScrollTrigger.min.js', '/js/ceremony-opening.js?v=onetap-1', '/js/envelope.js?v=onetap-1']
+      .reduce((chain, src) => chain.then(() => load('script', { src })), load('link', { rel: 'stylesheet', href: '/css/ceremony-opening.css?v=onetap-1' }))
+      .catch(error => { openingReady = null; throw error; });
+    return openingReady;
+  }
+  document.querySelector('.preview-open').addEventListener('click', async () => {
+    const event = activeEvents()[selectedEvent];
+    try { await loadOpening(); } catch { showDemoDialog(); return; }
+    window.LumaEnvelope.show({
+      name: event.names,
+      dateText: event.date,
+      lang: window.LumaLandingI18n.current(),
+      appearance: { envelope_color: colors[selectedColor], seal_motif: event.names.includes('&') ? 'monogram' : 'original' },
+      onFinish: showDemoDialog
+    });
   });
   document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
