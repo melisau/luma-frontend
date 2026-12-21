@@ -42,7 +42,7 @@ test('hero text sits above the photo up to 1150px and motion respects reduced mo
 });
 
 test('login copy no longer calls the couple an admin', () => {
-  const main = read('js/main.js');
+  const main = require('./helpers/main-source.cjs')();
   assert.doesNotMatch(main, /'Yönetici girişi'/);
   assert.doesNotMatch(main, /yeni bir yönetici hesabı/);
   assert.match(main, /'Hesabına giriş yap'/);

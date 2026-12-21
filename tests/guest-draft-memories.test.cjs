@@ -8,11 +8,11 @@ test('the no-login draft keeps the memory section in the phone preview',()=>{
  assert.doesNotMatch(line,/#memories/);
 });
 test('a chosen memory image shows in the invitation before saving',()=>{
- const main=read('js/main.js');
+ const main=require('./helpers/main-source.cjs')();
  assert.match(main,/function showMemoryCoverInInvitation\(src\)/);
  assert.equal((main.match(/showMemoryCoverInInvitation\(/g)||[]).length>=4,true);
 });
 test('memory buttons in the draft explain why nothing is added',()=>{
- const main=read('js/main.js');
+ const main=require('./helpers/main-source.cjs')();
  assert.match(main,/isGuestDraft\(\)&&b\.closest\('#memories'\)\)\{toast\(GUEST_DRAFT_MEMORY_NOTE\)/);
 });

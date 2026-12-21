@@ -30,6 +30,6 @@ test('every invitation font has a drawing font and the file name is safe',()=>{
 });
 test('button and script are on the page',()=>{
  const app=read('app.html');
- assert.ok(app.includes('id="storyImageBtn"'));assert.ok(app.indexOf('/js/story-image.js')<app.indexOf('/js/main.js'));
- assert.ok(read('js/main.js').includes("document.getElementById('storyImageBtn').onclick"));
+ assert.ok(app.includes('id="storyImageBtn"'));assert.ok(app.indexOf('/js/story-image.js')<app.indexOf('/js/app/'));
+ assert.ok(require('./helpers/main-source.cjs')().includes("document.getElementById('storyImageBtn').onclick"));
 });

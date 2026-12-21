@@ -1,6 +1,6 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
 const app=fs.readFileSync(path.join(__dirname,'../app.html'),'utf8');
-const main=fs.readFileSync(path.join(__dirname,'../js/main.js'),'utf8');
+const main=require('./helpers/main-source.cjs')();
 
 test('settings do not offer a Premium plan that does not exist',()=>{
  const start=app.indexOf('<section class="settings-card plan-settings">'),card=app.slice(start,app.indexOf('</section>',start));

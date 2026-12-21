@@ -46,8 +46,8 @@ test('owner gets the full personal link',async()=>{
  assert.equal(link.url,'https://x/e/T#g=gid.tok');assert.equal(calls[0].options.method,'GET');
 });
 test('invitation, panel and QR are wired to personal links',()=>{
- const main=fs.readFileSync(path.join(__dirname,'../js/main.js'),'utf8'),app=fs.readFileSync(path.join(__dirname,'../app.html'),'utf8'),data=fs.readFileSync(path.join(__dirname,'../js/event-data.js'),'utf8'),config=fs.readFileSync(path.join(__dirname,'../js/config.js'),'utf8');
- assert.ok(app.indexOf('/js/guest-access.js')>-1&&app.indexOf('/js/guest-access.js')<app.indexOf('/js/main.js'));
+ const main=require('./helpers/main-source.cjs')(),app=fs.readFileSync(path.join(__dirname,'../app.html'),'utf8'),data=fs.readFileSync(path.join(__dirname,'../js/event-data.js'),'utf8'),config=fs.readFileSync(path.join(__dirname,'../js/config.js'),'utf8');
+ assert.ok(app.indexOf('/js/guest-access.js')>-1&&app.indexOf('/js/guest-access.js')<app.indexOf('/js/app/'));
  assert.match(app,/id="guestCodeForm"/);assert.match(app,/name="eventInviteMode" value="personal"/);
  assert.match(main,/await LumaGuestAccess\.prepare\(LumaConfig\.publicEventToken\(\)\)/);
  assert.match(main,/invite_mode==='personal'\)return openPersonalLink\(guest\)/);

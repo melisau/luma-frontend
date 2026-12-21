@@ -1,6 +1,6 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
-const main=read('js/main.js'),app=read('app.html');
+const main=require('./helpers/main-source.cjs')(),app=read('app.html');
 
 for(const slug of ['gizlilik','aydinlatma','kosullar']){
  test(`/${slug} page exists, links the others and names the contact`,()=>{

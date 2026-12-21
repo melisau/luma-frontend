@@ -51,8 +51,8 @@ test('a failed link closes the empty tab',async()=>{
  await assert.rejects(s.send({id:'g'},{eventToken:'t',open:()=>tab}),/alınamadı/);assert.ok(tab.closed);
 });
 test('guest list and forms are wired up',()=>{
- const app=read('app.html'),main=read('js/main.js');
- assert.ok(app.indexOf('/js/invite-sender.js')<app.indexOf('/js/main.js'));
+ const app=read('app.html'),main=require('./helpers/main-source.cjs')();
+ assert.ok(app.indexOf('/js/invite-sender.js')<app.indexOf('/js/app/'));
  for(const id of ['guestPhoneInput','filterUnopenedCount','data-filter="unopened"','class="invite-col hidden">DAVET'])assert.ok(app.includes(id),id);
  for(const needle of ["phone:document.getElementById('guestPhoneInput')",'name="phone"','phone:form.elements.phone.value','data-whatsapp','whatsappPersonalLink','inviteMessageTemplate','function sendInviteWhatsApp'])assert.ok(main.includes(needle),needle);
  const lines=main.split(/\r?\n/);assert.ok(lines.some(l=>l.includes("activeGuestFilter==='unopened'&&LumaInviteSender.needsReminder(g)")));

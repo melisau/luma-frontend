@@ -1,6 +1,6 @@
 // Keyboard and screen-reader behaviour for #modal (RSVP, photo upload, message, viewers):
 // focus moves into the window when it opens, Tab stays inside it, and focus returns to
-// the button that opened it. Esc is already handled in main.js. The window itself takes
+// the button that opened it. Esc is already handled in js/app/04-account.js. The window itself takes
 // focus (not the first field) so phones do not pop up the keyboard on open.
 (function (root) {
   const SELECTOR = 'a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';

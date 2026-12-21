@@ -17,7 +17,7 @@ test('active owner is renewed quietly, idle owner is warned, then told it ended'
  assert.equal(decide(0,5),'expired');
  assert.equal(decide(null,5),'none');
 });
-test('panel loads the session keeper before main.js',()=>{
- const i=app.indexOf('/js/admin-session.js'),m=app.indexOf('/js/main.js');
+test('panel loads the session keeper before the app scripts',()=>{
+ const i=app.indexOf('/js/admin-session.js'),m=app.indexOf('/js/app/');
  assert.ok(i>0&&i<m);
 });

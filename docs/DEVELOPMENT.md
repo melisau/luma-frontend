@@ -30,7 +30,7 @@ frontend/
 │   ├── config.local.example.js
 │   ├── config.production.example.js
 │   ├── event-data.js       # Backend API client
-│   ├── main.js             # Panel, invitation, forms
+│   ├── app/                # Panel, editor and invitation, split by area (loaded in file order)
 │   ├── gallery.js          # Photo gallery and moderation
 │   ├── upload.js           # Guest photo upload
 │   └── qr.js               # QR code generation

@@ -1,5 +1,5 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const vm=require('node:vm');const fs=require('node:fs');const path=require('node:path');
-const source=fs.readFileSync(path.join(__dirname,'../js/main.js'),'utf8');const handler=source.slice(source.indexOf('function memoryRetentionPayload(){'));
+const source=require('./helpers/main-source.cjs')();const handler=source.slice(source.indexOf('function memoryRetentionPayload(){'));
 function setup({enabled=false,date='',confirm=false,previous=null}={}){
  const fields={eventSettingsRetentionEnabled:{checked:enabled},eventSettingsRetentionDate:{value:date},eventSettingsRetentionConfirm:{checked:confirm}};
  const context={Date,currentEventMeta:()=>({memory_delete_at:previous}),document:{getElementById:id=>fields[id]},LumaDates:{toLocalInput:value=>value.slice(0,16)}};

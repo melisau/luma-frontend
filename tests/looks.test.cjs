@@ -57,7 +57,7 @@ test('fonts, looks and colour scheme are wired into the pages',()=>{
  const app=read('app.html'),css=read('css/looks.css'),fonts=read('css/fonts.css');
  for(const family of ['Playfair Display','Great Vibes'])assert.match(fonts,new RegExp(`font-family:'${family}'`));
  assert.match(css,/\.invitation\[data-font=modern\]/);assert.match(css,/\.invitation\[data-font=script\]/);
- assert.ok(app.indexOf('/js/looks.js')<app.indexOf('/js/main.js')&&app.indexOf('/js/wording.js')<app.indexOf('/js/main.js'));
+ assert.ok(app.indexOf('/js/looks.js')<app.indexOf('/js/app/')&&app.indexOf('/js/wording.js')<app.indexOf('/js/app/'));
  assert.match(app,/name="color-scheme" content="light only"/);
- assert.match(read('js/main.js'),/LumaLooks\.init\(\);\r?\nLumaWording\.init\(\);/);
+ assert.match(require('./helpers/main-source.cjs')(),/LumaLooks\.init\(\);\r?\nLumaWording\.init\(\);/);
 });
