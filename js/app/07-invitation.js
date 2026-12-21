@@ -63,7 +63,7 @@ function showPublicLoadError(){
   document.getElementById('publicLoadError').classList.remove('hidden');
   document.getElementById('publicLoadErrorText').textContent=LumaEventData.lastError||'Davetiye şu anda yüklenemedi.';
   document.getElementById('eventUnlockForm').classList.toggle('hidden',!LumaEventData.accessRequired);
-  document.getElementById('retryPublicLoad').classList.toggle('hidden',LumaEventData.accessRequired||LumaEventData.personalRequired);
+  document.getElementById('retryPublicLoad').classList.toggle('hidden',LumaEventData.accessRequired||LumaEventData.personalRequired||LumaEventData.notFound);
 }
 // Personal links: a further device asks for the code sent to the guest's e-mail.
 function showGuestAccessProblem(result){

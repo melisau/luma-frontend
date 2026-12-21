@@ -146,7 +146,12 @@ html.envelope-locked,html.envelope-locked body{overflow:hidden!important;overscr
 [data-pattern=floral_cut] .envelope-pocket,[data-pattern=floral_cut] .envelope-pocket:after,[data-pattern=floral_cut] .envelope-flap{background-size:52px 52px,auto,auto}
 [data-pattern=floral_cut] .envelope-letter:after{background-size:52px 52px}
 
-.data-load-feedback{margin:20px;padding:16px;border:1px solid #c9b094;border-radius:8px;background:#fff7eb;color:#6b4631}.public-load-error{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;padding:24px}.public-load-error button{padding:14px 24px;cursor:pointer}.logistics-text{white-space:pre-line;overflow-wrap:anywhere}.logistics-section:has(article:not(.hidden)){padding-block:40px}.logistics-section:not(:has(article:not(.hidden))){display:none}
+.data-load-feedback{margin:20px;padding:16px;border:1px solid #c9b094;border-radius:8px;background:#fff7eb;color:#6b4631}.public-load-error{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;padding:24px}.public-load-error button{padding:14px 24px;cursor:pointer}
+.public-load-error h1{font-family:var(--serif);font-weight:500;font-size:clamp(32px,6vw,44px);color:var(--brand-primary,#25463B);margin:0}
+.public-load-error p{max-width:460px;margin:0;color:var(--brand-muted,#646F65);line-height:1.6}
+.public-load-error button{border:1px solid var(--brand-primary,#25463B);border-radius:999px;background:var(--brand-primary,#25463B);color:#fff;font:600 15px var(--sans)}
+.public-load-error button.text-btn{background:none;border:0;color:var(--brand-primary,#25463B);padding:8px}
+.public-load-home{color:var(--brand-primary,#25463B);font-size:14px;text-underline-offset:3px}.logistics-text{white-space:pre-line;overflow-wrap:anywhere}.logistics-section:has(article:not(.hidden)){padding-block:40px}.logistics-section:not(:has(article:not(.hidden))){display:none}
 
 #eventUnlockForm{width:min(100%,360px);display:grid;gap:14px;text-align:left}#eventUnlockForm input{width:100%;padding:14px;border:1px solid #ccbfae;border-radius:8px;font:inherit}#eventUnlockForm label{font-size:12px;letter-spacing:.08em}#eventUnlockForm button{background:#2c342b;color:#fff;border:0;border-radius:8px}#eventUnlockFeedback{color:#873f43}
 
