@@ -109,3 +109,21 @@
 .envelope-intro:not(.is-opening) .wax-seal{animation:photo-seal-heartbeat 2s ease-in-out infinite}
 @keyframes photo-seal-heartbeat{0%,40%,100%{scale:1}10%,28%{scale:1.07}18%{scale:1.015}}
 @media(prefers-reduced-motion:reduce){.envelope-intro .wax-seal{animation:none}}
+
+/* One-tap opening: gold dust, a breathing light behind the seal, the guest's name and a settling hero. */
+.opening-sparkles{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.s1-heading .opening-guest{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.6vw,28px);margin:14px 0 -4px;letter-spacing:.01em}
+.s1-heading .opening-guest[hidden]{display:none}
+.luxury-opening .s1-glow{position:absolute;left:50%;top:52%;width:clamp(120px,17vw,170px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;z-index:6;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--opening-text,#E0C998),transparent 45%) 0,color-mix(in srgb,var(--opening-text,#E0C998),transparent 80%) 38%,transparent 68%);box-shadow:0 0 0 1px color-mix(in srgb,var(--opening-text,#E0C998),transparent 55%);animation:seal-glow 2.6s ease-in-out infinite}
+@keyframes seal-glow{0%,100%{scale:.82;opacity:.25}50%{scale:1.12;opacity:.85}}
+.gatefold-card{will-change:transform}
+.invitation.just-opened .invite-hero>img{animation:hero-settle 2.6s cubic-bezier(.22,.61,.36,1) both}
+.invitation.just-opened .hero-copy>*{animation:hero-rise .9s cubic-bezier(.22,.61,.36,1) both}
+.invitation.just-opened .hero-copy>:nth-child(2){animation-delay:.12s}
+.invitation.just-opened .hero-copy>:nth-child(3){animation-delay:.24s}
+.invitation.just-opened .hero-copy>:nth-child(4){animation-delay:.34s}
+.invitation.just-opened .hero-copy>:nth-child(5){animation-delay:.42s}
+.invitation.just-opened .hero-copy>:nth-child(n+6){animation-delay:.5s}
+@keyframes hero-settle{from{transform:scale(1.08)}to{transform:none}}
+@keyframes hero-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.luxury-opening .s1-glow{animation:none;opacity:.4}.invitation.just-opened .invite-hero>img,.invitation.just-opened .hero-copy>*{animation:none}}
