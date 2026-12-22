@@ -30,6 +30,7 @@ frontend/
 │   ├── config.local.example.js
 │   ├── config.production.example.js
 │   ├── scenes.js           # Scrolling invitation themes (Kemerli Kapı)
+│   ├── editor-steps.js     # The editor's five steps: which panel belongs where
 │   ├── event-data.js       # Backend API client
 │   ├── app/                # Panel, editor and invitation, split by area (loaded in file order)
 │   ├── gallery.js          # Photo gallery and moderation

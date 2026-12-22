@@ -1,0 +1,79 @@
+/* Five-step editor (js/editor-steps.js): steps on the left, one step's settings, the live phone on the
+   right. On phones the preview stays on top and the steps move to a bar at the bottom. */
+.editor-preview-layout{--stick:94px;display:grid;grid-template-columns:184px minmax(0,1fr) minmax(280px,340px);gap:28px;align-items:start}
+body.guest-draft .editor-preview-layout{--stick:20px}
+.editor-panel[hidden]{display:none}
+.editor-preview-layout>.editor-grid{grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.step-heading{grid-column:1/-1}
+.step-heading h2{font:500 36px/1.1 var(--serif);letter-spacing:-.02em;color:var(--color-primary);margin:0 0 6px}
+.step-heading h2:focus{outline:none}
+.step-heading p{margin:0 0 4px;font-size:15px;line-height:1.5;color:var(--color-text-muted);max-width:60ch}
+
+.editor-rail{position:sticky;top:var(--stick)}
+.editor-rail-steps{display:grid;gap:4px}
+.editor-rail button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--color-text-muted);font:500 15px/1.2 var(--sans);text-align:left;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out)}
+.editor-rail button:hover{background:#25463b0d}
+.editor-rail button[aria-current]{background:#e6ede2;color:#1c382f}
+.editor-rail b{font-weight:inherit}.editor-rail button[aria-current] b{font-weight:700}
+.editor-rail svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.editor-rail em{margin-left:auto;font-style:normal;color:#2f6b4e}.editor-rail .is-ready em::before{content:"✓"}
+.editor-rail .invitation-progress-note{margin:18px 12px 0;font-size:13px;line-height:1.5}
+
+/* The step title already says what these panels are. */
+:is(.looks-panel,.opening-style-panel)>.editor-panel-head,.editor-preview-layout .editor-panel-head>span{display:none}
+.editor-more{border-top:1px solid var(--color-border);margin-top:18px}
+.editor-more summary{display:flex;align-items:center;gap:10px;min-height:52px;font-size:15px;font-weight:600;cursor:pointer;list-style:none}
+.editor-more summary::-webkit-details-marker{display:none}
+.editor-more summary small{margin-left:auto;font-size:14px;font-weight:400}
+.editor-more summary::after{content:"";width:8px;height:8px;margin-right:4px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg);transition:transform var(--dur-fast) var(--ease-out)}
+.editor-more[open] summary::after{transform:translateY(2px) rotate(225deg)}
+
+.editor-preview-layout .editor-actions{position:sticky;bottom:12px;z-index:5;gap:10px;border-radius:14px;box-shadow:var(--shadow-md)}
+.editor-actions [hidden]{display:none!important}
+/* One main action at a time: "Devam" until the last step, saving after it. */
+.editor-grid:not([data-step=photos]) .editor-actions [type=submit]{background:var(--color-surface);border:1px solid var(--color-border-strong);color:var(--color-primary)}
+
+.editor-mobile-preview{position:sticky;top:var(--stick);display:grid;justify-items:center;gap:14px;min-width:0;max-height:none;padding:18px 16px 20px;overflow:visible;border:0;border-radius:20px;background:#dfe6d9}
+.preview-switch{display:flex;padding:4px;border-radius:12px;background:#fff}
+.preview-switch button{min-height:40px;padding:0 18px;border:0;border-radius:9px;background:none;color:var(--color-text);font:600 14px var(--sans);cursor:pointer}
+.preview-switch button[aria-pressed=true]{background:var(--color-primary);color:#fff}
+.editor-phone{position:relative;box-sizing:content-box;max-width:calc(100% - 12px);width:max(200px,calc((100dvh - 340px)/2));height:auto;aspect-ratio:1/2;border:6px solid #0d1512;border-radius:34px;box-shadow:0 26px 40px -22px #0009;background:#fff;overflow:hidden}
+.editor-phone iframe{position:absolute;left:0;top:0;width:390px;height:780px;border:0;transform:none;transform-origin:0 0}
+.editor-actions button{white-space:nowrap}
+:is(.looks-panel,.opening-style-panel)>.editor-panel-head+.editor-field{margin-top:0}
+.editor-mobile-preview>.editor-field{width:100%;margin:0}
+.editor-mobile-preview>.preview-save{display:none}
+
+@media(max-width:1180px){.editor-preview-layout .editor-actions>span{display:none}.editor-preview-layout .editor-actions>[type=submit]{margin-left:auto}}
+@media(max-width:1180px) and (min-width:851px){.editor-preview-layout{grid-template-columns:minmax(0,1fr) 270px;gap:18px}.editor-rail{position:static;grid-column:1/-1}.editor-rail-steps{grid-template-columns:repeat(5,minmax(0,1fr))}.editor-rail .invitation-progress-note{margin-top:8px}}
+@media(max-width:850px){
+  .editor-preview-layout{--stick:66px;display:flex;flex-direction:column;align-items:stretch;gap:18px;padding-bottom:64px}
+  body.guest-draft .editor-preview-layout{--stick:0px}
+  .editor-preview-layout>.editor-grid{width:100%}
+  .editor-mobile-preview{order:-1;z-index:8;display:block;height:min(32svh,262px);margin-inline:-15px;padding:14px 0 0;border-radius:0 0 20px 20px;overflow:hidden;box-shadow:0 8px 18px -14px #0007;transition:height var(--dur-panel) var(--ease-out)}
+  .editor-mobile-preview .editor-phone{width:154px;margin:0 auto;border-width:4px;border-radius:22px}
+  .preview-switch{position:absolute;z-index:2;left:12px;top:12px;flex-direction:column;box-shadow:none}
+  .preview-switch button{min-height:44px;padding:0 14px}
+  .editor-mobile-preview>.editor-field,.editor-mobile-preview>.editor-fullscreen-preview{display:none}
+  .editor-mobile-preview>.preview-save{position:absolute;z-index:2;top:12px;right:12px;display:flex!important;min-height:44px;padding:0 16px}
+  /* Typing needs the room more than the preview does. */
+  .editor-preview-layout:has(.editor-grid :is(input:not([type]),input[type=text],textarea):focus) .editor-mobile-preview{height:120px}
+  .editor-rail{position:fixed;inset:auto 0 0;top:auto;z-index:15;padding:6px 6px max(6px,env(safe-area-inset-bottom));background:var(--color-surface);border-top:1px solid var(--color-border)}
+  .editor-rail-steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+  .editor-rail button{position:relative;flex-direction:column;justify-content:center;gap:4px;min-height:52px;padding:0;font-size:12px;text-align:center}
+  .editor-rail em{position:absolute;top:2px;right:calc(50% - 22px);font-size:12px;font-weight:700}
+  .editor-rail .invitation-progress-note{display:none}
+  .step-heading h2{font-size:30px}
+  .editor-preview-layout .editor-actions{position:static;flex-wrap:nowrap;box-shadow:none}
+  .editor-preview-layout .editor-actions>span{display:none}
+  .editor-actions>.editor-next,.editor-actions>[type=submit]{flex:1}
+  .editor-grid:not([data-step=photos]) .editor-actions>[type=submit]{display:none!important}
+  #inviteEditorView .editor-heading{display:block;margin-bottom:14px}
+  #inviteEditorView .editor-heading .eyebrow{display:none}
+  #inviteEditorView .editor-heading h1{font-size:28px;margin:0 0 10px}
+  .editor-heading-actions{flex-wrap:nowrap;justify-content:flex-start}
+  .editor-heading-actions #editorPreviewBtn{margin-left:auto}
+  .toast{bottom:84px}
+}
+/* Horizontal clipping must not make body an unbounded sticky scroll container. */
+body{overflow-x:clip}

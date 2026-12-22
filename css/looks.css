@@ -5,26 +5,15 @@
 .invitation[data-font=script] .hero-copy h1,.invitation[data-font=script] .signature,.luxury-opening[data-font=script] .opening-name{font-family:'Great Vibes','Cormorant Garamond',cursive;font-weight:400;letter-spacing:0}
 .invitation[data-font=script] .hero-copy h1 i{font-style:normal}
 
-/* Ready-made looks panel: each card shows the envelope beside the invitation paper. */
-.looks-panel .look-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:12px;margin-top:14px}
-.look-option{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:0;border:1px solid #e4e1d9;border-radius:14px;background:#fff;text-align:left;cursor:pointer;overflow:hidden;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
-.look-option:hover{border-color:#c9cfc4;box-shadow:0 8px 22px #20231f14;transform:translateY(-2px)}
-.look-option:focus-visible{outline:2px solid #25463B;outline-offset:2px}
-.look-option.selected{border-color:#25463B;box-shadow:0 0 0 1px #25463B,0 8px 22px #25463b1f}
-.look-swatch{display:flex;align-items:center;justify-content:center;gap:10px;height:96px;padding:12px 14px;background:#f3f1ec;border-bottom:1px solid #00000010}
-.look-envelope{position:relative;flex:0 0 58px;height:42px;border-radius:4px;box-shadow:0 2px 6px #0000001f;overflow:hidden}
-.look-envelope::before{content:'';position:absolute;inset:0 0 auto;height:62%;background:#00000017;clip-path:polygon(0 0,100% 0,50% 100%)}
-.look-envelope i{position:absolute;left:50%;top:62%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;box-shadow:0 0 0 2px #ffffff40}
-.look-card{flex:0 0 64px;height:72px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:8px 9px;border-radius:4px;box-shadow:0 2px 8px #0000001a}
-.look-card b{font-size:20px;line-height:1;font-weight:500;margin-bottom:2px}
-.look-card em{display:block;height:4px;border-radius:2px}
-.look-card em:nth-of-type(2){width:80%}
-.look-card em:nth-of-type(3){width:60%}
-.look-font-classic{font-family:'Cormorant Garamond',Georgia,serif}
-.look-font-modern{font-family:'Playfair Display',Georgia,serif}
-.look-font-script{font-family:'Great Vibes',cursive;font-weight:400!important}
-.look-font-clean{font-family:'Manrope',Arial,sans-serif;font-weight:600!important}
-.look-body{display:flex;flex-direction:column;gap:3px;padding:11px 13px 13px}
+/* Ready-made looks panel: each card shows the opening the look sets up. */
+.looks-panel .look-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px;margin-top:18px}
+.look-option{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.look-swatch{display:block;aspect-ratio:288/380;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px #20231f26;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease}
+.look-swatch img{display:block;width:100%;height:100%;object-fit:cover}
+@media(hover:hover){.look-option:hover .look-swatch{transform:translateY(-3px);box-shadow:0 12px 24px -10px #20231f59}}
+.look-option:focus-visible{outline:none}.look-option:focus-visible .look-swatch{outline:2px solid #25463B;outline-offset:4px}
+.look-option.selected .look-swatch{box-shadow:0 0 0 3px var(--brand-surface,#FFFDFA),0 0 0 5px #25463B}
+.look-body{display:flex;flex-direction:column;gap:3px;padding:11px 2px 0}
 .look-option strong{font-size:14px;font-weight:600;color:#20231f}
 .look-option small{font-size:13px;line-height:1.45;color:#7a7c75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .look-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#2f5a3f}
@@ -34,13 +23,7 @@
 .look-option.selected .look-check{display:grid}
 .look-status{font-size:13px;color:#4d5049;min-height:1em;margin:10px 0 0}
 .font-field{margin-top:12px}
-@media(prefers-reduced-motion:reduce){.look-option{transition:none}.look-option:hover{transform:none}}
-
-/* Kemerli Kapı looks show the closed doors. */
-.look-doors{position:relative;gap:0;padding:0;overflow:hidden;background:url('/assets/images/opening/embossed-paper.webp') center/108% auto,var(--door);background-blend-mode:multiply}
-.look-doors i{width:34px;height:74px;margin-top:22px;border:1px solid #6b4f1c66}
-.look-doors i:first-child{border-radius:34px 0 0 0}.look-doors i:nth-child(2){border-left:0;border-radius:0 34px 0 0}
-.look-doors b{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-13px 0 0 -17px;background:url('/assets/images/opening/stamp.png') center/165% auto no-repeat}
+@media(prefers-reduced-motion:reduce){.look-swatch{transition:none}.look-option:hover .look-swatch{transform:none}}
 
 /* Ready-made wording */
 .wording-btn{margin:6px 0 4px;grid-column:1/-1;justify-self:start}
@@ -50,4 +33,5 @@
 .wording-card small{display:block;font-size:13px;letter-spacing:.4px;color:#8a8a82}
 .wording-card strong{display:block;font-family:var(--serif);font-size:20px;font-weight:500;margin:4px 0}
 .wording-card p{font-size:12px;line-height:1.6;color:#4d5049;margin:0 0 10px}
-@media(max-width:700px){.looks-panel .look-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Phones: one row to swipe, so the colours below stay close. */
+@media(max-width:700px){.looks-panel .look-grid{display:flex;gap:12px;margin-inline:-24px;padding:6px 24px 8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:24px}.look-option{flex:0 0 132px;scroll-snap-align:start}}

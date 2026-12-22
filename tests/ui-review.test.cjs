@@ -13,11 +13,10 @@ test('the guest invitation shows the couple, not the product name',()=>{
  assert.equal(m(''),'');
  assert.match(require('./helpers/main-source.cjs').compact(),/#invitation \.invite-brand'\)\.forEach\(el=>\(el\.textContent=monogram\|\|'Liora'\)\)/);
 });
-test('phones get two stat cards and two looks per row, and a 44px step link',()=>{
+test('phones get two stat cards and one row of looks to swipe',()=>{
  const css=read('css/styles.css');
  assert.match(css,/@media\(max-width:700px\)\{\.stats-grid\{grid-template-columns:1fr 1fr/);
- assert.match(read('css/looks.css'),/\.looks-panel \.look-grid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/);
- assert.match(read('css/invitation-progress.css'),/\.invitation-progress-step button\{min-height:44px/);
+ assert.match(read('css/looks.css'),/@media\(max-width:700px\)\{\.looks-panel \.look-grid\{display:flex;[^}]*overflow-x:auto/);
 });
 test('landing sample invitations use plain, natural copy',()=>{
  const i18n=read('js/landing-i18n.js');
