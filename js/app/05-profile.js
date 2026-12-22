@@ -1,7 +1,9 @@
 // Event header and profile page: event switcher, saved contacts and the event list.
-const defaultCover = LumaConfig.defaultCover;
+// The default photo follows the event type picked in the editor.
+const currentDefaultCover = () =>
+  LumaConfig.coverFor(document.getElementById('eventTypeSelect')?.value);
 let eventDate = new Date(),
-  pendingCover = defaultCover;
+  pendingCover = LumaConfig.defaultCover;
 const dateInput = document.getElementById('eventDateInput'),
   coverInput = document.getElementById('coverImageInput'),
   coverPreview = document.getElementById('coverPreview'),
@@ -17,7 +19,7 @@ function hydrateEventUI() {
     if (dateInput) dateInput.value = LumaDates.toLocalInput(eventDate);
     updateDateContent(eventDate);
   }
-  const cover = inv?.cover_url || defaultCover;
+  const cover = inv?.cover_url || LumaConfig.coverFor(inv?.presentation?.event_type);
   pendingCover = cover;
   if (coverPreview) coverPreview.src = cover;
   const inviteCover = document.getElementById('inviteCoverImage');

@@ -8,16 +8,48 @@
   // The cards open in place; the link under each one leads to the whole invitation.
   document.querySelectorAll('.theme-front').forEach(front => front.addEventListener('click', () => {
     const phone = front.closest('.theme-phone');
+    const film = front.querySelector('video');
     phone.classList.add('is-open');
     front.disabled = true;
+    if (film && matchMedia('(prefers-reduced-motion: reduce)').matches) showEnd(film);
+    else film?.play().catch(() => {});
     front.closest('.theme').querySelector('.text-link').focus({ preventScroll: true });
     // Closes again once it is out of sight, so it can be opened again.
     const watch = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) return;
       watch.disconnect(); phone.classList.remove('is-open'); front.disabled = false;
+      if (film) { film.pause(); film.currentTime = 0; }
     });
     watch.observe(phone);
   }));
+  // The new openings are recordings of the invitations themselves. Each one loads once its card is in view.
+  function showEnd(film) {
+    const jump = () => { film.currentTime = film.duration; };
+    if (film.readyState) jump(); else { film.addEventListener('loadedmetadata', jump, { once: true }); film.load(); }
+  }
+  const near = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    near.unobserve(target); target.preload = 'auto';
+  }), { threshold: 0.5 });
+  document.querySelectorAll('.theme-film').forEach(film => near.observe(film));
+  const tabs = [...document.querySelectorAll('.theme-tabs [role=tab]')];
+  function pick(tab) {
+    tabs.forEach(other => {
+      const on = other === tab;
+      other.setAttribute('aria-selected', String(on)); other.tabIndex = on ? 0 : -1;
+      document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => pick(tab));
+    tab.addEventListener('keydown', event => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const next = tabs[(index + step + tabs.length) % tabs.length];
+      pick(next); next.focus();
+    });
+  });
   const menuButton = document.querySelector('.menu-toggle');
   const menu = document.querySelector('#mobile-menu');
   function updateMenuLabel() { menuButton.setAttribute('aria-expanded', String(!menu.hidden)); menuButton.setAttribute('aria-label', window.LumaLandingI18n.menuLabel(!menu.hidden)); }
