@@ -33,13 +33,25 @@ window.LumaPresentation={
   decorate(target,data){target.dataset.paper=data.paper_style;target.dataset.paperTexture=data.paper_texture;target.style.setProperty('--paper-color',/^#[0-9a-f]{6}$/i.test(data.paper_color)?data.paper_color:this.defaults.paper_color);target.style.setProperty('--paper-ink',/^#[0-9a-f]{6}$/i.test(data.paper_text)?data.paper_text:this.defaults.paper_text)},
   preview(){const data=this.readEditor();const preset=document.getElementById('buttonRadiusPreset');const radius=data.button_radius===null?'':String(data.button_radius);preset.value=['','0','8','16','999'].includes(radius)?radius:'custom';document.getElementById('openingBackgroundPicker').value=/^#[0-9a-f]{6}$/i.test(data.opening_background_color||'')?data.opening_background_color:'#17352B';document.getElementById('openingTextPicker').value=/^#[0-9a-f]{6}$/i.test(data.opening_text_color||'')?data.opening_text_color:'#E0C998';const sample=document.querySelector('.paper-sample');this.decorate(sample,data);sample.classList.toggle('hidden',data.paper_style==='none');
     const openingEnabled=document.getElementById('openingStyle').value==='envelope';
-    document.querySelector('.envelope-customization').classList.toggle('hidden',!openingEnabled);
-    document.querySelector('.opening-description').classList.toggle('hidden',!openingEnabled);
+    this.syncOpeningFields();
     for(const key of ['opening_background_color','opening_text_color'])document.querySelector(`[data-presentation=${key}]`).closest('.editor-field').classList.toggle('hidden',!openingEnabled);
     for(const key of ['paper_texture','paper_target','paper_color','paper_text'])document.querySelector(`[data-presentation=${key}]`).closest('.editor-field').classList.toggle('hidden',data.paper_style==='none');
     for(const key of ['transition_target','transition_color'])document.querySelector(`[data-presentation=${key}]`).closest('.editor-field').classList.toggle('hidden',data.section_transition==='none');
     const columns=document.querySelector('[data-presentation=photo_columns]');columns.disabled=data.photo_layout!=='grid';columns.closest('.editor-field').classList.toggle('hidden',data.photo_layout!=='grid');
     window.LumaEditorPreview?.schedule()},
+  // Each opening shows only the settings it uses; the paper colour is named after what it paints.
+  syncOpeningFields(){
+    const style=document.getElementById('openingStyle').value,theme=window.LumaScenes?.EDITOR?.[style],envelope=style==='envelope';
+    const fields=document.querySelector('.envelope-customization'),note=document.querySelector('.opening-description');
+    fields.classList.toggle('hidden',!envelope&&!theme);note.classList.toggle('hidden',!envelope&&!theme);
+    if(fields.dataset.opening===style||(!envelope&&!theme))return;
+    fields.dataset.opening=style;
+    const field=id=>document.getElementById(id)?.closest('.editor-field');
+    for(const id of ['envelope_color','ribbon_color'])field(id)?.classList.toggle('hidden',Boolean(theme)&&!theme.fields.includes(id));
+    document.querySelector('[data-presentation=opening_hand]')?.closest('.editor-field').classList.toggle('hidden',Boolean(theme));
+    const label=field('paper_color')?.querySelector('span');if(label)label.textContent=theme?theme.paper:'KURDELELİ KAPAK RENGİ';
+    note.textContent=theme?theme.note:'Bu ayarlar yalnızca “Mühürlü Zarf” açılışında görünür. İlk zarfı ve kurdeleli kapağı mobil önizlemeden inceleyebilirsiniz.';
+  },
   apply(settings={}){
     const data={...this.defaults,...settings};this.current=data;
     const invitationEl=document.getElementById('invitation');if(invitationEl)invitationEl.dataset.font=['classic','modern','script','clean'].includes(data.font)?data.font:'classic';

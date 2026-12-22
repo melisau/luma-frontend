@@ -39,7 +39,7 @@ window.LumaEnvelope={
     layer.querySelector('.wax-seal>span').textContent=motif;
     layer.querySelector('.wax-seal').dataset.motif=options.seal_motif==='monogram'?'monogram':'original';
   },
-  close(){window.LumaCeremony?.close();clearTimeout(this.timer);this.layer?.remove();this.layer=null;document.documentElement.classList.remove('envelope-locked');const invitation=document.getElementById('invitation');if(invitation)invitation.inert=false;},
+  close(){window.LumaCeremony?.close();window.LumaScenes?.close();clearTimeout(this.timer);this.layer?.remove();this.layer=null;document.documentElement.classList.remove('envelope-locked');const invitation=document.getElementById('invitation');if(invitation)invitation.inert=false;},
   show(options){
     const {name,date,appearance,onOpen}=options;
     if(window.LumaCeremony&&window.gsap&&window.ScrollTrigger)return window.LumaCeremony.show(this,options);

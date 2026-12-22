@@ -1,0 +1,114 @@
+/* Scrolling themes (js/scenes.js). --p and --q run from 0 to 1 with the guest's scroll. */
+
+/* ---- Kemerli Kapı: the opening ---- */
+.arch-opening{position:fixed;inset:0;z-index:5000;overflow:hidden;touch-action:none;cursor:pointer;color:var(--card-ink,#403c35);text-align:center;--line:color-mix(in srgb,var(--card,#FFFDF7),#6b4f1c 48%)}
+.arch-doors{position:absolute;inset:0;perspective:max(150vw,150vh);transition:transform 2.1s cubic-bezier(.5,0,.2,1) .2s}
+.arch-door{position:absolute;top:0;bottom:0;width:50%;background-color:var(--card,#FFFDF7);background-image:url('/assets/images/opening/embossed-paper.webp');background-size:200% 100%;background-blend-mode:multiply;transition:transform 1.75s cubic-bezier(.6,.02,.2,1) .3s,opacity .3s 1.75s;will-change:transform}
+.arch-door-left{left:0;transform-origin:0 50%;background-position:0 50%;box-shadow:inset -1px 0 #7c684466}
+.arch-door-right{right:0;transform-origin:100% 50%;background-position:100% 50%;box-shadow:inset 1px 0 #fffc}
+@media(min-aspect-ratio:3/4){.arch-door{background-size:180% auto}}
+.arch-door::after{content:"";position:absolute;inset:0;background:#2a1d0c;opacity:0;transition:opacity 1.5s .3s}
+.arch-door i,.arch-door i::after{position:absolute;border:1.4px solid var(--line);box-shadow:0 1.4px 0 #fff9,inset 0 1.4px 0 #fff6}
+.arch-door i{top:9vh;bottom:15vh;width:min(86%,46vh);opacity:.75}
+.arch-door i::after{content:"";inset:10px;opacity:.6}
+.arch-door-left i,.arch-door-left i::after{right:0;border-right:0;border-radius:min(43vw,46vh) 0 0 0}
+.arch-door-right i,.arch-door-right i::after{left:0;border-left:0;border-radius:0 min(43vw,46vh) 0 0}
+.arch-opening .arch-seal{position:absolute;left:50%;top:50%;width:clamp(104px,29vw,148px);height:auto;aspect-ratio:1;translate:-50% -50%;transform:none;padding:0;border:0;border-radius:0;box-shadow:none;animation:none;background:url('/assets/images/opening/stamp.png') center/165% auto no-repeat;filter:drop-shadow(0 6px 5px #0006);cursor:pointer;transition:transform .22s cubic-bezier(.3,0,.3,1),opacity .35s .3s}
+.arch-opening .arch-seal>span{width:auto;height:auto;letter-spacing:.02em;font:500 clamp(28px,8vw,42px)/1 var(--serif);color:var(--wax,#C9AA78);text-shadow:0 1px 2px #18090b}
+.arch-opening .arch-seal:hover{transform:scale(1.04)}.arch-opening .arch-seal:active,.arch-opening.is-open .arch-seal{transform:scale(.93)}
+.arch-opening .arch-seal:focus-visible{outline:2px solid var(--card-ink,#403c35);outline-offset:4px;border-radius:50%}
+.arch-welcome{position:absolute;left:50%;top:27vh;width:min(46vw,300px);translate:-50% 0;transition:opacity .3s;font-family:var(--serif);font-size:clamp(25px,6.6vw,36px);line-height:1.12}
+.arch-welcome p{margin:0;overflow-wrap:anywhere;text-wrap:balance}.arch-guest{font-style:italic;font-size:.8em;margin-bottom:8px!important}
+.arch-hint{position:absolute;left:0;right:0;bottom:max(6vh,env(safe-area-inset-bottom));margin:0;font:500 14px/1.4 var(--sans);transition:opacity .4s .5s}
+.is-open .arch-doors{transform:scale(1.3)}
+.is-open .arch-door-left{transform:rotateY(-104deg);opacity:0}.is-open .arch-door-right{transform:rotateY(104deg);opacity:0}
+.is-open .arch-door::after{opacity:.42}
+.arch-opening.is-open :is(.arch-seal,.arch-welcome,.arch-hint){opacity:0}
+.arch-opening[data-font=modern]{--serif:'Playfair Display',Georgia,serif}.arch-opening[data-font=clean]{--serif:'Manrope',Arial,sans-serif}
+
+/* ---- Kemerli Kapı: the invitation stays inside the arch ---- */
+.invitation[data-scene=arch]{--wall:max(5.5vw,calc((100vw - 780px)/2));--sill:max(3.6vh,env(safe-area-inset-top));--foot:3vh;--rise:min(calc(50vw - var(--wall)),50vh);--spring:calc(var(--sill) + var(--rise));--gold:color-mix(in srgb,var(--invite-heading,#25463B),#a8781f 42%);--grain:url('/assets/images/paper/cotton-paper.webp') center/420px;background:var(--invite-background,#F8F5EF) var(--grain);background-blend-mode:multiply;text-align:center;scrollbar-width:none}
+.invitation[data-scene=arch]::-webkit-scrollbar{display:none}
+.scene-frame{position:fixed;inset:0;z-index:104;pointer-events:none}
+.scene-frame::before{content:"";position:absolute;inset:0;background:url('/assets/images/opening/embossed-paper.webp') center/cover,var(--scene-paper,#FFFDF7);background-blend-mode:multiply;--hole:radial-gradient(calc(50vw - var(--wall)) var(--rise) at 50% 100%,#0000 calc(100% - 1px),#000) 0 0/100% var(--spring) no-repeat,linear-gradient(#000 0 0) 0 var(--spring)/var(--wall) 100% no-repeat,linear-gradient(#000 0 0) 100% var(--spring)/var(--wall) 100% no-repeat,linear-gradient(#000 0 0) 0 100%/100% var(--foot) no-repeat;-webkit-mask:var(--hole);mask:var(--hole)}
+.scene-frame::after{content:"";position:absolute;left:var(--wall);right:var(--wall);top:var(--sill);bottom:var(--foot);border-radius:50% 50% 0 0/var(--rise) var(--rise) 0 0;box-shadow:inset 0 10px 20px #3c2c1259,inset 6px 0 12px #3c2c1230,inset 0 0 0 1px #6b542c59,0 0 0 5px #ffffff30,0 0 0 6px color-mix(in srgb,var(--scene-paper,#FFFDF7),#6b4f1c 42%)}
+@media(min-aspect-ratio:4/3){.scene-frame::before{background:url('/assets/images/opening/embossed-paper.webp') 0 50%/50% auto no-repeat,url('/assets/images/opening/embossed-paper.webp') 100% 50%/50% auto no-repeat,var(--scene-paper,#FFFDF7);background-blend-mode:multiply}}
+.invitation[data-scene=arch] :is(.invite-nav,.scroll-note,.hero-shade){display:none}
+.invitation[data-scene=arch] .close-invite{color:#403c35;background:#fffdf7e6;border-color:#6b542c59;backdrop-filter:none}
+.invitation[data-scene=arch] :is(.invite-section,.invite-countdown,.invite-footer,.visual-slot){width:auto;max-width:none;margin:0;padding-inline:calc(var(--wall) + 22px);background-image:url('/assets/images/paper/cotton-paper.webp');background-size:420px;background-blend-mode:multiply}
+.invitation[data-scene=arch][data-full-background]>:is(.invite-section,.invite-countdown,.invite-footer,.visual-slot){background-image:none}
+@media(min-width:900px){.invitation[data-scene=arch] :is(.invite-section,.invite-countdown,.invite-footer,.visual-slot){padding-inline:calc(var(--wall) + 80px)}}
+.invitation[data-scene=arch] [data-reveal]{opacity:var(--q,1);transform:translateY(calc((1 - var(--q,1))*26px))}
+
+/* Cover: the photo fades into the paper, names are written in gold below it. */
+.invitation[data-scene=arch] .invite-hero{height:100vh;height:100svh;min-height:560px;display:block}
+.invitation[data-scene=arch] .invite-hero>img{inset:0 var(--wall) auto;width:calc(100% - 2*var(--wall));height:62%;-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000);transform:translateY(calc(var(--cover,0)*18%)) scale(calc(1 + var(--cover,0)*.1))}
+.invitation[data-scene=arch] .hero-copy{position:absolute;left:calc(var(--wall) + 12px);right:calc(var(--wall) + 12px);top:62%;bottom:calc(var(--foot) + 12px);width:auto;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-shadow:none;opacity:calc(1 - var(--cover,0)*1.5);transform:translateY(calc(var(--cover,0)*-8vh))}
+.invitation[data-scene=arch] .hero-copy :is(p,.script){color:var(--invite-text,#242B27);letter-spacing:0;margin:0}
+.invitation[data-scene=arch] .hero-copy .script{font-size:18px;margin-bottom:6px}
+.invitation[data-scene=arch] .hero-copy h1{color:var(--gold);font-size:clamp(42px,min(12.4vw,8vh),84px);letter-spacing:-.02em;line-height:1.04;overflow-wrap:anywhere;padding:.06em .1em}
+.invitation[data-scene=arch][data-font=script] .hero-copy h1{letter-spacing:0}
+.invitation[data-scene=arch] .hero-copy .hero-date{font:600 21px/1.4 'Cormorant Garamond',Georgia,serif;margin-top:8px}
+.invitation[data-scene=arch] .hero-copy .hero-place{font-size:13px;letter-spacing:.06em}
+.invitation[data-scene=arch] .ornament{display:none}
+.invitation[data-scene=arch] h1[tabindex='-1']{outline:none}
+.invitation[data-scene=arch] .hero-rsvp{margin-top:14px;min-height:44px;border-radius:99px;padding:0 24px}
+.invitation[data-scene=arch] .hero-copy h1{-webkit-mask:linear-gradient(100deg,#000 45%,#0000 55%) 0 0/230% 100%;mask:linear-gradient(100deg,#000 45%,#0000 55%) 0 0/230% 100%;transition:-webkit-mask-position 1.7s cubic-bezier(.4,.1,.3,1) 1.15s,mask-position 1.7s cubic-bezier(.4,.1,.3,1) 1.15s}
+.invitation[data-scene=arch].scene-waiting .hero-copy h1{-webkit-mask-position:100% 0;mask-position:100% 0;transition:none}
+
+/* Countdown: held in place while the arch is drawn around it. */
+.invitation[data-scene=arch] .invite-countdown{position:relative;display:flow-root;--tail:calc(min(66vw,330px)*1.53 - min(48vw,250px));height:165svh;padding-block:0}
+.invitation[data-scene=arch] .invite-countdown>p{position:sticky;top:calc(50svh - 74px);margin:calc(50svh - 74px) 0 calc(var(--tail) + 55px);padding:0;font-size:14px;letter-spacing:.04em;opacity:1}
+.invitation[data-scene=arch] #publicCountdown{position:sticky;top:calc(50svh - 38px);margin:calc(-39px - var(--tail)) 0 calc(var(--tail) - 43px - .95*clamp(76px,22vw,128px));flex-wrap:wrap;gap:0 18px}
+.invitation[data-scene=arch] #publicCountdown>i{display:none}
+.invitation[data-scene=arch] #publicCountdown span:first-child{flex:0 0 100%}
+.invitation[data-scene=arch] #publicCountdown span:first-child b{font-size:clamp(76px,22vw,128px);line-height:.95}
+.invitation[data-scene=arch] #publicCountdown :is(b,small){font-variant-numeric:lining-nums tabular-nums}
+.invitation[data-scene=arch] #publicCountdown small{font-size:13px;letter-spacing:.04em}
+.invitation[data-scene=arch] #publicCountdown span:not(:first-child){margin-top:14px}.invitation[data-scene=arch] #publicCountdown span:not(:first-child) b{font-size:26px}
+.invitation .scene-halo{display:block;position:absolute;inset:calc(50svh - min(48vw,250px)) 0 0;pointer-events:none}
+.scene-halo svg{position:sticky;top:calc(50svh - min(48vw,250px));display:block;width:min(66vw,330px);height:auto;margin:0 auto;overflow:visible}
+.scene-halo path{fill:none;stroke:var(--invite-countdown-text,currentColor);stroke-width:.7;opacity:.7;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,1))}
+
+/* Details: one column with a line that grows; the venue sits behind its own small doors. */
+.invitation[data-scene=arch] .detail-grid{display:block;max-width:420px;margin:40px auto 0;border:0}
+.invitation[data-scene=arch] .detail-grid article{border:0;padding:30px 0}
+.invitation[data-scene=arch] .detail-grid article>span{display:none}
+.invitation[data-scene=arch] .detail-grid h3{font-size:25px;margin:8px 0}
+.invitation[data-scene=arch] .detail-grid p{font-size:16px;line-height:1.7}
+.invitation[data-scene=arch] .detail-grid :is(button,a){display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600}
+.invitation[data-scene=arch] .detail-grid article+article::before{content:"";display:block;width:1px;height:54px;margin:-30px auto 26px;background:var(--gold);transform-origin:50% 0;transform:scaleY(var(--q,1))}
+.invitation[data-scene=arch] #detailVenueArticle{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(270px,74%);aspect-ratio:3/3.9;margin:34px auto;padding:38px 26px 12px;opacity:1;transform:none;perspective:700px;border-radius:135px 135px 0 0;background:color-mix(in srgb,var(--invite-background,#F8F5EF),#fff 40%);box-shadow:inset 0 8px 16px #3c2c1240,0 0 0 5px color-mix(in srgb,var(--scene-paper,#FFFDF7),#fff 30%),0 0 0 6px color-mix(in srgb,var(--scene-paper,#FFFDF7),#6b4f1c 42%)}
+.invitation[data-scene=arch] #detailVenueArticle::before{display:none}
+.scene-gate{position:absolute;inset:0;z-index:2;pointer-events:none}
+.scene-gate i{--o:clamp(0,calc(var(--p,1)*1.35 - .3),1);position:absolute;top:0;bottom:0;width:50%;background:url('/assets/images/opening/embossed-paper.webp') 0 50%/200% 100%,var(--scene-paper,#FFFDF7);background-blend-mode:multiply;opacity:clamp(0,calc((1 - var(--o))*5),1);will-change:transform}
+.scene-gate i:first-child{left:0;transform-origin:0 50%;border-radius:135px 0 0 0;box-shadow:inset -1px 0 #7c684466;transform:rotateY(calc(var(--o)*-112deg))}
+.scene-gate i:last-child{right:0;transform-origin:100% 50%;border-radius:0 135px 0 0;background-position:100% 50%;box-shadow:inset 1px 0 #fffc;transform:rotateY(calc(var(--o)*112deg))}
+.invitation[data-scene=arch] .logistics-section{padding-block:0 60px}
+.invitation[data-scene=arch] .logistics-section .detail-grid{display:block;margin-top:0}
+.invitation[data-scene=arch] .logistics-section .detail-grid article{border:0;padding:30px 0}
+.scene-line{display:block;padding:9px 0}
+.scene-line b{display:block;font:600 27px/1.1 var(--serif);color:var(--gold);font-variant-numeric:lining-nums tabular-nums}
+
+/* Reply: the seal is pressed onto the paper. */
+.invitation:not([data-scene]) .scene-reply{display:none}
+.invitation[data-scene=arch] .scene-reply{padding-block:14svh}
+.scene-seal{--s:min(1,calc(var(--p,1)*1.4));display:grid;place-items:center;width:112px;aspect-ratio:1;margin:0 auto;background:url('/assets/images/opening/stamp.png') center/165% auto no-repeat;filter:drop-shadow(0 4px 4px #0005);opacity:clamp(0,calc(var(--p,1)*4),1);transform:scale(calc(1.7 - .7*var(--s))) rotate(calc((1 - var(--s))*-24deg))}
+.scene-seal span{font:500 30px/1 var(--serif);color:#C9AA78;text-shadow:0 1px 2px #18090b}
+.scene-reply h2{font:500 clamp(36px,9vw,56px)/1.08 var(--serif);margin:26px 0 24px;color:var(--invite-heading,#25463B)}
+.scene-reply button{min-height:50px;padding:0 30px;border:0;border-radius:99px;background:var(--invite-button-background,#25463B);color:var(--invite-button-text,#fff);font-size:16px;font-weight:600;transition:transform .15s}
+.scene-reply button:active{transform:scale(.97)}
+
+.invitation[data-scene=arch] .story-section{padding-block:16svh}
+.invitation[data-scene=arch] .story-section>p:nth-of-type(2){font-size:19px;line-height:1.75}
+.invitation[data-scene=arch] .memory-section{display:block}
+.invitation[data-scene=arch] .memory-section>div:first-child>p:nth-of-type(2){font-size:16px;margin-inline:auto}
+.invitation[data-scene=arch] .memory-actions{flex-wrap:wrap;justify-content:center}
+.invitation[data-scene=arch] .memory-actions button{min-height:46px;border-radius:99px;font-size:15px}
+.invitation[data-scene=arch] .memory-collage{width:min(300px,80%);height:auto;aspect-ratio:3/3.9;margin:44px auto 0}
+.invitation[data-scene=arch] .memory-collage>img{border-radius:150px 150px 0 0}
+.invitation[data-scene=arch] .upload-badge{right:-18px;bottom:24px;width:104px;height:104px}
+.invitation[data-scene=arch] .invite-footer{flex-direction:column;gap:10px;padding-block:44px calc(var(--foot) + 40px)}
+.invitation[data-scene=arch] .invite-footer small{margin:0}
+
+@media(prefers-reduced-motion:reduce){.arch-doors,.arch-door,.is-open .arch-doors{transition:none;transform:none!important}.arch-opening{transition:opacity .25s}.arch-opening.is-open{opacity:0}}

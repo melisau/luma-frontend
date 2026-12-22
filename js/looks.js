@@ -7,6 +7,15 @@ window.LumaLooks = {
   },
   FONTS: { classic: 'Klasik · Zarif serif', modern: 'Modern · Belirgin başlıklar', script: 'El yazısı · İsimler kaligrafik', clean: 'Sade · Yalın yazı' },
   LOOKS: [
+    { id: 'kapi-fildisi', name: 'Kemerli Kapı · Fildişi', note: 'Kabartma kâğıt kapılar, fildişi ve zeytin', types: ['wedding', 'engagement', 'nikah'], font: 'script', opening: 'arch_doors',
+      envelope: { envelope_color: '#25463B', paper_color: '#FFFDF7', ribbon_color: '#718CA2', seal_motif: 'monogram', seal_color: '#C9AA78' },
+      palette: { background: '#F8F5EC', text: '#3B3A33', heading: '#5A5B33', hero_text: '#FFFFFF', details_background: '#F1ECDF', memory_background: '#F8F5EC', memory_text: '#3B3A33', badge_background: '#8A5A4A', badge_text: '#FFFFFF', button_background: '#5A5B33', button_text: '#FFFFFF', countdown_background: '#EFE8D8', countdown_text: '#5A5B33' } },
+    { id: 'kapi-adacayi', name: 'Kemerli Kapı · Adaçayı', note: 'Adaçayı yeşili kapılar, kır ve bahçe davetleri için', types: ['wedding', 'nikah', 'baby_shower', 'other'], font: 'script', opening: 'arch_doors',
+      envelope: { envelope_color: '#25463B', paper_color: '#DCE5D2', ribbon_color: '#718CA2', seal_motif: 'monogram', seal_color: '#E0C998' },
+      palette: { background: '#F6F7F0', text: '#2F3A31', heading: '#34543F', hero_text: '#FFFFFF', details_background: '#E8EDDF', memory_background: '#F6F7F0', memory_text: '#2F3A31', badge_background: '#8A6A3F', badge_text: '#FFFFFF', button_background: '#34543F', button_text: '#FFFFFF', countdown_background: '#34543F', countdown_text: '#F6F7F0' } },
+    { id: 'kapi-pudra', name: 'Kemerli Kapı · Pudra', note: 'Pudra pembesi kapılar, gül kurusu yazılar', types: ['wedding', 'engagement', 'henna', 'baby_shower'], font: 'script', opening: 'arch_doors',
+      envelope: { envelope_color: '#25463B', paper_color: '#F6DDD6', ribbon_color: '#718CA2', seal_motif: 'monogram', seal_color: '#F0D2B4' },
+      palette: { background: '#FDF7F4', text: '#4C3A39', heading: '#8A4B50', hero_text: '#FFFFFF', details_background: '#F8E8E3', memory_background: '#FDF7F4', memory_text: '#4C3A39', badge_background: '#8A4B50', badge_text: '#FFFFFF', button_background: '#8A4B50', button_text: '#FFFFFF', countdown_background: '#F3DAD4', countdown_text: '#7A3F45' } },
     { id: 'orman', name: 'Orman Yeşili', note: 'Koyu yeşil zarf, krem davetiye', types: ['wedding', 'engagement', 'nikah'], font: 'classic',
       envelope: { envelope_color: '#25463B', paper_color: '#FFFDF7', ribbon_color: '#718CA2' },
       palette: { background: '#F8F5EF', text: '#242B27', heading: '#25463B', hero_text: '#FFFFFF', details_background: '#EDF0E7', memory_background: '#F8F5EF', memory_text: '#242B27', badge_background: '#925551', badge_text: '#FFFFFF', button_background: '#25463B', button_text: '#FFFFFF', countdown_background: '#25463B', countdown_text: '#FFFFFF' } },
@@ -66,6 +75,7 @@ window.LumaLooks = {
 
   swatch(look) {
     const p = look.palette, e = look.envelope;
+    if (look.opening === 'arch_doors') return `<span class="look-swatch look-doors" style="--door:${e.paper_color}" aria-hidden="true"><i></i><i></i><b></b></span>`;
     return `<span class="look-swatch" aria-hidden="true"><span class="look-envelope" style="background:${e.envelope_color}"><i style="background:${e.ribbon_color}"></i></span><span class="look-card" style="background:${p.background};color:${p.heading}"><b class="look-font-${look.font}">Aa</b><em style="background:${p.button_background}"></em><em style="background:${p.details_background}"></em><em style="background:${p.countdown_background}"></em></span></span>`;
   },
 
@@ -79,7 +89,12 @@ window.LumaLooks = {
 
   apply(id) {
     const look = this.find(id); if (!look) return;
+    // Looks made for a scrolling theme bring their opening; the others leave such a theme for the envelope.
+    const opening = document.getElementById('openingStyle');
+    if (opening && look.opening) opening.value = look.opening;
+    else if (opening && window.LumaScenes?.has(opening.value)) opening.value = 'envelope';
     LumaEnvelope.fillEditor({ ...LumaEnvelope.readEditor(), ...look.envelope });
+    LumaPresentation.preview?.();
     const theme = document.getElementById('contentTheme')?.value || 'romantic';
     LumaInvitationColors.fillEditor(look.palette, theme);
     LumaInvitationColors.apply(document.getElementById('invitation'), look.palette, theme);
@@ -89,9 +104,9 @@ window.LumaLooks = {
     // Tell the progress steps and the preview that both stages changed.
     document.getElementById('envelope_color')?.dispatchEvent(new Event('input', { bubbles: true }));
     document.querySelector('.invitation-colors-panel [data-palette-color]')?.dispatchEvent(new Event('input', { bubbles: true }));
-    window.LumaEditorPreview?.showSection?.(document.getElementById('openingStyle')?.value === 'envelope' ? 'opening-envelope' : 'inviteHero');
+    window.LumaEditorPreview?.showSection?.(look.opening ? 'opening-scene' : opening?.value === 'envelope' ? 'opening-envelope' : 'inviteHero');
     window.LumaEditorPreview?.schedule();
     this.render();
-    document.getElementById('lookStatus').textContent = `“${look.name}” uygulandı. Zarfı, renkleri ve yazı tipini ayrıca değiştirebilirsiniz; Kaydet ile etkinliğinize uygulanır.`;
+    document.getElementById('lookStatus').textContent = `“${look.name}” uygulandı. Açılışı, renkleri ve yazı tipini ayrıca değiştirebilirsiniz; Kaydet ile etkinliğinize uygulanır.`;
   }
 };
