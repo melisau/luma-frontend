@@ -106,7 +106,14 @@ function applyInvitationContent(data) {
     .forEach(el => (el.textContent = monogram || 'Liora'));
   if (footerDate && !hasEventDate()) footerDate.textContent = '';
   else if (footerDate && !footerDate.textContent && eventDate && !Number.isNaN(eventDate.getTime()))
-    footerDate.textContent = trDate(eventDate, { day: 'numeric', month: 'long', year: 'numeric' });
+    footerDate.textContent = new Intl.DateTimeFormat(
+      invitationLanguage === 'en' ? 'en-GB' : 'tr-TR',
+      {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      },
+    ).format(eventDate);
   document
     .getElementById('detailDate')
     ?.closest('article')
@@ -200,8 +207,11 @@ function loadInvitationContentEditor() {
   document.getElementById('publicMemoryFallback').src = memorySrc;
   LumaInvitationProgress.markSaved();
 }
+let invitationLanguage = 'tr';
 function applyInvitationLanguage(language) {
   const english = language === 'en';
+  const changed = invitationLanguage !== (english ? 'en' : 'tr');
+  invitationLanguage = english ? 'en' : 'tr';
   const labels = {
     rsvp: english ? 'RSVP' : 'Katılım Bildir',
     upload: english ? 'Upload Photos' : 'Fotoğraf Yükle',
@@ -224,6 +234,9 @@ function applyInvitationLanguage(language) {
   if (countdown) countdown.textContent = labels.countdown;
   const scroll = document.querySelector('.scroll-note');
   if (scroll) scroll.lastChild.textContent = labels.scroll;
+  // The rest of the invitation's own texts (forms, notices, errors) follow the same language.
+  window.LumaAppI18n?.setInvitationLanguage?.(invitationLanguage);
+  if (changed && hasEventDate()) updateDateContent(eventDate);
 }
 function updateDateContent(date) {
   if (Number.isNaN(date.getTime())) return;
@@ -241,9 +254,17 @@ function updateDateContent(date) {
   ]
     .map((x, i) => (i < 2 ? String(x).padStart(2, '0') : x))
     .join(' · ');
-  document.getElementById('detailDate').textContent = `${dayMonthYear}, ${capitalWeekday}`;
-  document.getElementById('detailTime').textContent = `Saat ${time}`;
-  document.getElementById('footerDate').textContent = dayMonthYear;
+  // The invitation shows the date in its own language; the panel stays Turkish.
+  const english = invitationLanguage === 'en';
+  const inviteDate = options =>
+    english ? new Intl.DateTimeFormat('en-GB', options).format(date) : trDate(date, options);
+  const inviteDay = inviteDate({ day: 'numeric', month: 'long', year: 'numeric' }),
+    inviteWeekday = inviteDate({ weekday: 'long' });
+  document.getElementById('detailDate').textContent = english
+    ? `${inviteWeekday}, ${inviteDay}`
+    : `${inviteDay}, ${inviteWeekday.charAt(0).toUpperCase() + inviteWeekday.slice(1)}`;
+  document.getElementById('detailTime').textContent = english ? `At ${time}` : `Saat ${time}`;
+  document.getElementById('footerDate').textContent = inviteDay;
   tick();
 }
 function setCover(src) {
