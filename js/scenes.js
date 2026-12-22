@@ -3,7 +3,12 @@
    to 1); css/scenes.css decides what they move. */
 window.LumaScenes = {
   // opening_style value -> name used by the styles.
-  STYLES: { arch_doors: 'arch', satin_curtain: 'curtain', postage_stamp: 'stamp' },
+  STYLES: {
+    arch_doors: 'arch',
+    satin_curtain: 'curtain',
+    postage_stamp: 'stamp',
+    event_badge: 'badge',
+  },
   // The sealed envelope keeps its own opening (ceremony-opening.js); its invitation comes out of that envelope.
   LETTER: { envelope: 'letter' },
   // What the opening settings mean for each theme. Fields that are not listed are hidden.
@@ -22,6 +27,11 @@ window.LumaScenes = {
       fields: ['paper_color'],
       paper: 'ZEMİN RENGİ',
       note: 'Misafir pula dokunur, pul tam ekran fotoğrafa büyür; kaydırdıkça karta geri yapışır ve yeni kartlar üst üste gelir. Kapak fotoğrafınız pulun üzerinde görünür.',
+    },
+    event_badge: {
+      fields: ['paper_color'],
+      paper: 'ASKI İPİ RENGİ',
+      note: 'Kurumsal etkinlikler için: misafir askıdaki yaka kartına dokunur, kartın deseni kapağa büyür. Desen etkinliğin adından oluşur, yani her etkinliğinki farklıdır. Kapak fotoğrafı eklerseniz desenle birlikte görünür.',
     },
   },
   labels: {
@@ -48,6 +58,21 @@ window.LumaScenes = {
         open: 'Kartı aç ve davetiyeyi görüntüle',
         hint: 'Açmak için pula dokunun',
       },
+      badge: {
+        welcome: '',
+        guest: 'Davetli',
+        card: 'Davetiye',
+        everyone: 'Değerli davetlimiz',
+        open: 'Yaka kartına dokunarak davetiyeyi aç',
+        hint: 'Açmak için karta dokunun',
+        about: 'Etkinlik hakkında',
+        countdown: 'Etkinliğe kalan',
+        details: 'Etkinlik bilgileri',
+        reply: 'Katılımınızı bekliyoruz',
+        memories: 'Etkinlikten kareler',
+        memoryTitle: 'Etkinliği birlikte kaydedelim.',
+        made: 'Liora ile hazırlandı.',
+      },
     },
     en: {
       dialog: 'Open the invitation',
@@ -72,10 +97,25 @@ window.LumaScenes = {
         open: 'Open the card and view the invitation',
         hint: 'Tap the stamp to open',
       },
+      badge: {
+        welcome: '',
+        guest: 'Guest',
+        card: 'Invitation',
+        everyone: 'Our valued guest',
+        open: 'Tap the badge to open the invitation',
+        hint: 'Tap the badge to open',
+        about: 'About the event',
+        countdown: 'Time to the event',
+        details: 'Event information',
+        reply: 'We look forward to seeing you',
+        memories: 'Moments from the event',
+        memoryTitle: 'Let’s capture the event together.',
+        made: 'Made with Liora.',
+      },
     },
   },
   // How long each opening plays before the invitation takes over.
-  OPENING_MS: { arch: 2300, curtain: 2950, stamp: 1750 },
+  OPENING_MS: { arch: 2300, curtain: 2950, stamp: 1750, badge: 2150 },
 
   has(style) {
     return Object.hasOwn(this.STYLES, style || '');
@@ -127,6 +167,7 @@ window.LumaScenes = {
     if (root.dataset.scene === 'arch') this.decorateArch(root);
     if (root.dataset.scene === 'curtain') this.decorateCurtain(root, appearance);
     if (root.dataset.scene === 'stamp') this.decorateStamp(root, data);
+    if (root.dataset.scene === 'badge') this.decorateBadge(root, data);
 
     const reply = this.part(
       'scene-reply invite-section',
@@ -146,9 +187,11 @@ window.LumaScenes = {
     };
     root.querySelector('#memories')?.before(reply);
     if (root.dataset.scene === 'letter') this.paintLetter(root, appearance);
+    if (root.dataset.scene === 'badge') this.badgeReply(root, reply, data);
 
     const schedule = root.querySelector('#detail_schedule');
     this.programLines(schedule, data.schedule);
+    if (root.dataset.scene === 'badge') schedule?.append(this.part('scene-rail', '', 'span'));
     if (root.dataset.scene === 'curtain' && schedule?.querySelector('.scene-line b'))
       schedule.append(this.part('scene-cord', '<i></i>', 'span'));
     for (const el of root.querySelectorAll(
@@ -314,6 +357,224 @@ window.LumaScenes = {
       behavior: 'instant',
     });
   },
+  /* ---------- Yaka Kartı: the corporate invitation ---------- */
+
+  // A name always gives the same picture, so an event keeps its own pattern everywhere it is shown.
+  seeded(text) {
+    let state = 2166136261;
+    for (const letter of String(text || 'Liora'))
+      state = Math.imul(state ^ letter.codePointAt(0), 16777619);
+    return () => {
+      state = Math.imul(state ^ (state >>> 15), 2246822507) + 0x6d2b79f5;
+      state ^= state >>> 13;
+      return (state >>> 0) / 4294967296;
+    };
+  },
+  // Sixteen square tiles: [shape, colour of the shape, colour of the tile, quarter turns, see-through].
+  // Neighbours never share a ground colour, and a quarter of the tiles stay plain so the rest can breathe.
+  tiles(name) {
+    const random = this.seeded(name),
+      pick = list => list[Math.floor(random() * list.length)],
+      tiles = [];
+    for (let index = 0; index < 16; index++) {
+      const near = [index % 4 ? tiles[index - 1]?.[2] : null, tiles[index - 4]?.[2]],
+        ground = pick([1, 1, 2, 3, 3, 4].filter(colour => !near.includes(colour))),
+        shape =
+          random() < 0.2 ? 'plain' : pick(['quarter', 'quarter', 'half', 'ring', 'disc', 'lines']);
+      tiles.push([
+        shape,
+        pick([1, 2, 3, 4].filter(colour => colour !== ground)),
+        ground,
+        Math.floor(random() * 4),
+        random() < 0.6,
+      ]);
+    }
+    return tiles;
+  },
+  // The owner's cover photo shows through some of the tiles; without one the pattern stands alone.
+  mosaic(name) {
+    const element = this.part('scene-mosaic'),
+      photo = document.getElementById('inviteCoverImage')?.src || '';
+    this.setMosaicPhoto(element, photo);
+    element.append(
+      ...this.tiles(name).map(([shape, colour, ground, turns, open], index) => {
+        const tile = document.createElement('i');
+        tile.className = `tile-${shape} on-${ground} in-${colour}${open ? ' is-open' : ''}`;
+        tile.style.setProperty('--turn', `${turns * 90}deg`);
+        tile.style.setProperty('--i', ((index % 4) + Math.floor(index / 4)) / 6);
+        return tile;
+      }),
+    );
+    return element;
+  },
+  // The app's own sample photo shows a wedding couple, which has no place here.
+  setMosaicPhoto(element, photo) {
+    const own = Boolean(photo) && !/\/wedding-hero\./.test(photo);
+    element.classList.toggle('has-photo', own);
+    element.style.backgroundImage = own ? `url(${JSON.stringify(photo)})` : '';
+  },
+  // The card on its strap, the same in the opening and at the reply.
+  badge(name, { guest = '', date = '', lang } = {}) {
+    const l = this.text(lang).badge,
+      hanger = document.createElement('div');
+    hanger.className = 'badge-hanger';
+    // The card is in the invitation's language, whatever language the editor is in.
+    hanger.dataset.noI18n = '';
+    hanger.innerHTML =
+      '<div class="badge-strap"></div><div class="badge-card"><i class="badge-slot"></i><p class="badge-top"><span></span><span></span></p><p class="badge-title"></p><p class="badge-guest"></p><i class="badge-sheen"></i></div><div class="badge-hook"></div>';
+    const [kind, day] = hanger.querySelectorAll('.badge-top span'),
+      title = hanger.querySelector('.badge-title');
+    kind.textContent = guest ? l.guest : l.card;
+    day.textContent = date;
+    title.textContent = name;
+    title.style.setProperty('--size', this.titleSize(name));
+    hanger.querySelector('.badge-guest').textContent = guest || l.everyone;
+    hanger.querySelector('.badge-sheen').before(this.mosaic(name));
+    return hanger;
+  },
+  // The largest letters (1 is full size) with which a name fits the card: no broken words, and never taller
+  // than two full-size lines.
+  titleSize(name) {
+    const words = String(name).trim().split(/\s+/);
+    for (let size = 1; size > 0.5; size -= 0.04) {
+      const room = 12.4 / size;
+      let lines = 1,
+        used = 0;
+      for (const word of words) {
+        if (used && used + 1 + word.length > room) {
+          lines++;
+          used = 0;
+        }
+        used += (used ? 1 : 0) + word.length;
+      }
+      if (lines * size <= 2.3 && Math.max(...words.map(word => word.length)) <= room)
+        return Number(size.toFixed(2));
+    }
+    return 0.5;
+  },
+  eventDay() {
+    return (document.getElementById('heroDate')?.textContent || '').replace(/\s*·\s*/g, '.');
+  },
+  decorateBadge(root, data) {
+    const l = this.text(data.language).badge,
+      name = data.names || root.querySelector('#inviteNames')?.textContent || '',
+      set = (selector, text) => {
+        const element = root.querySelector(selector);
+        if (element) element.textContent = text;
+      };
+    root.querySelector('#inviteHero')?.prepend(this.mosaic(name));
+    root
+      .querySelector('#inviteNames')
+      ?.style.setProperty('--long', Math.max(...name.split(/\s+/).map(word => word.length), 6));
+    this.lightWords(root.querySelector('#inviteStoryText'));
+    set('#story .invite-kicker', l.about);
+    set('#inviteCountdown > p', l.countdown);
+    set('#details h2', l.details);
+    set('#memories .invite-kicker', l.memories);
+    set('.invite-footer small', l.made);
+    // The suggested memory title speaks of a couple; a title of the owner's own stays.
+    const title = root.querySelector('#memories h2');
+    if (title && /^Gözünden bizim hikâyemiz\.?$/.test(title.textContent.trim()))
+      title.textContent = l.memoryTitle;
+    root.querySelector('#inviteCountdown')?.append(this.part('scene-ruler'));
+    const tiles = this.tiles(name).filter(([shape]) => shape !== 'plain');
+    root.querySelectorAll('#details article').forEach((article, index) => {
+      const [shape, colour, ground, turns] = tiles[index % tiles.length],
+        mark = this.part('scene-tile');
+      mark.innerHTML = `<i class="tile-${shape} on-${ground} in-${colour}" style="--turn:${turns * 90}deg"></i>`;
+      article.append(mark);
+    });
+    const memory = root.querySelector('#publicMemoryFallback');
+    if (memory && /\/wedding-hero\./.test(memory.src)) memory.after(this.mosaic(name));
+  },
+  badgeReply(root, reply, data) {
+    const stage = document.createElement('div'),
+      hanger = this.badge(data.names || root.querySelector('#inviteNames')?.textContent || '', {
+        guest: window.LumaGuestAccess?.guest?.name,
+        date: this.eventDay(),
+        lang: data.language,
+      });
+    stage.className = 'reply-stage';
+    hanger.setAttribute('aria-hidden', 'true');
+    reply.querySelector('h2').textContent = this.text(data.language).badge.reply;
+    stage.append(hanger, ...reply.querySelectorAll('h2, button'));
+    reply.replaceChildren(stage);
+  },
+  // A hanging card: the strap swings from above and the card swings on the hook. Pushes come from the
+  // finger, the scroll or a tap; it comes to rest by itself and then costs nothing.
+  sway(hanger, { idle = false } = {}) {
+    if (!hanger || this.calm()) return { push() {}, stop() {} };
+    const face = hanger.querySelector('.badge-card'),
+      light = hanger.querySelector('.badge-sheen');
+    let strap = 0,
+      strapSpeed = 0,
+      card = 0,
+      cardSpeed = 0,
+      twist = 0,
+      twistSpeed = 0,
+      last = 0,
+      frame = 0;
+    const step = now => {
+      frame = 0;
+      if (!hanger.isConnected) return;
+      const dt = Math.min(0.032, (now - (last || now)) / 1000);
+      last = now;
+      const breeze = idle ? Math.sin(now / 1400) * 1.1 : 0;
+      strapSpeed += (-26 * (strap - breeze) - 1.5 * strapSpeed) * dt;
+      cardSpeed += (-70 * (card + strapSpeed * 0.09) - 3.2 * cardSpeed) * dt;
+      twistSpeed += (-18 * (twist - breeze * 5) - 2.2 * twistSpeed) * dt;
+      strap += strapSpeed * dt;
+      card += cardSpeed * dt;
+      twist += twistSpeed * dt;
+      // Written straight onto the three moving parts, so nothing else has to be worked out again.
+      hanger.style.transform = `rotate(${strap.toFixed(3)}deg)`;
+      face.style.transform = `perspective(900px) rotate(${card.toFixed(3)}deg) rotateY(${twist.toFixed(2)}deg)`;
+      light.style.transform = `translateX(${(twist * -2.6).toFixed(2)}%)`;
+      const moving =
+        Math.abs(strap) + Math.abs(card) + Math.abs(twist) / 4 > 0.03 ||
+        Math.abs(strapSpeed) + Math.abs(cardSpeed) + Math.abs(twistSpeed) / 4 > 0.05;
+      if (idle || moving) frame = requestAnimationFrame(step);
+      else last = 0;
+    };
+    const wake = () => {
+      if (!frame) frame = requestAnimationFrame(step);
+    };
+    if (idle) wake();
+    return {
+      push(side, turn = side * 4) {
+        strapSpeed = Math.max(-34, Math.min(34, strapSpeed + side));
+        twistSpeed = Math.max(-160, Math.min(160, twistSpeed + turn));
+        wake();
+      },
+      stop: () => cancelAnimationFrame(frame),
+    };
+  },
+  driveBadge(root, screen, origin) {
+    const reply = root.querySelector('.scene-reply'),
+      countdown = root.querySelector('#inviteCountdown');
+    const top = reply ? reply.getBoundingClientRect().top - origin : 0,
+      box = countdown?.getBoundingClientRect();
+    if (box)
+      countdown.style.setProperty(
+        '--pass',
+        Math.min(1, Math.max(0, (screen - box.top + origin) / (screen + box.height))).toFixed(4),
+      );
+    if (!reply) return;
+    // The card comes down on its strap while the reply stands still, and swings from the guest's own speed.
+    const t = Math.min(1, Math.max(0, (0.85 - top / screen) / 1.05)),
+      down = 1 - (1 - t) ** 3;
+    reply.style.setProperty('--down', down.toFixed(4));
+    const moved = root.scrollTop - (root.lastScroll ?? root.scrollTop);
+    root.lastScroll = root.scrollTop;
+    if (down > 0 && top > -screen) {
+      const hanger = reply.querySelector('.badge-hanger');
+      if (root.swaying !== hanger) {
+        root.swaying = hanger;
+        root.swing = this.sway(hanger);
+      }
+      if (moved) root.swing.push(Math.max(-9, Math.min(9, (moved / screen) * 26)));
+    }
+  },
   // The cover photo is the picture on the stamp: it only gets a perforated edge and the names.
   decorateStamp(root, data) {
     const hero = root.querySelector('#inviteHero');
@@ -426,6 +687,12 @@ window.LumaScenes = {
   attach(root) {
     this.detach(root);
     if (!root.dataset.scene) return;
+    // The cover photo may have been loaded after the pattern was made.
+    if (root.dataset.scene === 'badge')
+      for (const mosaic of root.querySelectorAll(
+        '.invite-hero .scene-mosaic, .badge-card .scene-mosaic',
+      ))
+        this.setMosaicPhoto(mosaic, root.querySelector('#inviteCoverImage')?.src);
     let queued = 0;
     const view = root.ownerDocument.defaultView;
     const update = () => {
@@ -493,6 +760,7 @@ window.LumaScenes = {
       return;
     }
     if (root.dataset.scene === 'letter') this.driveLetter(root, screen, origin);
+    if (root.dataset.scene === 'badge') this.driveBadge(root, screen, origin);
     // Read every position first, then write, so scrolling never forces layout twice.
     const measure = (selector, name) =>
       [...root.querySelectorAll(selector)].map(el => {
@@ -603,6 +871,8 @@ window.LumaScenes = {
   /* ---------- The opening ---------- */
 
   FRONTS: {
+    // The badge itself is put in by badgeFront.
+    badge: '<button type="button" class="badge-front scene-open"></button>',
     arch: '<div class="arch-doors"><div class="arch-door arch-door-left"><i></i></div><div class="arch-door arch-door-right"><i></i></div><button type="button" class="wax-seal arch-seal scene-open"><span></span></button></div>',
     curtain:
       '<canvas class="scene-cloth" aria-hidden="true"></canvas><p class="curtain-names"></p><button type="button" class="curtain-cord scene-open"><img src="/assets/images/opening/rope.webp" width="192" height="1200" alt=""></button>',
@@ -631,6 +901,7 @@ window.LumaScenes = {
       guest.hidden = false;
     }
     if (scene === 'curtain') this.curtainFront(layer, name, appearance);
+    if (scene === 'badge') this.badgeFront(layer, name, guestName, lang);
     if (scene === 'stamp') {
       // The names on the stamp have the same color as on the photo it grows into.
       const ink = document
@@ -647,6 +918,46 @@ window.LumaScenes = {
       layer.querySelector('.scene-stamp-names').replaceChildren(...this.stampNames(name));
     }
     return layer;
+  },
+  badgeFront(layer, name, guestName, lang) {
+    // The card has the invitation's own colours.
+    const root = document.getElementById('invitation');
+    for (const key of [
+      'background',
+      'text',
+      'heading',
+      'details-background',
+      'badge-background',
+      'button-background',
+    ])
+      layer.style.setProperty(
+        `--invite-${key}`,
+        root?.style.getPropertyValue(`--invite-${key}`) || '',
+      );
+    layer
+      .querySelector('.scene-open')
+      .append(this.badge(name, { guest: guestName, date: this.eventDay(), lang }));
+    // The guest's name is written on the card, so it is not repeated above it.
+    layer.querySelector('.scene-welcome').remove();
+  },
+  // Tapped: the strap springs up and away, and the pattern on the card grows until it lies exactly on the
+  // pattern of the invitation's cover.
+  releaseBadge(layer, invitation) {
+    const from = layer.querySelector('.scene-mosaic')?.getBoundingClientRect(),
+      to = invitation?.querySelector('.invite-hero .scene-mosaic')?.getBoundingClientRect(),
+      card = layer.querySelector('.badge-card');
+    if (!from?.width || !to?.width) return;
+    const box = card.getBoundingClientRect(),
+      scale = to.width / from.width;
+    layer.style.setProperty('--grow', scale.toFixed(4));
+    layer.style.setProperty(
+      '--to-x',
+      `${(to.left + to.width / 2 - (box.left + box.width / 2) - (from.left + from.width / 2 - box.left - box.width / 2) * scale).toFixed(1)}px`,
+    );
+    layer.style.setProperty(
+      '--to-y',
+      `${(to.top + to.width / 2 - (box.top + box.height / 2) - (from.top + from.width / 2 - box.top - box.height / 2) * scale).toFixed(1)}px`,
+    );
   },
   curtainFront(layer, name, appearance) {
     // Two names hang on either side of the cord; anything else goes under the tassel.
@@ -707,6 +1018,12 @@ window.LumaScenes = {
         finish();
         return;
       }
+      if (scene === 'badge') {
+        layer.swing?.stop();
+        for (const part of layer.querySelectorAll('.badge-hanger, .badge-card, .badge-sheen'))
+          part.style.transform = '';
+        if (!calm) this.releaseBadge(layer, invitation);
+      }
       layer.classList.add('is-open');
       layer.querySelector('.scene-hint').textContent = l.opening;
       if (scene === 'curtain') {
@@ -718,6 +1035,19 @@ window.LumaScenes = {
     };
     this.controller = new AbortController();
     const signal = { signal: this.controller.signal };
+    if (scene === 'badge') {
+      layer.swing = this.sway(layer.querySelector('.badge-hanger'), { idle: true });
+      layer.swing.push(26, 110);
+      let lastX = null;
+      layer.addEventListener(
+        'pointermove',
+        event => {
+          if (lastX !== null) layer.swing.push((event.clientX - lastX) * 0.05);
+          lastX = event.clientX;
+        },
+        signal,
+      );
+    }
     let touchY = 0,
       wheel = 0;
     layer.addEventListener('click', () => open(), signal);
@@ -765,5 +1095,6 @@ window.LumaScenes = {
     this.controller?.abort();
     this.controller = null;
     document.getElementById('invitation')?.classList.remove('scene-waiting');
+    document.querySelector('.badge-opening')?.swing?.stop();
   },
 };
