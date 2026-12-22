@@ -28,6 +28,39 @@ window.LumaLooks = {
     { id: 'kart-petrol', name: 'Yaka Kartı · Petrol', note: 'Petrol yeşili ve hardal; konferans, yıl sonu buluşması', types: ['corporate'], font: 'clean', opening: 'event_badge',
       envelope: { envelope_color: '#25463B', paper_color: '#0F5560', ribbon_color: '#718CA2' },
       palette: { background: '#F4F5EF', text: '#16282C', heading: '#0B3138', hero_text: '#FFFFFF', details_background: '#DEE6E2', memory_background: '#F4F5EF', memory_text: '#16282C', badge_background: '#EDB447', badge_text: '#0B3138', button_background: '#0F5560', button_text: '#FFFFFF', countdown_background: '#0B3138', countdown_text: '#F4F5EF' } },
+    { id: 'pasta-cilek', name: 'Pasta · Çilek', note: 'Çilekli pasta, üflenen mumlar; her yaşa', types: ['birthday'], font: 'modern', opening: 'birthday_cake',
+      envelope: { envelope_color: '#25463B', paper_color: '#F9E9E2', ribbon_color: '#718CA2' },
+      palette: { background: '#FFF6F1', text: '#4A2A33', heading: '#A93259', hero_text: '#FFFFFF', details_background: '#FBE1E3', memory_background: '#FFF6F1', memory_text: '#4A2A33', badge_background: '#B8386A', badge_text: '#FFFFFF', button_background: '#B8386A', button_text: '#FFFFFF', countdown_background: '#2C101B', countdown_text: '#FFE6CC' } },
+    { id: 'pasta-cikolata', name: 'Pasta · Çikolata', note: 'Çikolatalı pasta ve altın toplar', types: ['birthday'], font: 'modern', opening: 'birthday_cake',
+      envelope: { envelope_color: '#25463B', paper_color: '#5B3423', ribbon_color: '#718CA2' },
+      palette: { background: '#FBF3E8', text: '#3D251A', heading: '#5B3423', hero_text: '#FFFFFF', details_background: '#F0DEC6', memory_background: '#FBF3E8', memory_text: '#3D251A', badge_background: '#5B3423', badge_text: '#FFFFFF', button_background: '#5B3423', button_text: '#FFFFFF', countdown_background: '#1E0F08', countdown_text: '#F6DFBF' } },
+    { id: 'fisek-renkli', name: 'Havai Fişek · Renkli', note: 'Deniz kenarında gece, renkli patlamalar', types: ['birthday'], font: 'classic', opening: 'fireworks',
+      envelope: { envelope_color: '#25463B', paper_color: '#2B2F77', ribbon_color: '#718CA2' },
+      palette: { background: '#050917', text: '#E9ECF7', heading: '#FFF1CF', hero_text: '#FFFFFF', details_background: '#050917', memory_background: '#050917', memory_text: '#E9ECF7', badge_background: '#FFD27A', badge_text: '#141A30', button_background: '#FFD27A', button_text: '#141A30', countdown_background: '#050917', countdown_text: '#E9ECF7' } },
+    { id: 'fisek-altin', name: 'Havai Fişek · Altın', note: 'Gece ve yalnız altın kıvılcımlar', types: ['birthday'], font: 'classic', opening: 'fireworks',
+      envelope: { envelope_color: '#25463B', paper_color: '#C9973F', ribbon_color: '#718CA2' },
+      palette: { background: '#0A090D', text: '#F3ECE0', heading: '#F6D58F', hero_text: '#FFFFFF', details_background: '#0A090D', memory_background: '#0A090D', memory_text: '#F3ECE0', badge_background: '#F6D58F', badge_text: '#1C1408', button_background: '#F6D58F', button_text: '#1C1408', countdown_background: '#0A090D', countdown_text: '#F3ECE0' } },
+    { id: 'sato-pembe', name: 'Prenses Şatosu · Pembe', note: 'Kart açılır, kâğıttan şato yükselir', types: ['birthday'], font: 'script', opening: 'princess_castle',
+      envelope: { envelope_color: '#25463B', paper_color: '#D9708F', ribbon_color: '#718CA2' },
+      palette: { background: '#FFF4F1', text: '#5A3350', heading: '#9A2F68', hero_text: '#FFFFFF', details_background: '#FBE0E6', memory_background: '#FFF4F1', memory_text: '#5A3350', badge_background: '#B03068', badge_text: '#FFFFFF', button_background: '#B03068', button_text: '#FFFFFF', countdown_background: '#D8BCEB', countdown_text: '#54265F' } },
+    { id: 'sato-buz', name: 'Prenses Şatosu · Buz mavisi', note: 'Buz mavisi kâğıt şato, lila kuleler', types: ['birthday'], font: 'script', opening: 'princess_castle',
+      envelope: { envelope_color: '#25463B', paper_color: '#6F88CE', ribbon_color: '#718CA2' },
+      palette: { background: '#F4F8FE', text: '#2E3B63', heading: '#33489B', hero_text: '#FFFFFF', details_background: '#DDE9FA', memory_background: '#F4F8FE', memory_text: '#2E3B63', badge_background: '#3F5AB8', badge_text: '#FFFFFF', button_background: '#3F5AB8', button_text: '#FFFFFF', countdown_background: '#B9CBF3', countdown_text: '#26346C' } },
+    { id: 'yaris-kirmizi', name: 'Yarış Pisti · Kırmızı', note: 'Kırmızı araba kaydırdıkça pistte ilerler', types: ['birthday'], font: 'clean', opening: 'race_track',
+      envelope: { envelope_color: '#25463B', paper_color: '#C8102A', ribbon_color: '#718CA2' },
+      palette: { background: '#F3EFE6', text: '#22242A', heading: '#15171C', hero_text: '#FFFFFF', details_background: '#E9E3D6', memory_background: '#F3EFE6', memory_text: '#22242A', badge_background: '#C8102A', badge_text: '#FFFFFF', button_background: '#C8102A', button_text: '#FFFFFF', countdown_background: '#2B2D31', countdown_text: '#FFFFFF' } },
+    { id: 'yaris-mavi', name: 'Yarış Pisti · Mavi', note: 'Mavi araba kaydırdıkça pistte ilerler', types: ['birthday'], font: 'clean', opening: 'race_track',
+      envelope: { envelope_color: '#25463B', paper_color: '#0E5FC4', ribbon_color: '#718CA2' },
+      palette: { background: '#EEF3F6', text: '#1D2730', heading: '#0F1B2B', hero_text: '#FFFFFF', details_background: '#DBE6ED', memory_background: '#EEF3F6', memory_text: '#1D2730', badge_background: '#0E5FC4', badge_text: '#FFFFFF', button_background: '#0E5FC4', button_text: '#FFFFFF', countdown_background: '#2B2D31', countdown_text: '#FFFFFF' } },
+    { id: 'orman-gelincik', name: 'Orman · Gelincik', note: 'Aralanan yapraklar, gelincik ve papatyalar', types: ['birthday'], font: 'classic', opening: 'forest_party',
+      envelope: { envelope_color: '#25463B', paper_color: '#3E8A3E', ribbon_color: '#718CA2' },
+      palette: { background: '#F8F6E9', text: '#2C3A25', heading: '#2B5328', hero_text: '#FFFFFF', details_background: '#E9EFD8', memory_background: '#F8F6E9', memory_text: '#2C3A25', badge_background: '#2F5A2C', badge_text: '#FFFFFF', button_background: '#2F5A2C', button_text: '#FFFFFF', countdown_background: '#F8F6E9', countdown_text: '#2B5328' } },
+    { id: 'altin-siyah', name: 'Altın Balon · Siyah', note: 'Siyah kutu, altın folyo balonlar; şık akşamlar', types: ['birthday'], font: 'modern', opening: 'gold_balloons',
+      envelope: { envelope_color: '#25463B', paper_color: '#0B0A0C', ribbon_color: '#718CA2' },
+      palette: { background: '#0D0B0C', text: '#EFE6D8', heading: '#F0CB7E', hero_text: '#FFFFFF', details_background: '#151112', memory_background: '#0D0B0C', memory_text: '#EFE6D8', badge_background: '#F0CB7E', badge_text: '#1A1410', button_background: '#F0CB7E', button_text: '#1A1410', countdown_background: '#0D0B0C', countdown_text: '#EFE6D8' } },
+    { id: 'altin-sampanya', name: 'Altın Balon · Şampanya', note: 'Şampanya rengi kutu, altın ve inci balonlar', types: ['birthday'], font: 'modern', opening: 'gold_balloons',
+      envelope: { envelope_color: '#25463B', paper_color: '#EADCC8', ribbon_color: '#718CA2' },
+      palette: { background: '#FAF4EA', text: '#3F3326', heading: '#80591C', hero_text: '#FFFFFF', details_background: '#F2E7D5', memory_background: '#FAF4EA', memory_text: '#3F3326', badge_background: '#80591C', badge_text: '#FFFFFF', button_background: '#80591C', button_text: '#FFFFFF', countdown_background: '#F2E7D5', countdown_text: '#5E4114' } },
     { id: 'perde-gece', name: 'Saten Perde · Gece', note: 'Gece mavisi saten, gala ve kurumsal davetler için', types: ['corporate', 'wedding', 'birthday', 'other'], font: 'classic', opening: 'satin_curtain',
       envelope: { envelope_color: '#25463B', paper_color: '#1E3058', ribbon_color: '#718CA2' },
       palette: { background: '#080E20', text: '#EEF0F6', heading: '#EBD3A0', hero_text: '#FFFFFF', details_background: '#080E20', memory_background: '#080E20', memory_text: '#EEF0F6', badge_background: '#3B5384', badge_text: '#FFFFFF', button_background: '#EBD3A0', button_text: '#10182C', countdown_background: '#080E20', countdown_text: '#EEF0F6' } },
@@ -95,6 +128,7 @@ window.LumaLooks = {
       <label class="editor-field"><span>NE KUTLUYORSUNUZ?</span><select id="eventTypeSelect" data-presentation="event_type">${typeOptions}</select></label>
       <input type="hidden" data-presentation="look" id="lookInput">
       <div id="lookGrid" class="look-grid" role="list"></div>
+      <label class="editor-field look-stickers-field" hidden><span>HAZIR ÇIKARTMALAR</span><select data-presentation="stickers"><option value="look">Göster · Kaydırdıkça gelir, büyür, gider</option><option value="none">Gösterme</option></select></label>
       <p id="lookStatus" class="look-status" role="status"></p>`;
     document.querySelector('.opening-style-panel').before(panel);
     document.getElementById('eventTypeSelect').addEventListener('change', () => this.render());
@@ -118,6 +152,8 @@ window.LumaLooks = {
     if (name) name.placeholder = type === 'corporate' ? 'Örn. Yıl Sonu Buluşması 2027' : 'Örn. Ela\'nın Doğum Günü';
     const current = document.getElementById('lookInput').value;
     grid.innerHTML = this.ordered(type).map(look => `<button type="button" class="look-option${look.id === current ? ' selected' : ''}" data-look="${look.id}" role="listitem" aria-pressed="${look.id === current}">${this.swatch(look)}<span class="look-body">${look.recommended ? '<span class="look-badge">Önerilen</span>' : ''}<strong>${look.name}</strong><small>${look.note}</small></span><span class="look-check" aria-hidden="true"></span></button>`).join('');
+    const stickers = document.querySelector('.look-stickers-field');
+    if (stickers) stickers.hidden = !window.LumaLookStickers?.has(current);
     grid.querySelectorAll('[data-look]').forEach(button => button.onclick = () => this.apply(button.dataset.look));
   },
 
@@ -137,6 +173,7 @@ window.LumaLooks = {
     setting('opening_background_color', look.backdrop?.background || '');
     setting('opening_text_color', look.backdrop?.text || '');
     document.getElementById('lookInput').value = look.id;
+    setting('stickers', window.LumaLookStickers?.has(look.id) ? 'look' : 'none');
     LumaPresentation.apply(LumaPresentation.readEditor());
     // Tell the progress steps and the preview that both stages changed.
     document.getElementById('envelope_color')?.dispatchEvent(new Event('input', { bubbles: true }));

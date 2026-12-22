@@ -143,6 +143,7 @@ function openInvitation() {
   }
   LumaVisualLayers.refresh();
   if (invitation.dataset.scene) LumaScenes.attach(invitation);
+  LumaLookStickers.attach(invitation);
   const style = document.getElementById('openingStyle').value;
   if (style === 'envelope') {
     LumaEnvelope.show({
