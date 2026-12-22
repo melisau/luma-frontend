@@ -61,7 +61,7 @@ window.LumaLooks = {
     { id: 'altin-sampanya', name: 'Altın Balon · Şampanya', note: 'Şampanya rengi kutu, altın ve inci balonlar', types: ['birthday'], font: 'modern', opening: 'gold_balloons',
       envelope: { envelope_color: '#25463B', paper_color: '#EADCC8', ribbon_color: '#718CA2' },
       palette: { background: '#FAF4EA', text: '#3F3326', heading: '#80591C', hero_text: '#FFFFFF', details_background: '#F2E7D5', memory_background: '#FAF4EA', memory_text: '#3F3326', badge_background: '#80591C', badge_text: '#FFFFFF', button_background: '#80591C', button_text: '#FFFFFF', countdown_background: '#F2E7D5', countdown_text: '#5E4114' } },
-    { id: 'perde-gece', name: 'Saten Perde · Gece', note: 'Gece mavisi saten, gala ve kurumsal davetler için', types: ['corporate', 'wedding', 'birthday', 'henna', 'circumcision', 'other'], font: 'classic', opening: 'satin_curtain',
+    { id: 'perde-gece', name: 'Saten Perde · Gece', note: 'Gece mavisi saten; gala ve akşam davetleri', types: ['corporate', 'wedding', 'birthday', 'henna', 'circumcision', 'other'], font: 'classic', opening: 'satin_curtain',
       envelope: { envelope_color: '#25463B', paper_color: '#1E3058', ribbon_color: '#718CA2' },
       palette: { background: '#080E20', text: '#EEF0F6', heading: '#EBD3A0', hero_text: '#FFFFFF', details_background: '#080E20', memory_background: '#080E20', memory_text: '#EEF0F6', badge_background: '#3B5384', badge_text: '#FFFFFF', button_background: '#EBD3A0', button_text: '#10182C', countdown_background: '#080E20', countdown_text: '#EEF0F6' } },
     { id: 'perde-orman', name: 'Saten Perde · Orman', note: 'Koyu yeşil saten ve altın', types: ['nikah', 'engagement', 'other'], font: 'classic', opening: 'satin_curtain',

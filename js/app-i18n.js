@@ -287,7 +287,7 @@
     "GRUP / MASA": "GROUP / TABLE",
     "Galeri": "Gallery",
     "Gece & Altın": "Night & Gold",
-    "Gece mavisi saten, gala ve kurumsal davetler için": "Midnight blue satin for galas and corporate events",
+    "Gece mavisi saten; gala ve akşam davetleri": "Midnight blue satin for galas and evening events",
     "Gelecek": "Attending",
     "Gelmeyecek": "Not attending",
     "Genel Bakış": "Overview",
