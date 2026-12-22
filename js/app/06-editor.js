@@ -546,7 +546,8 @@ document.getElementById('inviteEditorForm').onsubmit = async e => {
   }
 };
 
-// The landing page's sample invitation (/app.html?ornek=1): a filled-in draft that opens the way a guest sees it.
+// The landing page's sample invitations (/app.html?ornek=kapi): a filled-in draft that opens the way a guest
+// sees it, in the look the visitor picked.
 // Nothing is saved; closing the preview leaves the sample in the editor to start from.
 const SAMPLE_INVITATION = {
   names: 'Elif & Deniz',
@@ -560,8 +561,13 @@ const SAMPLE_INVITATION = {
   guestNote: 'Kıyafet: yazlık şıklık. Akşam serin olabilir, ince bir şal iyi gelir.',
   schedule: '19:00 Karşılama\n20:00 Nikâh\n21:00 Akşam yemeği ve dans',
 };
+const SAMPLE_LOOKS = { 1: 'orman', zarf: 'orman', kapi: 'kapi-fildisi' };
+function sampleLook() {
+  const name = new URLSearchParams(location.search).get('ornek') || '';
+  return Object.hasOwn(SAMPLE_LOOKS, name) ? SAMPLE_LOOKS[name] : null;
+}
 function isSampleRequest() {
-  return new URLSearchParams(location.search).get('ornek') === '1';
+  return sampleLook() !== null;
 }
 function openSampleInvitation() {
   const set = (id, value) => {
@@ -583,9 +589,9 @@ function openSampleInvitation() {
   const date = new Date(new Date().getFullYear() + 1, 5, 20, 19, 0);
   eventDate = date;
   set('eventDateInput', LumaDates.toLocalInput(date));
-  const opening = document.getElementById('openingStyle');
-  opening.value = 'envelope';
-  opening.dispatchEvent(new Event('change', { bubbles: true }));
+  const look = sampleLook();
+  if (!LumaLooks.find(look)?.opening) document.getElementById('openingStyle').value = 'envelope';
+  LumaLooks.apply(look);
   try {
     history.replaceState(null, '', location.pathname);
   } catch {}

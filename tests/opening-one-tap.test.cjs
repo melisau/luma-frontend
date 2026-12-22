@@ -63,13 +63,15 @@ test('the envelope shows the picked date, and no date on a draft without one',()
  assert.equal(make('',true)(),null);
  assert.equal(make('',false)().getUTCFullYear(),2030);
 });
-test('the landing page opens a sample invitation and plays the real opening on demand',()=>{
- const index=read('index.html'),landing=read('js/landing.js');
- assert.match(index,/<a class="text-link" href="\/app\.html\?ornek=1">/);
+test('the landing page opens sample invitations in the look the visitor picked',()=>{
+ const index=read('index.html'),editor=read('js/app/06-editor.js');
+ const samples=[...index.matchAll(/href="\/app\.html\?ornek=(\w+)"/g)].map(match=>match[1]);
+ assert.ok(samples.length>=3);
  assert.doesNotMatch(index,/gsap|ceremony-opening/);
- assert.match(landing,/'\/js\/vendor\/gsap\.min\.js'/);
- assert.match(landing,/onFinish: showDemoDialog/);
- assert.match(landing,/catch \{ showDemoDialog\(\); return; \}/);
+ const context={window:{}};vm.runInNewContext(read('js/looks.js'),context);
+ const known=vm.runInNewContext('('+editor.match(/const SAMPLE_LOOKS = (\{[^}]*\});/)[1]+')');
+ for(const sample of samples)assert.ok(context.window.LumaLooks.find(known[sample]),sample);
+ assert.ok(known[1],'links shared before keep working');
  const main=readMainSource();
  assert.match(readMainSource.compact(),/if\(isGuestDraft\(\)&&isSampleRequest\(\)\)openSampleInvitation\(\)\}/);
  assert.match(extract(main,'openSampleInvitation'),/previewEditorInvitation\(\)/);

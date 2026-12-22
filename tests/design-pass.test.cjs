@@ -8,16 +8,25 @@ test('there is no copied landing.html; the server serves index.html at /landing.
   assert.equal(fs.existsSync(path.join(__dirname, '..', 'landing.html')), false);
 });
 
-test('landing has a features section with four translated cards', () => {
+test('every text on the landing page has a Turkish version', () => {
   const html = read('index.html');
   const i18n = read('js/landing-i18n.js');
-  assert.match(html, /<section class="features wrap" id="features"/);
-  assert.equal((html.match(/<div class="feature-grid">[\s\S]*?<\/div>/)[0].match(/<article>/g) || []).length, 4);
-  for (let n = 1; n <= 4; n++) {
-    assert.ok(i18n.includes(`.feature-grid article:nth-child(${n}) h3`), `card ${n} title translated`);
-    assert.ok(i18n.includes(`.feature-grid article:nth-child(${n}) p`), `card ${n} text translated`);
+  for (const id of ['hero-title', 'themes-title', 'guests-title', 'photos-title', 'faq-title', 'closing-title']) {
+    assert.ok(html.includes(`id="${id}"`), id);
+    assert.ok(i18n.includes(`'#${id}'`), `${id} translated`);
   }
-  assert.ok(i18n.includes("'Özellikler'"));
+  const themes = [...html.matchAll(/<article class="theme" data-theme="(\w+)">/g)].map(match => match[1]);
+  assert.ok(themes.length >= 2);
+  for (const theme of themes) for (const part of [' h3', '>p', ' .theme-front']) assert.ok(i18n.includes(`[data-theme="${theme}"]${part}`), theme + part);
+  assert.equal((html.match(/<li><b>/g) || []).length, (i18n.match(/\.guest-sample li:nth-child/g) || []).length);
+});
+
+test('landing images exist and carry their size, so the page does not jump', () => {
+  const html = read('index.html');
+  for (const [tag, src] of html.matchAll(/<img [^>]*src="([^"]+)"[^>]*>/g)) {
+    assert.ok(fs.existsSync(path.join(__dirname, '..', src)), src);
+    assert.match(tag, /width="\d+" height="\d+"/, src);
+  }
 });
 
 test('landing says Liora is free right now, in both languages', () => {
@@ -29,16 +38,18 @@ test('landing says Liora is free right now, in both languages', () => {
   assert.match(i18n, /Şu anda ücretsiz/);
 });
 
-test('landing text is never smaller than 12px and the occasions label is translated', () => {
-  const css = read('css/landing.css');
-  assert.doesNotMatch(css, /font-size:(?:[0-9]|1[01])px/);
-  assert.match(read('js/landing-i18n.js'), /\['\.occasions', 'Her tür kutlama için', 'aria-label'\]/);
+test('landing text is never smaller than 12px', () => {
+  assert.doesNotMatch(read('css/landing.css'), /font-size:(?:[0-9]|1[01])px/);
 });
 
-test('hero text sits above the photo up to 1150px and motion respects reduced motion', () => {
+test('the hero doors open once per visit and never for reduced motion', () => {
   const css = read('css/landing.css');
-  assert.match(css, /@media\(max-width:1150px\)\{\s*\.hero\{flex-direction:column/);
-  assert.match(css, /@media\(prefers-reduced-motion:no-preference\)\{\s*\.hero-copy>\*\{animation:hero-rise/);
+  const html = read('index.html');
+  assert.match(css, /\.doors-seen \.hero-doors\{display:none\}/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)\{[^@]*\.hero-doors\{display:none\}/);
+  assert.match(css, /\.hero-doors\{[^}]*pointer-events:none/);
+  // Not deferred: it has to run before the first paint.
+  assert.match(html, /<script src="js\/landing-doors\.js\?v=\d+"><\/script>/);
 });
 
 test('login copy no longer calls the couple an admin', () => {

@@ -18,11 +18,6 @@ test('phones get two stat cards and one row of looks to swipe',()=>{
  assert.match(css,/@media\(max-width:700px\)\{\.stats-grid\{grid-template-columns:1fr 1fr/);
  assert.match(read('css/looks.css'),/@media\(max-width:700px\)\{\.looks-panel \.look-grid\{display:flex;[^}]*overflow-x:auto/);
 });
-test('landing sample invitations use plain, natural copy',()=>{
- const i18n=read('js/landing-i18n.js');
- assert.doesNotMatch(i18n,/Müzik için gel, anılarla kal/);
- assert.match(i18n,/party: \{[^}]*message: 'Bu yaz akşamını birlikte kutlayalım\.'/);
-});
 test('the text above the envelope has its own colour, picked next to the envelope colour',()=>{
  const p=read('js/presentation.js'),c=read('js/ceremony-opening.js');
  assert.match(p,/data-presentation="opening_text_color"/);
