@@ -14,3 +14,5 @@ Yukarıdaki tarifler görsel istemlerinin özetidir. İsim, tarih ve mühür mot
 witch-hands.png: Kullanıcının sağladığı witch_hand.png şeffaf PNG görseli, değiştirilmeden kopyalanmıştır. İkinci açılış aşamasında isteğe bağlı Halloween elleri olarak kullanılır.
 
 stamp.png: Kullanıcının sağladığı şeffaf PNG mühür fotoğrafı, değiştirilmeden kopyalanmıştır. Üzerindeki baş harfler ayrı HTML katmanında gösterilir.
+
+curtain/00.webp … 29.webp, rope.webp ve rope-tile.webp (ipin tekrar eden parçası): Saten Perde teması için Blender (Cycles) ile bu proje için modellenip işlendi. 30 kare, aynı kumaşın kapalı (00) hâlinden açık (29) hâline geçişidir ve gridir; seçilen perde rengi tarayıcıda üzerine uygulanır (`js/scenes.js`, `cloth`).

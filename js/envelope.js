@@ -35,9 +35,9 @@ window.LumaEnvelope={
     layer.dataset.texture=options.envelope_texture;
     layer.dataset.pattern=options.envelope_pattern;
     if(options.envelope_pattern==='lace'){for(const selector of ['.envelope-flap','.envelope-pocket']){const part=layer.querySelector(selector);if(part)part.innerHTML=this.laceArtwork();}}
-    const motif=options.seal_motif==='monogram'?sealInitials(name):'';
-    layer.querySelector('.wax-seal>span').textContent=motif;
-    layer.querySelector('.wax-seal').dataset.motif=options.seal_motif==='monogram'?'monogram':'original';
+    const seal=layer.querySelector('.wax-seal');if(!seal)return;
+    layer.querySelector('.wax-seal>span').textContent=options.seal_motif==='monogram'?sealInitials(name):'';
+    seal.dataset.motif=options.seal_motif==='monogram'?'monogram':'original';
   },
   close(){window.LumaCeremony?.close();window.LumaScenes?.close();clearTimeout(this.timer);this.layer?.remove();this.layer=null;document.documentElement.classList.remove('envelope-locked');const invitation=document.getElementById('invitation');if(invitation)invitation.inert=false;},
   show(options){
