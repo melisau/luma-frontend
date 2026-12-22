@@ -254,6 +254,10 @@ Davetiye görünümü → Kurdeleyi açan eller alanında beyaz eldiven veya Hal
 
 Görsel katman düzenleyicisindeki hazır Halloween stickerları kullanıcı tarafından sağlanan dört PNG görselidir. Seçim düzenlenebilir taslak oluşturur; Kaydet sırasında normal görsel yükleme yoluyla etkinliğe ait varlık olarak saklanır. Stickerlarda kaydırmayla dönme, dönerek kaybolma ve opaklığı azalarak kaybolma efektleri bulunur; hareketi azalt tercihi animasyonları kapatır.
 
+## Formatting
+
+The scripts in `js/app/` are formatted with Prettier (settings in `.prettierrc.json`). Run `npm run format` before committing; CI checks it. Tests that look at source text read it through `tests/helpers/compact.cjs` or `tests/helpers/statement.cjs`, so they do not depend on line breaks or spacing.
+
 ## English in the app
 
 The editor and dashboard are written in Turkish. `js/app-i18n.js` swaps known Turkish texts for English when the TR/EN switch (sidebar, editor heading and sign-in card) is set to EN, or when nothing is saved and the browser language is not Turkish. The choice is stored under the same `lumaLandingLanguage` key as the landing page. Guest pages (`/e/...`) and the invitation itself are never translated, because each invitation has its own language setting.

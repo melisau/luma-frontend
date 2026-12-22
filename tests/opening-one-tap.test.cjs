@@ -71,6 +71,6 @@ test('the landing page opens a sample invitation and plays the real opening on d
  assert.match(landing,/onFinish: showDemoDialog/);
  assert.match(landing,/catch \{ showDemoDialog\(\); return; \}/);
  const main=readMainSource();
- assert.match(main,/if\(isGuestDraft\(\)&&isSampleRequest\(\)\)openSampleInvitation\(\);/);
+ assert.match(readMainSource.compact(),/if\(isGuestDraft\(\)&&isSampleRequest\(\)\)openSampleInvitation\(\)\}/);
  assert.match(extract(main,'openSampleInvitation'),/previewEditorInvitation\(\)/);
 });

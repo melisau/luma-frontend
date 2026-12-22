@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const source=require('./helpers/main-source.cjs')();
+const {statementAt}=require('./helpers/statement.cjs');
 for(const id of ['addGuestForm','contactForm','passwordChangeForm']){
   test(`${id} preserves the form after asynchronous submission`,async()=>{
     let resets=0;
@@ -13,7 +14,7 @@ for(const id of ['addGuestForm','contactForm','passwordChangeForm']){
       ensureEventToken:async()=> 'test-token',LumaEventData:{changePassword:async()=>{},createGuest:async()=>({}),createContact:async()=>({})},
       changeAdminPassword:async()=>{},refreshGuestViews:async()=>{},refreshActivities:async()=>{},
       upsertContact(){},toast(message){assert(!/null|reset/.test(message),message)}};
-    const line=source.split('\n').find(line=>line.startsWith(`document.getElementById('${id}').onsubmit=`));
+    const line=statementAt(source,`document.getElementById('${id}').onsubmit =`);
     vm.runInNewContext(line,context);
     const pending=form.onsubmit(event);
     event.currentTarget=null;
@@ -25,8 +26,7 @@ for(const scenario of ['recover','empty','expired','unavailable']){
  test(`invitation save: ${scenario}`,async()=>{
   const messages=[],saved=[];
   const button={disabled:false,textContent:'Kaydet'},form={querySelector:()=>button};
-  const start=source.indexOf("document.getElementById('inviteEditorForm').onsubmit=");
-  const handler=source.slice(start,source.indexOf('\nfunction eventDateFor',start));
+  const handler=statementAt(source,"document.getElementById('inviteEditorForm').onsubmit =");
   const context={document:{getElementById:()=>form},sessionStorage:{getItem:()=>scenario==='expired'?null:'jwt',setItem(){}},window:{},eventList:()=>[],setupEventSwitcher(){},isGuestDraft:()=>false,guestDraftPending:false,
    reviewedEditorSignature:'current',editorStateSignature:()=> 'current',previewEditorInvitation:async()=>{},
    invitationContentFromForm:()=>({names:'Test',location:'İstanbul'}),dateInput:{value:'2026-10-01T18:00'},
@@ -44,8 +44,7 @@ for(const scenario of ['recover','empty','expired','unavailable']){
 
 test('guest save requires a preview of the latest draft before registration',async()=>{
  const form={},messages=[],modes=[];let previews=0,version='draft-1';
- const start=source.indexOf("document.getElementById('inviteEditorForm').onsubmit=");
- const handler=source.slice(start,source.indexOf('\nfunction eventDateFor',start));
+ const handler=statementAt(source,"document.getElementById('inviteEditorForm').onsubmit =");
  const context={document:{getElementById:()=>form},reviewedEditorSignature:null,editorStateSignature:()=>version,
   previewEditorInvitation:async()=>{previews++},toast:message=>messages.push(message),isGuestDraft:()=>true,beginGuestAuth:mode=>modes.push(mode)};
  vm.runInNewContext(handler,context);

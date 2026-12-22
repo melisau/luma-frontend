@@ -36,12 +36,13 @@ test('partial admin failures expose an error and clear stale rows',async()=>{
 
 test('public route wins even while an administrator session exists',async()=>{
  const main=require('./helpers/main-source.cjs')();
- const snippet=main.slice(main.indexOf('async function ensureEventToken(){'),main.indexOf('window.ensureEventToken='));
+ const {statementAt}=require('./helpers/statement.cjs');
+ const snippet=statementAt(main,'async function ensureEventToken() {');
  const context={LumaConfig:{publicEventToken:()=> 'invited-event'},sessionStorage:{getItem:()=> 'admin-jwt'},currentEventToken:()=> 'admin-event'};
  vm.runInNewContext(snippet,context);
  assert.equal(await context.ensureEventToken(),'invited-event');
  let options;
- const load=main.slice(main.indexOf('async function refreshEventData(){'),main.indexOf('window.refreshEventData='));
+ const load=statementAt(main,'async function refreshEventData() {');
  Object.assign(context,{currentEventToken:()=> 'invited-event',isAdminPanelRoute:()=>false,document:{getElementById:()=>null},LumaEventData:{load:async(token,settings)=>{options=settings;return true;}}});
  vm.runInNewContext(load,context);assert.equal(await context.refreshEventData(),true);assert.equal(options.admin,false);
 });

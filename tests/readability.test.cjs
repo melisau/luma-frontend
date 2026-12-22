@@ -17,7 +17,7 @@ test('the dashboard has no fixed date or fixed good-morning',()=>{
  assert.match(app,/id="dashboardToday"/);
 });
 function helpers(){
- const main=require('./helpers/main-source.cjs')();
+ const main=require('./helpers/main-source.cjs').compact();
  const pick=name=>{const start=main.indexOf(`function ${name}(`);let depth=0,i=main.indexOf('{',start);for(;i<main.length;i++){if(main[i]==='{')depth++;if(main[i]==='}'&&--depth===0)break}return main.slice(start,i+1)};
  return new Function(`${pick('greetingFor')}\n${pick('dashboardSummaryFor')}\nreturn {greetingFor,dashboardSummaryFor}`)();
 }
@@ -31,5 +31,5 @@ test('summary does not pretend the day has come without a date',()=>{
  assert.match(dashboardSummaryFor(true,12,now,new Date(2026,11,18)),/12 gün kaldı/);
  assert.match(dashboardSummaryFor(true,0,now,new Date(2026,11,6,20)),/Bugün büyük gün/);
  assert.match(dashboardSummaryFor(true,0,now,new Date(2026,10,1)),/geride kaldı/);
- assert.match(require('./helpers/main-source.cjs')(),/if\(!dated\)\{document\.getElementById\('daysRemaining'\)\.textContent='Tarih henüz seçilmedi'/);
+ assert.match(require('./helpers/main-source.cjs').compact(),/if\(!dated\)\{document\.getElementById\('daysRemaining'\)\.textContent='Tarih henüz seçilmedi'/);
 });
