@@ -289,8 +289,13 @@ test('every picture a birthday theme can ask for exists', () => {
     ...['cilek', 'cikolata'].flatMap(kind => [
       ...['out', 'lit'].map(state => `cake-${kind}-${state}`),
       ...[0, 1, 2].map(index => `candle-${kind}-${index}`),
-      ...['slice', 'strip', 'shells'].map(part => `${part}-${kind}`),
+      ...['slice', 'sweet-cupcake'].map(part => `${part}-${kind}`),
+      ...[1, 2].map(bite => `sweet-cupcake-${kind}-${bite}`),
+      ...['clear', 'shade', 'top', 'lean'].map(part => `sweet-macaron-${kind}-${part}`),
     ]),
+    'sweet-berry',
+    'sweet-berry-1',
+    'sweet-berry-2',
     ...[...'0123456789'].flatMap(digit => [`number-${digit}`, `foil-${digit}`]),
     ...['pembe', 'buz'].flatMap(kind => [
       ...Array.from({ length: 24 }, (_, index) => `castle/${kind}-${String(index).padStart(2, '0')}`),
@@ -318,4 +323,31 @@ test('ready-made stickers belong to real looks, exist as pictures and stay few',
   }
   assert.equal(stickers.has('sade-beyaz'), false);
   assert.equal(stickers.has('toString'), false);
+});
+
+test('an age chosen in the editor comes before the one in the name', () => {
+  const window = load(['js/scenes.js', 'js/scenes-birthday.js']);
+  const { ageOf, ageIn } = window.LumaBirthday;
+  assert.equal(ageOf('Ela 5 Yaşında'), '5');
+  for (const [age, shown] of [[9, '9'], ['18', '18'], [100, '100'], [null, '5'], ['', '5'], [0, '5'], [121, '5']]) {
+    window.LumaPresentation = { current: { age } };
+    assert.equal(ageOf('Ela 5 Yaşında'), shown, String(age));
+  }
+  assert.equal(ageIn('Dedem 100 yaşında'), '100');
+});
+
+test('every car can be driven in every colour', () => {
+  for (const car of Object.keys(birthday.CARS))
+    for (const color of ['#C8102A', '#0E5FC4', '#F2A900']) {
+      const image = birthday.carImage(car, color);
+      assert.ok(fs.existsSync(path.join(__dirname, '..', image)), image);
+    }
+});
+
+test('the photo in the gate has a place of its own and never shows among the other pictures', () => {
+  const layers = read('js/visual-layers.js'), gate = read('js/gate-portrait.js');
+  assert.match(gate, /POSITION: 'scene-portrait'/);
+  assert.match(layers, /if\(item\.position==='scene-portrait'\)return;/);
+  assert.match(layers, /this\.portrait=layers\.filter/);
+  assert.ok(app.includes('/js/gate-portrait.js') && app.includes('/css/gate-portrait.css'));
 });

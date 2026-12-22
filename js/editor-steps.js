@@ -43,7 +43,7 @@ window.LumaEditorSteps = {
       title: 'Fotoğraf',
       heading: 'Fotoğraflarını ekle',
       help: 'Kapak, sticker ve anı bölümü. Hepsi isteğe bağlı.',
-      panels: ['#coverImageInput', '.visual-editor', '.presentation-panel', '#memoryCoverInput'],
+      panels: ['.gate-panel', '#coverImageInput', '.visual-editor', '.presentation-panel', '#memoryCoverInput'],
       preview: 'inviteHero',
       icon: '<path d="M4 5h16v14H4z"/><path d="m4 16 5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="9" r="1.2"/>',
     },

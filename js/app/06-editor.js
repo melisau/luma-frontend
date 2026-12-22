@@ -3,6 +3,7 @@ LumaInvitationColors.init();
 LumaLooks.init();
 LumaWording.init();
 LumaVisualLayers.init();
+LumaGatePortrait.init();
 LumaPresentation.init();
 LumaEditorPreview.init();
 LumaInvitationProgress.init();

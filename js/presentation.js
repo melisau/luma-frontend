@@ -1,7 +1,7 @@
 /* Optional paper stationery and event-owner photo exhibitions. */
 window.LumaPresentation={
   confirmations:{appearance:false,colors:false},
-  defaults:{event_type:'wedding',font:'classic',look:'',stickers:'none',opening_hand:'gloved',paper_style:'none',paper_texture:'cotton',paper_color:'#F5F0E6',paper_text:'#354634',paper_target:'details',photo_layout:'stacked',photo_columns:2,section_transition:'none',transition_target:'all',transition_color:'#F5F0E6',opening_background_color:'',opening_text_color:'',button_radius:null},
+  defaults:{event_type:'wedding',font:'classic',look:'',stickers:'none',age:null,car:'racer',opening_hand:'gloved',paper_style:'none',paper_texture:'cotton',paper_color:'#F5F0E6',paper_text:'#354634',paper_target:'details',photo_layout:'stacked',photo_columns:2,section_transition:'none',transition_target:'all',transition_color:'#F5F0E6',opening_background_color:'',opening_text_color:'',button_radius:null},
   init(){
     const panel=document.createElement('section');panel.className='editor-panel presentation-panel';
     const options=values=>Object.entries(values).map(([value,label])=>`<option value="${value}">${label}</option>`).join('');
@@ -25,20 +25,38 @@ window.LumaPresentation={
     handField.innerHTML='<span>KURDELEYİ AÇAN ELLER</span><select data-presentation="opening_hand"><option value="gloved">Klasik · Beyaz eldivenli</option><option value="witch" hidden>Cadı elleri (eski seçim)</option></select>';
     document.querySelector('.envelope-customization').appendChild(handField);
     handField.querySelector('select').oninput=()=>this.preview();
+    // The age on the candles, the balloons and the car: next to the name it is otherwise read from.
+    const ageField=document.createElement('label');ageField.className='editor-field age-field';
+    ageField.innerHTML='<span>YAŞ (İSTEĞE BAĞLI)</span><input type="number" data-presentation="age" min="1" max="120" step="1" inputmode="numeric" placeholder="Boşsa isimdeki yaş kullanılır">';
+    document.getElementById('contentCoupleNames').closest('.editor-field').after(ageField);
+    ageField.querySelector('input').oninput=()=>this.preview();
+    // The race can be driven by different cars, shown in the colour that is chosen.
+    const carField=document.createElement('div');carField.className='editor-field car-field';
+    carField.innerHTML=`<span id="carFieldLabel">ARABA ÇEŞİDİ</span><input type="hidden" data-presentation="car"><div class="car-choices" role="group" aria-labelledby="carFieldLabel">${Object.entries(window.LumaBirthday?.CARS||{}).map(([key,label])=>`<button type="button" data-car="${key}" aria-pressed="false"><img alt="" width="60" height="120"><b>${label}</b></button>`).join('')}</div>`;
+    document.querySelector('.envelope-customization').prepend(carField);
+    carField.addEventListener('click',event=>{const button=event.target.closest('[data-car]');if(!button)return;carField.querySelector('input').value=button.dataset.car;this.preview()});
+    document.getElementById('paper_color')?.addEventListener('input',()=>this.syncCars());
     document.getElementById('openingStyle').addEventListener('change',()=>this.preview());
     this.fillEditor({});
   },
   fillEditor(settings={}){const data={...this.defaults,...settings};this.confirmations={appearance:settings.appearance_confirmed===true,colors:settings.colors_confirmed===true};document.querySelectorAll('[data-presentation]').forEach(input=>input.value=data[input.dataset.presentation]);this.preview();window.LumaInvitationProgress?.render();window.LumaLooks?.render()},
-  readEditor(){return {...Object.fromEntries([...document.querySelectorAll('[data-presentation]')].map(input=>[input.dataset.presentation,input.dataset.presentation==='photo_columns'?Number(input.value):input.dataset.presentation==='button_radius'?(input.value===''?null:Math.min(999,Math.max(0,Number(input.value)))):input.value])),editor_saved:true,appearance_confirmed:this.confirmations.appearance,colors_confirmed:this.confirmations.colors}},
+  readEditor(){return {...Object.fromEntries([...document.querySelectorAll('[data-presentation]')].map(input=>[input.dataset.presentation,input.dataset.presentation==='photo_columns'?Number(input.value):input.dataset.presentation==='age'?(Number(input.value)>=1?Math.min(120,Math.floor(Number(input.value))):null):input.dataset.presentation==='button_radius'?(input.value===''?null:Math.min(999,Math.max(0,Number(input.value)))):input.value])),editor_saved:true,appearance_confirmed:this.confirmations.appearance,colors_confirmed:this.confirmations.colors}},
   decorate(target,data){target.dataset.paper=data.paper_style;target.dataset.paperTexture=data.paper_texture;target.style.setProperty('--paper-color',/^#[0-9a-f]{6}$/i.test(data.paper_color)?data.paper_color:this.defaults.paper_color);target.style.setProperty('--paper-ink',/^#[0-9a-f]{6}$/i.test(data.paper_text)?data.paper_text:this.defaults.paper_text)},
   preview(){const data=this.readEditor();const preset=document.getElementById('buttonRadiusPreset');const radius=data.button_radius===null?'':String(data.button_radius);preset.value=['','0','8','16','999'].includes(radius)?radius:'custom';document.getElementById('openingBackgroundPicker').value=/^#[0-9a-f]{6}$/i.test(data.opening_background_color||'')?data.opening_background_color:'#17352B';document.getElementById('openingTextPicker').value=/^#[0-9a-f]{6}$/i.test(data.opening_text_color||'')?data.opening_text_color:'#E0C998';const sample=document.querySelector('.paper-sample');this.decorate(sample,data);sample.classList.toggle('hidden',data.paper_style==='none');
     const openingEnabled=document.getElementById('openingStyle').value==='envelope';
-    this.syncOpeningFields();
+    this.syncOpeningFields();this.syncCars();
+    document.querySelector('.age-field').classList.toggle('hidden',!window.LumaScenes?.EDITOR?.[document.getElementById('openingStyle').value]?.age);
     for(const key of ['opening_background_color','opening_text_color'])document.querySelector(`[data-presentation=${key}]`).closest('.editor-field').classList.toggle('hidden',!openingEnabled);
     for(const key of ['paper_texture','paper_target','paper_color','paper_text'])document.querySelector(`[data-presentation=${key}]`).closest('.editor-field').classList.toggle('hidden',data.paper_style==='none');
     for(const key of ['transition_target','transition_color'])document.querySelector(`[data-presentation=${key}]`).closest('.editor-field').classList.toggle('hidden',data.section_transition==='none');
     const columns=document.querySelector('[data-presentation=photo_columns]');columns.disabled=data.photo_layout!=='grid';columns.closest('.editor-field').classList.toggle('hidden',data.photo_layout!=='grid');
     window.LumaEditorPreview?.schedule()},
+  syncCars(){
+    const field=document.querySelector('.car-field'),shown=Boolean(window.LumaScenes?.EDITOR?.[document.getElementById('openingStyle').value]?.cars);
+    field.classList.toggle('hidden',!shown);if(!shown)return;
+    const chosen=field.querySelector('input').value||'racer',color=document.getElementById('paper_color')?.value;
+    for(const button of field.querySelectorAll('[data-car]')){button.setAttribute('aria-pressed',String(button.dataset.car===chosen));const src=window.LumaBirthday.carImage(button.dataset.car,color),image=button.querySelector('img');if(image.getAttribute('src')!==src)image.src=src}
+  },
   // Each opening shows only the settings it uses; the paper colour is named after what it paints.
   syncOpeningFields(){
     const style=document.getElementById('openingStyle').value,theme=window.LumaScenes?.EDITOR?.[style],envelope=style==='envelope';
@@ -49,6 +67,7 @@ window.LumaPresentation={
     const field=id=>document.getElementById(id)?.closest('.editor-field');
     for(const id of ['envelope_color','ribbon_color'])field(id)?.classList.toggle('hidden',Boolean(theme)&&!theme.fields.includes(id));
     document.querySelector('[data-presentation=opening_hand]')?.closest('.editor-field').classList.toggle('hidden',Boolean(theme));
+    field('seal_motif')?.classList.toggle('hidden',Boolean(window.LumaScenes?.THEMES&&Object.values(LumaScenes.THEMES).some(item=>item.editor===theme)&&theme));
     const label=field('paper_color')?.querySelector('span');if(label)label.textContent=theme?theme.paper:'KURDELELİ KAPAK RENGİ';
     note.textContent=theme?theme.note:'Bu ayarlar yalnızca “Mühürlü Zarf” açılışında görünür. İlk zarfı ve kurdeleli kapağı mobil önizlemeden inceleyebilirsiniz.';
   },
