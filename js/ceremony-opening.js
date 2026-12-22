@@ -1,5 +1,5 @@
-/* Invitation opening: one tap breaks the seal, the flap opens on its gold lining, the card rises out of
-   the envelope, two hands untie the bow and the doors open onto the cover photo. The envelope and the
+/* Invitation opening: one tap and the flap opens on its gold lining with the seal whole on it (a breaking
+   seal read as a break-up), the card rises out of the envelope, two hands untie the bow and the doors open onto the cover photo. The envelope and the
    bow are pictures rendered for this project, in grey; the chosen colours are laid over them here. GSAP and ScrollTrigger are bundled locally. */
 window.LumaCeremony={
   // The landing page shows the same opening in English; the invitation itself is Turkish.
@@ -9,6 +9,8 @@ window.LumaCeremony={
   },
   art:{
     FLAP:22,BOW:26,pictures:{},
+    // Where the wax seal is on the flap in each rendered picture, until the flap turns its back to us.
+    SEAL:[[0,1,1],[.2,.98,1.02],[.8,.97,1.03],[1.9,.96,1.04],[3.5,.94,1.05],[5.6,.91,1.06],[8.2,.87,1.08],[11.3,.82,1.09],[15.1,.76,1.1],[19.3,.68,1.11],[24,.58,1.11],[29.2,.46,1.12],[34.7,.31,1.12],[40.4,.15,1.12]],
     picture(name){
       if(!this.pictures[name]){this.pictures[name]=new Image();this.pictures[name].src=`/assets/images/opening/letter/${name}.webp`}
       return this.pictures[name];
@@ -61,6 +63,9 @@ window.LumaCeremony={
     const index=Math.round(Math.min(1,Math.max(0,step))*(this.art.FLAP-1)),layers=[[this.art.name('flap',index),colors.paper,1.24]];
     if(index>1)layers.push([this.art.name('lining',index),colors.lining,1.12]);
     this.art.paint(layer.querySelector('.env-back'),layers);
+    // Height in the picture (%), how much of its face still shows, and its size as it comes closer.
+    const [lift,face,size]=this.art.SEAL[index]||[0,0,1],ride=layer.querySelector('.seal-ride');
+    if(ride){ride.style.top=`${75.5-lift}%`;ride.style.transform=`scale(${size},${(size*face).toFixed(3)})`;ride.style.visibility=face?'':'hidden'}
   },
   // Draws the bow at one moment of the pull and keeps both hands on the ends of the ribbon.
   paintBow(layer,t,colors){
@@ -122,8 +127,7 @@ window.LumaCeremony={
         </div>
       </section>
       <section class="opening-stage s1-front"><div class="env-box"><canvas class="env-pocket"></canvas>
-        <span class="s1-glow" aria-hidden="true"></span>
-        <button class="s1-seal wax-seal ceremonial-seal" type="button" aria-label="${l.seal}"><span>❦</span><i class="seal-half seal-half-left"></i><i class="seal-half seal-half-right"></i></button>
+        <div class="seal-ride"><span class="s1-glow" aria-hidden="true"></span><button class="s1-seal wax-seal ceremonial-seal" type="button" aria-label="${l.seal}"><span>❦</span></button></div>
       </div></section>
       <p class="opening-instruction" aria-live="polite">${l.tapSeal}</p>
     </div></div>`;
@@ -163,7 +167,7 @@ window.LumaCeremony={
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const s1=layer.querySelector('.s1-seal'),s2=layer.querySelector('.s2-bow'),hint=layer.querySelector('.opening-instruction');
     let begun=false,finished=false,currentStage=1,furthestProgress=0,revealing=false,advancing=false;
-    const begin=()=>{if(!begun){begun=true;this.pulse?.kill();layer.classList.add('is-breaking');hint.textContent=l.opening;onOpen?.();}};
+    const begin=()=>{if(!begun){begun=true;this.pulse?.kill();layer.classList.add('is-opening');hint.textContent=l.opening;onOpen?.();}};
     const finish=()=>{
       if(finished)return;finished=true;owner.close();
       if(onFinish){onFinish();return;}
@@ -192,9 +196,9 @@ window.LumaCeremony={
       .to(layer.querySelectorAll('.gatefold-door'),{autoAlpha:0,duration:.5},1.8)
       .to(layer,{autoAlpha:0,duration:.4},2.4);
     else this.timeline
-      .to(q('.seal-half-left'),{x:-26,y:70,rotation:-38,autoAlpha:0,duration:.7,ease:'power2.in'},.12)
-      .to(q('.seal-half-right'),{x:30,y:84,rotation:30,autoAlpha:0,duration:.78,ease:'power2.in'},.16)
-      .to([q('.s1-seal>span'),q('.s1-glow')],{autoAlpha:0,duration:.14},.06)
+      // The seal is never broken: it warms up under the finger and goes along with the flap in one piece.
+      .to(s1,{scale:.93,duration:.14,ease:'sine.out'},0).to(s1,{scale:1,duration:.26,ease:'sine.inOut'},.14)
+      .to(q('.s1-glow'),{autoAlpha:1,scale:1.5,duration:.3,ease:'sine.out'},0).to(q('.s1-glow'),{autoAlpha:0,scale:2,duration:.45,ease:'sine.in'},.3)
       .to(q('.env-pattern'),{autoAlpha:0,duration:.3},.3)
       .to(flap,{step:1,duration:1.15,ease:'sine.inOut',onUpdate:()=>this.paintEnvelope(layer,flap.step,layer.colors)},.35)
       .to(q('.s1-heading'),{autoAlpha:0,y:-24,duration:.6,ease:'power1.in'},.55)

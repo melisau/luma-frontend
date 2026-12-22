@@ -89,3 +89,10 @@ test('every picture of the envelope and the bow is there, and the hands start an
  assert.ok(end.x<-1&&end.y<start.y,'untied: pulled out past the edge of the card');
  assert.deepEqual([...art.tint('#FFFFFF',1.2)],[255,255,255]);
 });
+test('the seal stays in one piece and rides up on the flap until the flap turns over',()=>{
+ const {art}=ceremony();
+ assert.doesNotMatch(read('js/ceremony-opening.js'),/seal-half|kır/);
+ assert.deepEqual([...art.SEAL[0]],[0,1,1]);
+ for(let i=1;i<art.SEAL.length;i++){assert.ok(art.SEAL[i][0]>art.SEAL[i-1][0],'goes up');assert.ok(art.SEAL[i][1]<art.SEAL[i-1][1],'turns away')}
+ assert.ok(art.SEAL.length<art.FLAP);
+});

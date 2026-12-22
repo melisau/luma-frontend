@@ -36,14 +36,12 @@
 .env-pattern{position:absolute;left:5.9%;width:88.2%;bottom:4.3%;height:53.8%;background-image:var(--pattern);opacity:.8}
 .luxury-opening[data-pattern=embossed] .env-pattern{background:url('/assets/images/opening/embossed-paper.webp') center/cover;mix-blend-mode:soft-light;opacity:.7}
 
-/* The supplied photograph is the seal. Two halves of it lie on top of each other and part when it breaks. */
-.luxury-opening .ceremonial-seal{position:absolute;left:50%;top:75.6%;width:18.5%;height:auto;aspect-ratio:1;margin:-9.25% 0 0 -9.25%;padding:0;transform:none;border:0;border-radius:50%;background:none;box-shadow:none;animation:none;cursor:pointer;display:grid;place-items:center;filter:drop-shadow(0 5px 4px #0006);will-change:transform}
-.seal-half{position:absolute;inset:0;z-index:-1;background:url('/assets/images/opening/stamp.png') center/165% auto no-repeat}
-.seal-half-left{clip-path:polygon(-20% -20%,52% -20%,47% 18%,55% 34%,45% 52%,53% 68%,46% 84%,51% 120%,-20% 120%)}
-.seal-half-right{clip-path:polygon(120% -20%,52% -20%,47% 18%,55% 34%,45% 52%,53% 68%,46% 84%,51% 120%,120% 120%)}
+/* The supplied photograph is the seal. It rides on the flap: ceremony-opening.js moves .seal-ride. */
+.seal-ride{position:absolute;left:40.75%;top:75.5%;width:18.5%;aspect-ratio:1;margin-top:-9.25%;pointer-events:none;will-change:transform}
+.luxury-opening .ceremonial-seal{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;transform:none;border:0;border-radius:50%;background:url('/assets/images/opening/stamp.png') center/165% auto no-repeat;box-shadow:none;animation:none;cursor:pointer;display:grid;place-items:center;filter:drop-shadow(0 5px 4px #0006);will-change:transform}
 .luxury-opening .ceremonial-seal>span{width:auto;height:auto;border:0;background:none;box-shadow:none;color:var(--wax,#C9AA78);font:500 clamp(19px,2.6svh,28px)/1 var(--serif);letter-spacing:.02em;text-shadow:0 1px 2px #18090b;pointer-events:none}
 .luxury-opening .ceremonial-seal:focus-visible{outline:none;filter:drop-shadow(0 5px 4px #0006) brightness(1.12)}
-.luxury-opening .s1-glow{position:absolute;left:50%;top:75.6%;width:36%;aspect-ratio:1;margin:-18% 0 0 -18%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--opening-text,#E0C998),transparent 50%),color-mix(in srgb,var(--opening-text,#E0C998),transparent 84%) 42%,transparent 68%);animation:seal-glow 2.1s ease-in-out infinite}
+.luxury-opening .s1-glow{position:absolute;inset:-48%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--opening-text,#E0C998),transparent 50%),color-mix(in srgb,var(--opening-text,#E0C998),transparent 84%) 42%,transparent 68%);animation:seal-glow 2.1s ease-in-out infinite}
 .envelope-intro .wax-seal{border:0;border-radius:0;padding:0;background:transparent url('/assets/images/opening/stamp.png') center/165% auto no-repeat;box-shadow:none;filter:drop-shadow(0 5px 4px #0005)}
 .envelope-intro .wax-seal>span{width:100%;height:100%;border:0;border-radius:0;box-shadow:none;background:none;color:var(--wax,#C9AA78);font-family:var(--serif,Georgia,serif);font-size:clamp(18px,3vw,26px);letter-spacing:.02em;text-shadow:0 1px 2px #18090b;line-height:1;pointer-events:none}
 
