@@ -6,6 +6,8 @@ LumaVisualLayers.init();
 LumaPresentation.init();
 LumaEditorPreview.init();
 LumaInvitationProgress.init();
+LumaEditorSteps.init();
+LumaInvitationProgress.render();
 function invitationContentFromForm() {
   return {
     presentation: LumaPresentation.readEditor(),

@@ -93,7 +93,7 @@ test('door looks set the theme and only its own settings', () => {
   assert.equal(doors.length, 3);
   for (const look of doors) {
     assert.ok(LumaScenes.has(look.opening), look.id);
-    assert.match(looks.swatch(look), /look-doors/);
+    assert.equal(look.backdrop, undefined, look.id);
   }
 });
 

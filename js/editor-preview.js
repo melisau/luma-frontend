@@ -2,8 +2,13 @@
 window.LumaEditorPreview={
   init(){
     const form=document.getElementById('inviteEditorForm'),layout=document.createElement('div');layout.className='editor-preview-layout';form.before(layout);layout.appendChild(form);
-    const aside=document.createElement('aside');aside.className='editor-mobile-preview';aside.innerHTML=`<div class="editor-preview-title"><strong>Mobil önizleme</strong><small>Değişiklikler anında görünür</small><p id="previewStageBadge" class="preview-stage-badge" aria-live="polite"></p></div><label class="editor-field"><span>GÖSTERİLEN ALAN</span><select id="mobilePreviewSection"><option value="opening-envelope">İlk açılış · Mühürlü zarf</option><option value="opening-gatefold">İkinci açılış · Kurdeleli kapak</option><option value="opening-scene" hidden>Açılış · Kapalı hâli</option><option value="inviteHero" selected>Kapak</option><option value="story">Hikâye</option><option value="inviteCountdown">Geri sayım</option><option value="details">Etkinlik detayları</option><option value="exhibition">Fotoğraf sergisi</option><option value="memories">Anı bölümü</option></select></label><div class="editor-phone"><iframe title="Davetiyenin canlı mobil yerleşim önizlemesi" sandbox="allow-same-origin"></iframe></div><p>Görsellerin konumunu ve boyutunu kaydetmeden incele. Kaydırma animasyonlarını üstteki Canlı önizleme düğmesinden deneyebilirsin.</p>`;
-    layout.appendChild(aside);this.layoutQuery=matchMedia('(max-width:850px)');const place=()=>{if(this.layoutQuery.matches)document.querySelector('.visual-editor').before(aside);else layout.appendChild(aside);this.schedule()};this.layoutQuery.addEventListener('change',place);place();this.frame=aside.querySelector('iframe');
+    const aside=document.createElement('aside');aside.className='editor-mobile-preview';aside.setAttribute('aria-label','Canlı önizleme');
+    aside.innerHTML=`<div class="preview-switch" role="group" aria-label="Önizlemede gösterilen"><button type="button" data-preview="closed">Kapalı</button><button type="button" data-preview="open">Açık</button></div><button type="submit" form="inviteEditorForm" class="create-btn preview-save">Kaydet</button><div class="editor-phone"><iframe title="Davetiyenin canlı mobil yerleşim önizlemesi" sandbox="allow-same-origin"></iframe></div><label class="editor-field"><span>GÖSTERİLEN ALAN</span><select id="mobilePreviewSection"><option value="opening-envelope">İlk açılış · Mühürlü zarf</option><option value="opening-gatefold">İkinci açılış · Kurdeleli kapak</option><option value="opening-scene" hidden>Açılış · Kapalı hâli</option><option value="inviteHero" selected>Kapak</option><option value="story">Hikâye</option><option value="inviteCountdown">Geri sayım</option><option value="details">Etkinlik detayları</option><option value="exhibition">Fotoğraf sergisi</option><option value="memories">Anı bölümü</option></select></label>`;
+    layout.appendChild(aside);this.frame=aside.querySelector('iframe');
+    const fullPreview=document.getElementById('editorFullPreview');if(fullPreview)aside.appendChild(fullPreview);
+    aside.querySelectorAll('[data-preview]').forEach(button=>button.onclick=()=>button.dataset.preview==='closed'?this.showClosed(true):this.showClosed(false));
+    // The page inside is always 390px wide; it is scaled to whatever width the phone gets.
+    const phone=aside.querySelector('.editor-phone');new ResizeObserver(()=>{this.frame.style.transform=`scale(${phone.clientWidth/390})`}).observe(phone);
     const css=[...document.querySelectorAll('link[rel=stylesheet]')].map(link=>`<link rel="stylesheet" href="${link.href.replaceAll('"','&quot;')}">`).join('');
     this.frame.srcdoc=`<!doctype html><html lang="tr"><head><meta name="viewport" content="width=device-width,initial-scale=1">${css}<style>html,body{margin:0;min-width:0;width:390px;height:780px;overflow:hidden}#invitation{display:block!important;position:relative!important;inset:auto!important;width:390px;height:780px;overflow-y:auto;overflow-x:hidden}#closeInvite,#musicBtn,audio{display:none!important}button,[data-modal]{pointer-events:none}.visual-frame{transform:none!important;opacity:1!important;clip-path:none!important}</style></head><body></body></html>`;
     this.frame.onload=()=>{this.ready=true;this.schedule()};
@@ -12,9 +17,10 @@ window.LumaEditorPreview={
     // Follow what is being edited: envelope settings show the envelope (ribbon and cover colours the
     // ribbon cover), everything else shows the invitation, at the part a colour belongs to.
     for(const event of ['focusin','input'])form.addEventListener(event,e=>{const section=this.sectionFor(e.target);if(section)this.showSection(section)});
+    // The phone rests while the full-screen preview is open, and catches up when it closes.
+    let wasHidden=true;new MutationObserver(()=>{const hidden=document.getElementById('invitation').classList.contains('hidden');if(hidden&&!wasHidden)this.schedule();wasHidden=hidden}).observe(document.getElementById('invitation'),{attributes:true,attributeFilter:['class']});
     this.observer=new MutationObserver(()=>this.schedule());this.observer.observe(document.getElementById('inviteEditorView'),{attributes:true,attributeFilter:['class']});
   },
-  STAGE_LABELS:{envelope:'1. aşama · Zarf ve açılış',invitation:'2. aşama · Davetiye'},
   COLOR_SECTIONS:{hero_text:'inviteHero',details_background:'details',memory_background:'memories',memory_text:'memories',badge_background:'memories',badge_text:'memories',button_background:'inviteHero',button_text:'inviteHero',countdown_background:'inviteCountdown',countdown_text:'inviteCountdown',heading:'story',text:'story'},
   sectionFor(target){
     if(!target?.closest||target.closest('.visual-editor-row'))return null;
@@ -33,10 +39,13 @@ window.LumaEditorPreview={
     if(target.closest('.editor-panel'))return current.startsWith('opening-')?'inviteHero':null;
     return null;
   },
+  closedViews(){
+    const style=document.getElementById('openingStyle').value;
+    return window.LumaScenes?.has(style)?['opening-scene']:style==='envelope'?['opening-envelope','opening-gatefold']:[];
+  },
   // The list offers only the closed views the chosen opening has.
   syncOpeningOptions(){
-    const select=document.getElementById('mobilePreviewSection'),style=document.getElementById('openingStyle').value;
-    const available=window.LumaScenes?.has(style)?['opening-scene']:style==='envelope'?['opening-envelope','opening-gatefold']:[];
+    const select=document.getElementById('mobilePreviewSection'),available=this.closedViews();
     for(const option of select.options)if(option.value.startsWith('opening-'))option.hidden=!available.includes(option.value);
     if(select.value.startsWith('opening-')&&!available.includes(select.value)){select.value=available[0]||'inviteHero';this.following=true}
   },
@@ -45,14 +54,21 @@ window.LumaEditorPreview={
     if(select.value===section)return;
     select.value=section;this.following=true;this.render();
   },
-  updateStageBadge(){
-    const badge=document.getElementById('previewStageBadge');if(!badge)return;
-    const envelope=document.getElementById('mobilePreviewSection').value.startsWith('opening-');
-    badge.textContent=this.STAGE_LABELS[envelope?'envelope':'invitation'];badge.dataset.stage=envelope?'1':'2';
+  // The closed view is the opening's first screen; the open one returns to the part shown before.
+  showClosed(closed){
+    const select=document.getElementById('mobilePreviewSection'),first=this.closedViews()[0];
+    if(closed){if(first)this.showSection(first);return}
+    if(select.value.startsWith('opening-'))this.showSection(this.lastOpen||'inviteHero');
+  },
+  updateSwitch(){
+    const value=document.getElementById('mobilePreviewSection').value,closed=value.startsWith('opening-');
+    if(!closed)this.lastOpen=value;
+    document.querySelectorAll('.preview-switch [data-preview]').forEach(button=>button.setAttribute('aria-pressed',String((button.dataset.preview==='closed')===closed)));
+    const group=document.querySelector('.preview-switch');if(group)group.hidden=!this.closedViews().length;
   },
   schedule(){clearTimeout(this.timer);this.timer=setTimeout(()=>this.render(),120)},
   render(){
-    this.syncOpeningOptions();this.updateStageBadge();
+    this.syncOpeningOptions();this.updateSwitch();
     if(!this.ready||document.getElementById('inviteEditorView').classList.contains('hidden'))return;
     const original=document.getElementById('invitation');if(!original.classList.contains('hidden'))return;
     const data=invitationContentFromForm();applyInvitationContent(data);

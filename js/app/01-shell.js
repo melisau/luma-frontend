@@ -91,7 +91,7 @@ function showGuestDraft() {
   document.querySelector('#inviteEditorForm .editor-actions span').textContent =
     'Davetiyeni önizle, ardından son adıma geç.';
   document.querySelector('#inviteEditorForm button[type="submit"]').textContent =
-    'Davetiyeyi kaydetmek için devam et';
+    'Davetiyeyi kaydet';
   document.querySelector('.invitation-progress-note').textContent =
     'Adımları tamamlayıp davetiyeni önizleyebilirsin.';
   // A fresh draft shows the memory section with the same starting title a saved invitation gets.
