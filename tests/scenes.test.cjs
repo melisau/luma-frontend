@@ -62,7 +62,7 @@ test('people who ask for less motion see every scene finished', () => {
 
 test('an old event that has no scrolling theme loses nothing when content is applied', () => {
   const root = { dataset: { scene: 'arch' }, querySelectorAll: () => [] };
-  const elements = { invitation: root, openingStyle: { value: 'envelope' } };
+  const elements = { invitation: root, openingStyle: { value: 'classic' } };
   load(['js/scenes.js'], { document: { getElementById: id => elements[id] } }).LumaScenes.apply({});
   assert.equal('scene' in root.dataset, false);
 });
@@ -167,4 +167,53 @@ test('a card taller than the screen rests where its end can be read', () => {
   assert.equal(cards[0].styles['--under'], '0.5000');
   assert.equal(cards[1].styles['--under'], '0.0000');
   assert.deepEqual(cards[3].styles, {}, 'hidden cards are skipped');
+});
+
+test('the sealed envelope keeps its own opening while its invitation goes on with it', () => {
+  assert.equal(scenes.has('envelope'), false);
+  assert.deepEqual([...scenes.suite(-1, 3)], [0, 0, 0], 'every card is still in the envelope');
+  const [first, second, third] = scenes.suite(0, 3);
+  assert.equal(first, 1, 'the first card is out when the scene has arrived');
+  assert.ok(second < 0.01);
+  assert.equal(third, 0);
+  assert.deepEqual([...scenes.suite(0.35, 2)], [1, 0], 'a card rests before the next one comes');
+  assert.deepEqual([...scenes.suite(2, 3)], [1, 1, 1]);
+});
+
+test('the ribbon is tied, never untied, on the way down', () => {
+  const drawn = [];
+  const art = {
+    BOW: 26,
+    name: (kind, i) => `${kind}-${String(i).padStart(2, '0')}`,
+    paint: (target, [[name]]) => drawn.push(name),
+  };
+  const { LumaScenes: own } = load(['js/scenes.js'], { window: { LumaCeremony: { art } } });
+  const root = { ribbon: '#718CA2', querySelector: () => ({}) };
+  for (const done of [0, 0.5, 1]) own.tieBow(root, done);
+  assert.deepEqual(drawn, ['bow-25', 'bow-13', 'bow-00']);
+});
+
+test('details that do not fit on a card, or have their own background, stay a plain list', () => {
+  const { LumaScenes: own } = load(['js/scenes.js'], { matchMedia: () => ({ matches: false }) });
+  const setup = ({ height = 300, paper = false, background = '' } = {}) => {
+    const card = {
+      classList: { contains: () => false, toggle() {} },
+      querySelector: () => ({ textContent: 'Saat 19:00' }),
+      scrollHeight: height,
+      clientHeight: 400,
+    };
+    const details = {
+      dataset: {},
+      classList: { contains: name => paper && name === 'invitation-paper' },
+      style: { backgroundImage: background, setProperty() {} },
+      querySelector: () => null,
+      querySelectorAll: () => [card],
+    };
+    own.fitSuite({ dataset: {}, clientWidth: 390 }, details, 844);
+    return details.dataset.suite;
+  };
+  assert.equal(setup(), 'cards');
+  assert.equal(setup({ height: 900 }), 'list');
+  assert.equal(setup({ paper: true }), undefined);
+  assert.equal(setup({ background: 'url(x)' }), undefined);
 });

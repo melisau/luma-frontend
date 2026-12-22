@@ -4,6 +4,8 @@
 window.LumaScenes = {
   // opening_style value -> name used by the styles.
   STYLES: { arch_doors: 'arch', satin_curtain: 'curtain', postage_stamp: 'stamp' },
+  // The sealed envelope keeps its own opening (ceremony-opening.js); its invitation comes out of that envelope.
+  LETTER: { envelope: 'letter' },
   // What the opening settings mean for each theme. Fields that are not listed are hidden.
   EDITOR: {
     arch_doors: {
@@ -94,7 +96,7 @@ window.LumaScenes = {
   apply(data = {}) {
     const root = document.getElementById('invitation');
     if (!root) return;
-    const scene = this.STYLES[this.style()];
+    const scene = this.STYLES[this.style()] || this.LETTER[this.style()];
     root.querySelectorAll('.scene-part').forEach(part => part.remove());
     if (!scene) {
       delete root.dataset.scene;
@@ -121,6 +123,7 @@ window.LumaScenes = {
 
   decorate(root, data, appearance) {
     const l = this.text(data.language);
+    if (root.dataset.scene === 'letter') this.decorateLetter(root, appearance);
     if (root.dataset.scene === 'arch') this.decorateArch(root);
     if (root.dataset.scene === 'curtain') this.decorateCurtain(root, appearance);
     if (root.dataset.scene === 'stamp') this.decorateStamp(root, data);
@@ -130,9 +133,10 @@ window.LumaScenes = {
       '<div class="scene-seal" aria-hidden="true"><span></span></div><h2></h2><button type="button"></button>',
       'section',
     );
+    if (root.dataset.scene === 'letter') this.bowReply(reply);
     if (root.dataset.scene === 'arch')
       reply.querySelector('.scene-seal span').textContent = this.initials(data.names, appearance);
-    else reply.querySelector('.scene-seal').remove();
+    else reply.querySelector('.scene-seal')?.remove();
     reply.querySelector('h2').textContent = l.reply;
     const button = reply.querySelector('button');
     button.textContent = l.rsvp;
@@ -141,6 +145,7 @@ window.LumaScenes = {
       else openModal('rsvp');
     };
     root.querySelector('#memories')?.before(reply);
+    if (root.dataset.scene === 'letter') this.paintLetter(root, appearance);
 
     const schedule = root.querySelector('#detail_schedule');
     this.programLines(schedule, data.schedule);
@@ -176,6 +181,138 @@ window.LumaScenes = {
         return span;
       }),
     );
+  },
+  // The invitation goes on with what the opening showed: the same envelope stands open and its cards rise
+  // out of it one by one, light runs over the gold and the ribbon that was untied is tied again at the end.
+  decorateLetter(root, appearance) {
+    delete root.fitted;
+    this.lightWords(root.querySelector('#inviteStoryText'));
+    const gold = window.LumaEnvelope?.defaults?.seal_color,
+      picked = appearance.seal_color || gold;
+    if (/^#[0-9a-f]{6}$/i.test(picked || '')) root.style.setProperty('--gild', picked);
+    root.querySelector('#story')?.append(this.part('scene-bloom'));
+    root
+      .querySelector('#details')
+      ?.append(this.part('suite-back', '', 'canvas'), this.part('suite-pocket', '', 'canvas'));
+  },
+  // The question, the bow and the answer share one screen that stays while the bow is being tied.
+  bowReply(reply) {
+    const stage = document.createElement('div');
+    stage.className = 'reply-stage';
+    stage.append(...reply.querySelectorAll('h2, button'));
+    stage
+      .querySelector('h2')
+      .after(
+        this.part(
+          'reply-knot',
+          '<canvas class="reply-band"></canvas><canvas class="reply-bow"></canvas>',
+        ),
+      );
+    reply.replaceChildren(this.part('scene-bloom'), stage);
+  },
+  // The opening's own rendered pictures, in the colours chosen for the envelope.
+  paintLetter(root, appearance) {
+    const art = window.LumaCeremony?.art;
+    if (!art) return;
+    const colors = { ...window.LumaEnvelope?.defaults, ...appearance },
+      last = art.FLAP - 1;
+    art.paint(root.querySelector('.suite-back'), [
+      [art.name('flap', last), colors.envelope_color, 1.24],
+      [art.name('lining', last), colors.seal_color, 1.12],
+    ]);
+    art.paint(root.querySelector('.suite-pocket'), [['front', colors.envelope_color, 1.24]]);
+    art.paint(root.querySelector('.reply-band'), [['band', colors.ribbon_color, 2.2, 0.16]]);
+    root.ribbon = colors.ribbon_color;
+    this.tieBow(root, 1);
+  },
+  // done: 0 with both ends still outside, 1 when the bow is tied.
+  tieBow(root, done) {
+    const art = window.LumaCeremony?.art,
+      canvas = root.querySelector('canvas.reply-bow');
+    if (!art || !canvas || !root.ribbon) return;
+    const picture = Math.round((1 - done) * (art.BOW - 1));
+    art.paint(canvas, [[art.name('bow', picture), root.ribbon, 2.2, 0.16]]);
+  },
+  // How far each card has come out of the envelope (0 to 1), from the screens scrolled into the scene.
+  // The first one rises while the scene arrives, every next one after a pause to read the one before.
+  suite(scrolled, count) {
+    return Array.from({ length: count }, (_, index) => {
+      const t = Math.min(1, Math.max(0, (scrolled - index + 0.62) / 0.6));
+      return t * t * (3 - 2 * t);
+    });
+  },
+  suiteCards(details) {
+    return [...details.querySelectorAll('.detail-grid > article')].filter(
+      card => !card.classList.contains('hidden'),
+    );
+  },
+  // The cards need a screen of their own. A text that does not fit on a card, a paper shape or a background
+  // picture chosen for this part keeps the plain list instead.
+  fitSuite(root, details, screen) {
+    const size = `${root.clientWidth}x${screen}`;
+    if (root.fitted === size) return;
+    root.fitted = size;
+    const plain =
+      'fullBackground' in root.dataset ||
+      details.classList.contains('invitation-paper') ||
+      details.style.backgroundImage ||
+      details.querySelector('.background-motion-viewport');
+    if (plain) {
+      delete details.dataset.suite;
+      return;
+    }
+    const cards = this.suiteCards(details);
+    details.dataset.suite = 'cards';
+    details.style.setProperty('--cards', cards.length);
+    for (const card of cards)
+      card.classList.toggle('is-long', (card.querySelector('p')?.textContent.length || 0) > 110);
+    if (this.calm() || cards.some(card => card.scrollHeight > card.clientHeight + 1))
+      details.dataset.suite = 'list';
+  },
+  driveLetter(root, screen, origin) {
+    const details = root.querySelector('#details'),
+      reply = root.querySelector('.scene-reply'),
+      passing = [...root.querySelectorAll('#inviteCountdown, .memory-collage')];
+    if (details) this.fitSuite(root, details, screen);
+    const place = el => el.getBoundingClientRect();
+    const tops = {
+      details: details ? place(details).top - origin : 0,
+      reply: reply ? place(reply).top - origin : 0,
+    };
+    // 0 when an element touches the bottom of the screen, 1 when it leaves at the top.
+    const passed = passing.map(el => {
+      const box = place(el);
+      return Math.min(1, Math.max(0, (screen - box.top + origin) / (screen + box.height)));
+    });
+    passing.forEach((el, index) => el.style.setProperty('--pass', passed[index].toFixed(4)));
+    if (details?.dataset.suite === 'cards') {
+      const cards = this.suiteCards(details),
+        risen = this.suite(-tops.details / screen, cards.length);
+      cards.forEach((card, index) => {
+        const above = risen.slice(index + 1).reduce((sum, value) => sum + value, 0);
+        card.style.setProperty('--rise', risen[index].toFixed(4));
+        card.style.setProperty('--under', above.toFixed(4));
+        card.classList.toggle('is-front', risen[index] > 0.5 && !(risen[index + 1] > 0.5));
+      });
+    }
+    if (reply) {
+      const done = Math.min(1, Math.max(0, (0.45 - tops.reply / screen) / 0.95));
+      reply.style.setProperty('--tied', done.toFixed(4));
+      // The pictures are fetched shortly before they are needed.
+      if (tops.reply < screen * 2.5) this.tieBow(root, done);
+    }
+  },
+  // Keyboard users reach a button on a card that is still in the envelope: bring that card up.
+  showCard(root, target) {
+    const details = target.closest?.('#details[data-suite=cards]'),
+      card = target.closest?.('article');
+    if (!details || !card || card.classList.contains('is-front')) return;
+    const top = details.getBoundingClientRect().top - root.getBoundingClientRect().top;
+    const index = this.suiteCards(details).indexOf(card);
+    root.scrollTo({
+      top: root.scrollTop + top + index * root.clientHeight + 2,
+      behavior: 'instant',
+    });
   },
   // The cover photo is the picture on the stamp: it only gets a perforated edge and the names.
   decorateStamp(root, data) {
@@ -300,8 +437,11 @@ window.LumaScenes = {
     };
     root.addEventListener('scroll', queue, { passive: true });
     view.addEventListener('resize', queue);
+    const focus = event => this.showCard(root, event.target);
+    root.addEventListener('focusin', focus);
     root.sceneCleanup = () => {
       root.removeEventListener('scroll', queue);
+      root.removeEventListener('focusin', focus);
       view.removeEventListener('resize', queue);
       view.cancelAnimationFrame(queued);
     };
@@ -342,6 +482,8 @@ window.LumaScenes = {
       root.querySelectorAll(this.TIMED).forEach(el => el.style.setProperty('--p', 1));
       root.querySelectorAll('[data-reveal]').forEach(el => el.style.setProperty('--q', 1));
       if (root.dataset.scene === 'stamp') root.style.setProperty('--cover', 1);
+      if (root.dataset.scene === 'letter' && root.querySelector('#details'))
+        this.fitSuite(root, root.querySelector('#details'), screen);
       return;
     }
     const origin = root.getBoundingClientRect().top;
@@ -350,6 +492,7 @@ window.LumaScenes = {
       this.driveStamp(root, screen, origin);
       return;
     }
+    if (root.dataset.scene === 'letter') this.driveLetter(root, screen, origin);
     // Read every position first, then write, so scrolling never forces layout twice.
     const measure = (selector, name) =>
       [...root.querySelectorAll(selector)].map(el => {

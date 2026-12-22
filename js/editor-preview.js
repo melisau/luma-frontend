@@ -77,23 +77,33 @@ window.LumaEditorPreview={
     if(document.body.classList.contains('guest-draft'))clone.querySelectorAll('.rsvp-nav,.hero-rsvp,#calendarBtn,#uploadDisabledNote,#watchSlideshowBtn').forEach(el=>el.remove());
     clone.querySelectorAll('*').forEach(el=>{for(const attribute of [...el.attributes])if(attribute.name.startsWith('on'))el.removeAttribute(attribute.name)});
     const section=document.getElementById('mobilePreviewSection').value;
+    this.freeze(clone,original);
     if(section==='opening-scene'){
       const opening=LumaScenes.buildOpening({name:data.names,appearance:LumaEnvelope.readEditor(),lang:data.language});
-      opening.removeAttribute('aria-modal');opening.querySelector('button').tabIndex=-1;opening.style.cursor='default';
+      this.freeze(opening);opening.removeAttribute('aria-modal');opening.querySelector('button').tabIndex=-1;opening.style.cursor='default';
       doc.body.replaceChildren(clone,opening);this.lastSection=section;this.following=false;return;
     }
     if(section.startsWith('opening-')){
       const opening=LumaCeremony.buildLayer({name:data.names,date:dateInput.value,appearance:LumaEnvelope.readEditor()});
       opening.removeAttribute('aria-modal');opening.querySelector('.opening-instruction').remove();
-      const first=section==='opening-envelope';opening.querySelector(first?'.s2-stage':'.s1-stage').remove();
+      const first=section==='opening-envelope';opening.querySelectorAll(first?'.s2-stage,.env-pocket':'.s1-stage,.s1-front').forEach(el=>el.remove());
       opening.style.position='absolute';opening.style.inset='0';opening.style.overflow='hidden';
       opening.querySelector('.opening-track').style.height='100%';opening.querySelector('.opening-scene').style.cssText='position:absolute;inset:0;width:100%;height:100%';
-      opening.querySelectorAll('.door-tail').forEach(el=>el.style.visibility='hidden');
-      doc.body.replaceChildren(clone,opening);this.lastSection=section;this.following=false;return;
+      opening.querySelectorAll('.ribbon-pull').forEach(el=>el.remove());
+      this.freeze(opening);doc.body.replaceChildren(clone,opening);this.lastSection=section;this.following=false;return;
     }
     doc.body.replaceChildren(clone);clone.scrollTo({top:scroll,behavior:'instant'});
     if(this.following||this.lastSection!==document.getElementById('mobilePreviewSection').value)this.goToSection();
     window.LumaScenes?.watch(clone);
+  },
+  // This frame runs no scripts, so a canvas shows nothing in it: a picture of what was painted takes its place.
+  freeze(target,source=target){
+    const painted=[...source.querySelectorAll('canvas')];
+    [...target.querySelectorAll('canvas')].forEach((canvas,index)=>{
+      const image=document.createElement('img'),from=painted[index];if(!from.wanted)return;image.alt='';image.className=canvas.className;canvas.replaceWith(image);
+      const show=(tries=0)=>{if(from.shown&&from.shown===from.wanted)image.src=from.toDataURL('image/webp');else if(tries<40)setTimeout(()=>show(tries+1),150)};
+      show();
+    });
   },
   goToSection(){
     if(!this.ready)return;const doc=this.frame.contentDocument,section=document.getElementById('mobilePreviewSection').value,target=section==='exhibition'?(doc.querySelector(`.visual-slot[data-position="${this.focusedPosition}"]`)||doc.querySelector('.visual-slot')):(doc.getElementById(section)?.classList.contains('hidden')?doc.getElementById('details'):doc.getElementById(section));if(!target)return;

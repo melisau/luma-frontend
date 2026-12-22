@@ -1,10 +1,77 @@
-/* Invitation opening: one tap breaks the seal, the card rises out of the envelope, the bow unties and
-   the doors open. GSAP and ScrollTrigger are bundled locally. */
+/* Invitation opening: one tap and the flap opens on its gold lining with the seal whole on it (a breaking
+   seal read as a break-up), the card rises out of the envelope, two hands untie the bow and the doors open onto the cover photo. The envelope and the
+   bow are pictures rendered for this project, in grey; the chosen colours are laid over them here. GSAP and ScrollTrigger are bundled locally. */
 window.LumaCeremony={
   // The landing page shows the same opening in English; the invitation itself is Turkish.
   labels:{
     tr:{dialog:'Davetiyeyi aç',envelope:'Mühürlü zarf',cover:'Kurdeleli davetiye kapağı',forYou:'SİZİN İÇİN, SEVGİYLE',together:'BİRLİKTE KUTLAYALIM',heading:'Bir davetiniz var.',seal:'Mührü aç ve davetiyeyi görüntüle',bow:'Fiyongu çöz ve davetiyeyi aç',tapSeal:'Mühüre dokunun veya yukarı kaydırın',tapBow:'Fiyonka dokunun veya kaydırmaya devam edin',opening:'Davetiyeniz açılıyor…',fallbackName:'Birlikte güzel bir gün',dear:'Sevgili',locale:'tr-TR'},
     en:{dialog:'Open the invitation',envelope:'Sealed envelope',cover:'Ribbon-tied invitation cover',forYou:'WITH LOVE, FOR YOU',together:'LET’S CELEBRATE',heading:'You’re invited.',seal:'Break the seal and view the invitation',bow:'Untie the bow and open the invitation',tapSeal:'Tap the seal or swipe up',tapBow:'Tap the bow or keep swiping',opening:'Opening your invitation…',fallbackName:'A beautiful day together',dear:'Dear',locale:'en-GB'}
+  },
+  art:{
+    FLAP:22,BOW:26,pictures:{},
+    // Where the wax seal is on the flap in each rendered picture, until the flap turns its back to us.
+    SEAL:[[0,1,1],[.2,.98,1.02],[.8,.97,1.03],[1.9,.96,1.04],[3.5,.94,1.05],[5.6,.91,1.06],[8.2,.87,1.08],[11.3,.82,1.09],[15.1,.76,1.1],[19.3,.68,1.11],[24,.58,1.11],[29.2,.46,1.12],[34.7,.31,1.12],[40.4,.15,1.12]],
+    picture(name){
+      if(!this.pictures[name]){this.pictures[name]=new Image();this.pictures[name].src=`/assets/images/opening/letter/${name}.webp`}
+      return this.pictures[name];
+    },
+    name(kind,i){return `${kind}-${String(i).padStart(2,'0')}`},
+    load(){
+      for(let i=0;i<this.FLAP;i++){this.picture(this.name('flap',i));if(i>1)this.picture(this.name('lining',i))}
+      this.picture('front');this.picture('band');
+      for(let i=0;i<this.BOW;i++)this.picture(this.name('bow',i));
+    },
+    ready(image){return Boolean(image?.complete&&image.naturalWidth)},
+    // Shading darkens the paper and the satin, so the tint is brighter than the picked colour, as far as it
+    // goes without losing its hue.
+    tint(color,gain){
+      const hex=/^#[0-9a-f]{6}$/i.test(color||'')?color:'#25463B',parts=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+      const scale=Math.min(gain,255/Math.max(1,...parts));
+      return parts.map(part=>Math.round(Math.min(255,part*scale+3)));
+    },
+    // layers: [picture name, colour, brightness, shine]. Waits for every picture, then paints once.
+    paint(canvas,layers){
+      if(!canvas)return;
+      const key=JSON.stringify(layers);canvas.wanted=key;if(canvas.shown===key)return;
+      const images=layers.map(([name])=>this.picture(name)),missing=images.find(image=>!this.ready(image));
+      if(missing){missing.addEventListener('load',()=>{if(canvas.wanted===key)this.paint(canvas,layers)},{once:true});return}
+      canvas.shown=key;
+      const w=images[0].naturalWidth,h=images[0].naturalHeight,context=canvas.getContext('2d');
+      if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}else context.clearRect(0,0,w,h);
+      const sheet=(this.sheet||=document.createElement('canvas'));if(sheet.width!==w||sheet.height!==h){sheet.width=w;sheet.height=h}
+      const pen=sheet.getContext('2d');
+      layers.forEach(([,color,gain=1.2,shine=0],index)=>{
+        const image=images[index];
+        pen.globalCompositeOperation='source-over';pen.clearRect(0,0,w,h);pen.drawImage(image,0,0);
+        pen.globalCompositeOperation='multiply';pen.fillStyle=`rgb(${this.tint(color,gain).join(',')})`;pen.fillRect(0,0,w,h);
+        if(shine){pen.globalCompositeOperation='screen';pen.globalAlpha=shine;pen.drawImage(image,0,0);pen.globalAlpha=1}
+        pen.globalCompositeOperation='destination-in';pen.drawImage(image,0,0);
+        context.drawImage(sheet,0,0);
+      });
+    },
+    smooth(t){t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)},
+    // Where the held end of the left ribbon is, in card widths from the knot. Same path as the rendered pictures.
+    ribbonEnd(t){const pull=this.smooth(t/.78),part=this.smooth((t-.8)/.2);return {x:-(.52+.78*pull+.95*part)/2,y:(1.18-.42*pull+.25*part)/2}}
+  },
+  // The closed envelope and the tied bow.
+  paintStart(layer){
+    this.paintEnvelope(layer,0,layer.colors);this.paintBow(layer,0,layer.colors);
+    this.art.paint(layer.querySelector('.env-pocket'),[['front',layer.colors.paper,1.24]]);
+    layer.querySelectorAll('.band-art').forEach(canvas=>this.art.paint(canvas,[['band',layer.colors.ribbon,2.2,.16]]));
+  },
+  paintEnvelope(layer,step,colors){
+    const index=Math.round(Math.min(1,Math.max(0,step))*(this.art.FLAP-1)),layers=[[this.art.name('flap',index),colors.paper,1.24]];
+    if(index>1)layers.push([this.art.name('lining',index),colors.lining,1.12]);
+    this.art.paint(layer.querySelector('.env-back'),layers);
+    // Height in the picture (%), how much of its face still shows, and its size as it comes closer.
+    const [lift,face,size]=this.art.SEAL[index]||[0,0,1],ride=layer.querySelector('.seal-ride');
+    if(ride){ride.style.top=`${75.5-lift}%`;ride.style.transform=`scale(${size},${(size*face).toFixed(3)})`;ride.style.visibility=face?'':'hidden'}
+  },
+  // Draws the bow at one moment of the pull and keeps both hands on the ends of the ribbon.
+  paintBow(layer,t,colors){
+    this.art.paint(layer.querySelector('.bow-art'),[[this.art.name('bow',Math.round(t*(this.art.BOW-1))),colors.ribbon,2.2,.16]]);
+    const end=this.art.ribbonEnd(t),card=layer.querySelector('.gatefold-card');
+    if(card){card.style.setProperty('--hx',end.x.toFixed(4));card.style.setProperty('--hy',end.y.toFixed(4))}
   },
   // A personal link greets the guest on the envelope: "Ayşe Yılmaz" -> "Sevgili Ayşe,".
   guestGreeting(name,lang='tr'){
@@ -42,51 +109,49 @@ window.LumaCeremony={
     const l=this.labels[lang]||this.labels.tr;
     const layer=document.createElement('section');
     layer.className='luxury-opening';layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label',l.dialog);
-    // Continuous satin paths keep the knot and held ends connected throughout the pull.
-    const tailClosed='M485 215 C450 300 355 455 250 580 L240 535 L185 535 C315 390 400 280 460 215 Z';
-    const tailPulled='M485 215 C390 280 225 410 70 600 L60 555 L5 555 C205 350 365 250 460 215 Z';
-    const loopClosed='M490 215 C430 100 285 5 200 45 C155 80 160 180 245 220 C330 255 435 225 490 215 Z';
-    const loopLoose='M490 215 C410 180 300 175 200 190 C160 193 165 215 245 225 C335 236 435 225 490 215 Z';
-    const satin=(id,content,fold="")=>`<svg viewBox="0 0 1000 667" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="satin-light"/><stop offset=".28" class="satin-base"/><stop offset=".5" class="satin-light"/><stop offset=".7" class="satin-base"/><stop offset="1" class="satin-shade"/></linearGradient><pattern id="${id}-weave" width="800" height="800" patternUnits="userSpaceOnUse"><image href="/assets/images/opening/satin-texture.webp" width="800" height="800" preserveAspectRatio="xMidYMid slice"/></pattern></defs><g fill="url(#${id})" stroke="color-mix(in srgb,var(--ribbon),white 28%)" stroke-width="1.5">${content}</g><g fill="url(#${id}-weave)" opacity=".75" style="mix-blend-mode:luminosity">${content}</g>${fold}</svg>`;
-    const tail=(side,id,d)=>satin(id,`<g ${side==='right'?'transform="translate(1000 0) scale(-1 1)"':''}><path class="ribbon-strip" d="${d}"/></g>`);
-    const bow=satin('satin-knot',`<path class="bow-loop bow-loop-left" d="${loopClosed}"/><g transform="translate(1000 0) scale(-1 1)"><path class="bow-loop bow-loop-right" d="${loopClosed}"/></g><path class="bow-center" d="M465 174 Q500 164 535 174 Q526 211 535 244 Q500 255 465 244 Q474 209 465 174Z"/>`, `<defs><clipPath id="bow-fold-clip"><path class="bow-loop" d="${loopClosed}"/></clipPath></defs><g class="bow-fold"><g clip-path="url(#bow-fold-clip)"><path d="M160 170 C255 235 385 254 490 215 C378 211 290 179 160 170Z" fill="#071b2b" opacity=".38"/><path d="M185 170 C265 225 386 244 480 217" fill="none" stroke="#fff" stroke-width="3" opacity=".38"/></g><g transform="translate(1000 0) scale(-1 1)" clip-path="url(#bow-fold-clip)"><path d="M160 170 C255 235 385 254 490 215 C378 211 290 179 160 170Z" fill="#071b2b" opacity=".38"/><path d="M185 170 C265 225 386 244 480 217" fill="none" stroke="#fff" stroke-width="3" opacity=".38"/></g></g>`);
-    const door=side=>`<div class="gatefold-door gatefold-${side}"><div class="door-ribbon"></div><div class="door-tail door-tail-${side} ribbon-art">${tail(side,'satin-door-'+side,tailPulled)}</div></div>`;
+    const door=side=>`<div class="gatefold-door gatefold-${side}"><span class="door-ribbon"><canvas class="band-art"></canvas></span></div>`;
+    const hand=side=>`<div class="ribbon-pull ribbon-pull-${side}"><div class="opening-hand opening-hand-${side}"></div></div>`;
     layer.innerHTML=`<div class="opening-track"><div class="opening-scene">
+      <section class="opening-stage s1-stage" aria-label="${l.envelope}">
+        <canvas class="opening-sparkles" aria-hidden="true"></canvas>
+        <header class="s1-heading"><p class="opening-date"></p><span>❦</span><p class="opening-guest" hidden></p><h1>${l.heading}</h1><p class="opening-name"></p></header>
+        <div class="env-box"><canvas class="env-back"></canvas><i class="env-pattern"></i></div>
+      </section>
       <section class="opening-stage s2-stage" aria-label="${l.cover}">
         <div class="gatefold-card"><div class="gatefold-inside"><span>${l.forYou}</span><strong class="opening-name"></strong><p class="opening-date"></p></div>
           ${door('left')}${door('right')}
           <div class="s2-plaque"><span>${l.together}</span><strong class="opening-name"></strong></div>
-          <button class="s2-bow bow-knot ribbon-art" type="button" aria-label="${l.bow}" tabindex="-1">${bow}</button>
-          <div class="ribbon-tail ribbon-tail-left ribbon-art">${tail('left','satin-tail-left',tailClosed)}</div><div class="ribbon-pull ribbon-pull-left"><div class="opening-hand opening-hand-left"></div></div>
-          <div class="ribbon-tail ribbon-tail-right ribbon-art">${tail('right','satin-tail-right',tailClosed)}</div><div class="ribbon-pull ribbon-pull-right"><div class="opening-hand opening-hand-right"></div></div>
+          <button class="s2-bow" type="button" aria-label="${l.bow}" tabindex="-1"></button>
+          <canvas class="bow-art" aria-hidden="true"></canvas>
+          ${hand('left')}${hand('right')}
         </div>
       </section>
-      <section class="opening-stage s1-stage" aria-label="${l.envelope}">
-        <canvas class="opening-sparkles" aria-hidden="true"></canvas>
-        <header class="s1-heading"><p class="opening-date"></p><span>❦</span><p class="opening-guest" hidden></p><h1>${l.heading}</h1><p class="opening-name"></p></header>
-        <div class="s1-stationery"><div class="s1-envelope"><div class="s1-flap"></div><div class="s1-folds"></div>
-          <span class="s1-glow" aria-hidden="true"></span>
-          <button class="s1-seal wax-seal ceremonial-seal" type="button" aria-label="${l.seal}"><span>❦</span></button>
-        </div></div>
-      </section>
+      <section class="opening-stage s1-front"><div class="env-box"><canvas class="env-pocket"></canvas>
+        <div class="seal-ride"><span class="s1-glow" aria-hidden="true"></span><button class="s1-seal wax-seal ceremonial-seal" type="button" aria-label="${l.seal}"><span>❦</span></button></div>
+      </div></section>
       <p class="opening-instruction" aria-live="polite">${l.tapSeal}</p>
     </div></div>`;
     LumaEnvelope.applyAppearance(layer,appearance,name);
     layer.dataset.hand=window.LumaPresentation?.current?.opening_hand==='witch'?'witch':'gloved';
     layer.dataset.font=window.LumaPresentation?.current?.font||'classic';
     const backdropColor=window.LumaPresentation?.current?.opening_background_color;
-    if(/^#[0-9a-f]{6}$/i.test(backdropColor||""))layer.querySelector(".s1-stage").style.background=backdropColor;
+    if(/^#[0-9a-f]{6}$/i.test(backdropColor||""))layer.querySelector(".opening-scene").style.background=backdropColor;
     // Owner-chosen colour for "Bir davetiniz var.", the date, the names and the first hint.
     const textColor=window.LumaPresentation?.current?.opening_text_color;
     if(/^#[0-9a-f]{6}$/i.test(textColor||"")){layer.style.setProperty("--opening-text",textColor);layer.querySelector(".s1-stage").style.color=textColor}
     const openingBackground=window.LumaVisualLayers?.openingBackground;
-    if(openingBackground){const src=LumaEventData.coverFullUrl(openingBackground.src);layer.querySelectorAll('.opening-stage').forEach(stage=>{stage.style.backgroundImage=`url(${JSON.stringify(src)})`;stage.style.backgroundPosition='center';stage.style.backgroundSize=openingBackground.background_fit==='repeat'?'420px auto':openingBackground.background_fit||'cover';stage.style.backgroundRepeat=openingBackground.background_fit==='repeat'?'repeat':'no-repeat'})}
+    if(openingBackground){const src=LumaEventData.coverFullUrl(openingBackground.src);[layer.querySelector('.opening-scene')].forEach(stage=>{stage.style.backgroundImage=`url(${JSON.stringify(src)})`;stage.style.backgroundPosition='center';stage.style.backgroundSize=openingBackground.background_fit==='repeat'?'420px auto':openingBackground.background_fit||'cover';stage.style.backgroundRepeat=openingBackground.background_fit==='repeat'?'repeat':'no-repeat'})}
 
     layer.querySelectorAll('.opening-name').forEach(el=>el.textContent=name||l.fallbackName);
     const greeting=this.guestGreeting(guestName,lang),guest=layer.querySelector('.opening-guest');if(greeting){guest.textContent=greeting;guest.hidden=false}
     const parsed=new Date(date);const dateText=givenDateText||(date&&!Number.isNaN(parsed.getTime())?parsed.toLocaleDateString(l.locale,{day:'numeric',month:'long',year:'numeric'}):'');
     layer.querySelectorAll('.opening-date').forEach(el=>el.textContent=dateText);
-    layer.ribbonGeometry={tailClosed,tailPulled,loopClosed,loopLoose};
+    // The doors open onto the invitation's own cover photo.
+    const photo=document.getElementById('inviteCoverImage')?.src;
+    if(photo){const inside=layer.querySelector('.gatefold-inside');inside.classList.add('has-photo');inside.style.backgroundImage=`url(${JSON.stringify(photo)})`}
+    const options={...LumaEnvelope.defaults,...appearance};
+    layer.colors={paper:options.envelope_color,lining:options.seal_color,ribbon:options.ribbon_color};
+    this.art.load();this.paintStart(layer);
     return layer;
   },
   // onFinish lets a page other than the invitation (the landing demo) take over when the doors open.
@@ -98,55 +163,65 @@ window.LumaCeremony={
     const invitation=document.getElementById('invitation');
     if(invitation)invitation.inert=true;document.documentElement.classList.add('envelope-locked');
     const layer=this.buildLayer({name,date,dateText,appearance,lang,guestName});this.layer=layer;owner.layer=layer;
-    const {tailClosed,tailPulled,loopClosed,loopLoose}=layer.ribbonGeometry;
     document.body.appendChild(layer);
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const s1=layer.querySelector('.s1-seal'),s2=layer.querySelector('.s2-bow'),hint=layer.querySelector('.opening-instruction');
     let begun=false,finished=false,currentStage=1,furthestProgress=0,revealing=false,advancing=false;
-    const begin=()=>{if(!begun){begun=true;this.pulse?.kill();hint.textContent=l.opening;onOpen?.();}};
+    const begin=()=>{if(!begun){begun=true;this.pulse?.kill();layer.classList.add('is-opening');hint.textContent=l.opening;onOpen?.();}};
     const finish=()=>{
       if(finished)return;finished=true;owner.close();
       if(onFinish){onFinish();return;}
       const heading=invitation?.querySelector('h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
     };
     const q=selector=>layer.querySelector(selector);
-    gsap.set(q('.s2-stage'),{autoAlpha:0});
-    gsap.set(layer.querySelectorAll('.door-tail'),{autoAlpha:0});
+    gsap.set([q('.s2-stage'),q('.env-pocket')],{autoAlpha:0});
     // The hands take the ribbon only once the card has risen out of the envelope.
     gsap.set(layer.querySelectorAll('.ribbon-pull'),{autoAlpha:0});
+    const scene=q('.opening-scene').getBoundingClientRect(),box=q('.env-box').getBoundingClientRect(),card=q('.gatefold-card').getBoundingClientRect();
+    // In the pictures the envelope stands 4% above the lower edge; the pocket's V ends 26% above it.
+    const bottom=box.bottom-box.height*.043,small=Math.min(1,box.width*.8/card.width);
+    const hidden=box.bottom-box.height*.25+card.height*small/2-(card.top+card.height/2);
+    const drop=scene.bottom-box.top+40,fill=Math.max(scene.width/card.width,scene.height/card.height)*1.01;
+    const flap={step:0},bow={t:0},stage2=q('.s2-stage'),cut={y:scene.bottom-bottom};
+    // Whatever is still inside the envelope must not show below it.
+    const clip=()=>{stage2.style.clipPath=cut.y<=-scene.height*.4?'none':`inset(-50% -50% ${cut.y}px -50%)`};
+    clip();
     this.timeline=gsap.timeline({paused:true});
-    this.timeline
-      .to(s1,{scale:reduced?1:.8,autoAlpha:0,duration:.35},0)
-      .to(q('.s1-glow'),{autoAlpha:0,duration:.3},0)
-      .to(q('.s1-flap'),{rotationX:reduced?0:-170,autoAlpha:reduced?0:1,duration:.8,ease:'power2.inOut'},.2)
-      .to(q('.s1-envelope'),{y:reduced?0:'14vh',scale:reduced?1:.96,autoAlpha:0,duration:.75,ease:'power2.in'},.85)
-      .to(q('.s1-heading'),{autoAlpha:0,duration:.65},.55)
-      .to(q('.s1-stage'),{autoAlpha:0,duration:.65},1)
-      .to(q('.s2-stage'),{autoAlpha:1,duration:.6,ease:'power2.out'},.95)
-      // The ribboned card rises out of the opened envelope and settles in front of the guest.
-      .fromTo(q('.gatefold-card'),{y:reduced?0:'26vh',scale:reduced?1:.5},{y:0,scale:1,duration:1.05,ease:'power3.out'},.95)
-      .to(layer.querySelectorAll('.ribbon-pull'),{autoAlpha:1,duration:.4},1.75)
+    if(reduced)this.timeline
+      .to([q('.s1-stage'),q('.s1-front')],{autoAlpha:0,duration:.4},.1)
+      .call(()=>{stage2.style.clipPath='none'},null,.1)
+      .to(stage2,{autoAlpha:1,duration:.4},.4)
+      .addLabel('gatefold',1)
+      .to(layer.querySelectorAll('.bow-art,.door-ribbon,.s2-plaque,.opening-instruction'),{autoAlpha:0,duration:.4},1.4)
+      .to(layer.querySelectorAll('.gatefold-door'),{autoAlpha:0,duration:.5},1.8)
+      .to(layer,{autoAlpha:0,duration:.4},2.4);
+    else this.timeline
+      // The seal is never broken: it warms up under the finger and goes along with the flap in one piece.
+      .to(s1,{scale:.93,duration:.14,ease:'sine.out'},0).to(s1,{scale:1,duration:.26,ease:'sine.inOut'},.14)
+      .to(q('.s1-glow'),{autoAlpha:1,scale:1.5,duration:.3,ease:'sine.out'},0).to(q('.s1-glow'),{autoAlpha:0,scale:2,duration:.45,ease:'sine.in'},.3)
+      .to(q('.env-pattern'),{autoAlpha:0,duration:.3},.3)
+      .to(flap,{step:1,duration:1.15,ease:'sine.inOut',onUpdate:()=>this.paintEnvelope(layer,flap.step,layer.colors)},.35)
+      .to(q('.s1-heading'),{autoAlpha:0,y:-24,duration:.6,ease:'power1.in'},.55)
+      .set([stage2,q('.env-pocket')],{autoAlpha:1},1.5)
       .addLabel('gatefold',1.7)
-      .addLabel('pullRibbon',2.15)
-      .to(q('.ribbon-pull-left'),{xPercent:reduced?0:-18,yPercent:reduced?0:3,duration:1.2,ease:'sine.inOut'},2.15)
-      .to(q('.ribbon-pull-right'),{xPercent:reduced?0:18,yPercent:reduced?0:3,duration:1.2,ease:'sine.inOut'},2.15)
-      .to(layer.querySelectorAll('.ribbon-tail .ribbon-strip'),{attr:{d:reduced?tailClosed:tailPulled},duration:1.2,ease:'sine.inOut'},2.15)
-      .to(layer.querySelectorAll('.bow-loop'),{attr:{d:reduced?loopClosed:loopLoose},duration:.9,ease:'sine.inOut'},2.3)
-      .to(layer.querySelectorAll('.bow-loop,.bow-fold'),{autoAlpha:0,duration:.35},2.95)
-      .to(layer.querySelectorAll('.bow-center'),{scaleX:reduced?1:.7,autoAlpha:0,transformOrigin:'50% 50%',duration:.45,ease:'sine.inOut'},2.85)
-      .to(q('.s2-bow'),{autoAlpha:0,duration:.15},3.25)
-      .addLabel('releaseRibbon',3.4)
-      .set(layer.querySelectorAll('.door-tail'),{autoAlpha:1},3.4)
-      .set(layer.querySelectorAll('.ribbon-tail'),{autoAlpha:0},3.4)
-      .to(q('.opening-hand-left'),{xPercent:reduced?0:-140,yPercent:reduced?0:35,autoAlpha:0,duration:.7,ease:'power2.inOut'},3.5)
-      .to(q('.opening-hand-right'),{xPercent:reduced?0:140,yPercent:reduced?0:35,autoAlpha:0,duration:.7,ease:'power2.inOut'},3.5)
-      .to(q('.s2-plaque'),{autoAlpha:0,duration:.5},3.65)
-      .addLabel('openDoors',4.15)
-      .to(q('.gatefold-left'),{rotationY:reduced?0:-110,autoAlpha:reduced?0:1,duration:1.5,ease:'power2.inOut'},4.15)
-      .to(q('.gatefold-right'),{rotationY:reduced?0:110,autoAlpha:reduced?0:1,duration:1.5,ease:'power2.inOut'},4.15)
-      .to(q('.opening-instruction'),{autoAlpha:0,duration:.5},4.3)
-      .call(()=>{if(!reduced&&invitation){invitation.classList.add('just-opened');setTimeout(()=>invitation.classList.remove('just-opened'),3200)}},null,5.5)
-      .to(layer,{autoAlpha:0,duration:.65},5.65);
+      // The ribboned card rises out of the pocket while the envelope sinks away below it.
+      .fromTo(q('.gatefold-card'),{y:hidden,scale:small},{y:0,scale:1,duration:1.5,ease:'power2.inOut'},1.5)
+      .to(layer.querySelectorAll('.env-box'),{y:drop,duration:1.05,ease:'power2.in'},2)
+      .to(cut,{y:cut.y-drop,duration:1.05,ease:'power2.in',onUpdate:clip},2)
+      .to(layer.querySelectorAll('.ribbon-pull'),{autoAlpha:1,duration:.2},2.65)
+      .fromTo(q('.gatefold-card'),{'--away':1},{'--away':0,duration:.85,ease:'power3.out'},2.65)
+      .addLabel('pullRibbon',3.5)
+      .to(bow,{t:1,duration:1.75,ease:'sine.in',onUpdate:()=>this.paintBow(layer,bow.t,layer.colors)},3.5)
+      .to(q('.s2-plaque'),{autoAlpha:0,duration:.45},4.75)
+      .to([q('.bow-art'),...layer.querySelectorAll('.ribbon-pull')],{autoAlpha:0,duration:.25},5.1)
+      .addLabel('openDoors',5.05)
+      .to(q('.gatefold-left'),{rotationY:-118,duration:1.35,ease:'power2.inOut'},5.05)
+      .to(q('.gatefold-right'),{rotationY:118,duration:1.35,ease:'power2.inOut'},5.05)
+      .to(q('.opening-instruction'),{autoAlpha:0,duration:.4},1.9)
+      // The photo behind the doors comes forward until it is the invitation itself.
+      .to(q('.gatefold-card'),{scale:fill,duration:1.35,ease:'power2.in'},5.35)
+      .call(()=>{if(invitation){invitation.classList.add('just-opened');setTimeout(()=>invitation.classList.remove('just-opened'),3200)}},null,6.45)
+      .to(layer,{autoAlpha:0,duration:.5},6.5);
     const range=()=>Math.max(1,layer.scrollHeight-layer.clientHeight);
     const gateProgress=this.timeline.labels.gatefold/this.timeline.duration();
     this.trigger=ScrollTrigger.create({scroller:layer,trigger:layer.querySelector('.opening-track'),start:'top top',end:'bottom bottom',
@@ -158,7 +233,7 @@ window.LumaCeremony={
         else this.scrubTween=gsap.to(this.timeline,{time:furthestProgress*this.timeline.duration(),duration:.35,ease:'power1.out'});
         if(self.progress>.01)begin();
         const stage=furthestProgress>=gateProgress-.015?2:1;
-        if(stage!==currentStage){currentStage=stage;s1.tabIndex=stage===1?0:-1;s2.tabIndex=stage===2?0:-1;hint.style.color=stage===1?'var(--opening-text,#E0C998)':'var(--card-ink)';hint.style.textShadow=stage===1?'0 1px 5px #0005':'none';hint.textContent=advancing?l.opening:stage===1?l.tapSeal:l.tapBow;if(stage===2){this.stopSparkles?.();this.stopSparkles=null}(stage===1?s1:s2).focus({preventScroll:true});}
+        if(stage!==currentStage){currentStage=stage;s1.tabIndex=stage===1?0:-1;s2.tabIndex=stage===2?0:-1;hint.textContent=advancing?l.opening:stage===1?l.tapSeal:l.tapBow;if(stage===2){this.stopSparkles?.();this.stopSparkles=null}(stage===1?s1:s2).focus({preventScroll:true});}
         if(!advancing&&self.progress>.04&&currentStage===1){advance();}
         else if(!advancing&&currentStage===2&&self.progress>gateProgress+.04){advance();}
         if(furthestProgress>=.999&&!this.finishCall){this.finishCall=gsap.delayedCall(reduced?.01:.45,finish);}
@@ -170,8 +245,8 @@ window.LumaCeremony={
       .to(s1,{scale:1.035,duration:.2,ease:'sine.out'})
       .to(s1,{scale:1,duration:.4,ease:'sine.inOut'});
     this.controller=new AbortController();const options={signal:this.controller.signal};
-    // One tap plays the whole opening (about five seconds). A second tap does not restart it; Escape skips ahead.
-    const fullDuration=4.9;
+    // One tap plays the whole opening (about seven seconds). A second tap does not restart it; Escape skips ahead.
+    const fullDuration=6.6;
     const advance=({skip=false}={})=>{if(finished||(advancing&&!skip))return;advancing=true;begin();this.scrollTween?.kill();if(reduced){layer.scrollTop=range();ScrollTrigger.update();return;}const remaining=Math.max(.05,1-furthestProgress);this.scrollTween=gsap.to(layer,{scrollTop:range(),duration:skip?.8:Math.max(.8,fullDuration*remaining),ease:skip?'power1.out':'none',overwrite:'auto'});};
     s1.addEventListener('click',()=>advance(),options);s2.addEventListener('click',()=>advance(),options);
     let wheelDistance=0,touchY=0,touchHandled=false;
