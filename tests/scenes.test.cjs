@@ -26,7 +26,15 @@ test('every scrolling theme can be chosen in the editor and explains its setting
 });
 
 test('Turkish and English guests get the same set of texts', () => {
-  assert.deepEqual(Object.keys(scenes.labels.tr), Object.keys(scenes.labels.en));
+  const keys = labels =>
+    Object.entries(labels).flatMap(([key, value]) =>
+      typeof value === 'string' ? key : Object.keys(value).map(part => `${key}.${part}`),
+    );
+  assert.deepEqual(keys(scenes.labels.tr), keys(scenes.labels.en));
+  for (const scene of Object.values(scenes.STYLES)) {
+    assert.ok(scenes.labels.tr[scene].open && scenes.FRONTS[scene].includes('scene-open'), scene);
+    assert.ok(scenes.OPENING_MS[scene] > 0, scene);
+  }
   assert.equal(scenes.text('en').rsvp, 'RSVP');
   assert.equal(scenes.text(undefined), scenes.labels.tr);
 });
@@ -48,7 +56,7 @@ test('people who ask for less motion see every scene finished', () => {
   const calm = load(['js/scenes.js'], { matchMedia: () => ({ matches: true }) }).LumaScenes;
   const styles = [];
   const element = { style: { setProperty: (...pair) => styles.push(pair) } };
-  calm.drive({ clientHeight: 800, querySelectorAll: () => [element] });
+  calm.drive({ clientHeight: 800, dataset: { scene: 'arch' }, querySelectorAll: () => [element] });
   assert.deepEqual(styles, [['--p', 1], ['--q', 1]]);
 });
 
@@ -87,10 +95,10 @@ test('opening settings follow the theme in the preview', () => {
   assert.equal(select.value, 'inviteHero');
 });
 
-test('door looks set the theme and only its own settings', () => {
+test('looks made for a scrolling theme set that theme', () => {
   const { LumaLooks: looks, LumaScenes } = load(['js/scenes.js', 'js/looks.js']);
   const doors = looks.LOOKS.filter(look => look.opening);
-  assert.equal(doors.length, 3);
+  assert.ok(doors.length >= 6);
   for (const look of doors) {
     assert.ok(LumaScenes.has(look.opening), look.id);
     assert.equal(look.backdrop, undefined, look.id);
@@ -101,4 +109,25 @@ test('the theme loads after the envelope and before the app', () => {
   const order = ['/js/envelope.js', '/js/scenes.js', '/js/app/01-shell.js'].map(file => app.indexOf(file));
   assert.ok(order[0] > 0 && order[0] < order[1] && order[1] < order[2]);
   assert.ok(app.includes('/css/scenes.css'));
+});
+
+test('the curtain is closed when a scene changes in the middle of the screen, open elsewhere', () => {
+  assert.equal(scenes.curtainOpen([400], 800), 0);
+  assert.equal(scenes.curtainOpen([0], 800), 1);
+  assert.equal(scenes.curtainOpen([-900, 1700], 800), 1);
+  assert.equal(scenes.curtainOpen([], 800), 1);
+  assert.ok(scenes.curtainOpen([520], 800) < scenes.curtainOpen([620], 800));
+});
+
+test('one set of curtain pictures serves every colour', () => {
+  for (let i = 0; i < scenes.cloth.COUNT; i++)
+    assert.ok(
+      fs.existsSync(
+        path.join(__dirname, '..', 'assets/images/opening/curtain', `${String(i).padStart(2, '0')}.webp`),
+      ),
+      String(i),
+    );
+  assert.deepEqual([...scenes.cloth.tint('#000000')], [4, 4, 4]);
+  assert.ok(scenes.cloth.tint('#FFFFFF').every(value => value === 255));
+  assert.deepEqual([...scenes.cloth.tint('red')], [...scenes.cloth.tint('#741026')]);
 });

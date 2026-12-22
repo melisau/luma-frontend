@@ -3,7 +3,7 @@
    to 1); css/scenes.css decides what they move. */
 window.LumaScenes = {
   // opening_style value -> name used by the styles.
-  STYLES: { arch_doors: 'arch' },
+  STYLES: { arch_doors: 'arch', satin_curtain: 'curtain' },
   // What the opening settings mean for each theme. Fields that are not listed are hidden.
   EDITOR: {
     arch_doors: {
@@ -11,30 +11,50 @@ window.LumaScenes = {
       paper: 'KAPI VE ÇERÇEVE RENGİ',
       note: 'Misafir mühre dokunur, kapılar açılır; sonra her sahne kaydırdıkça ilerler. Seçtiğiniz renk davetiyenin çerçevesinde de kullanılır.',
     },
+    satin_curtain: {
+      fields: ['paper_color'],
+      paper: 'PERDE RENGİ',
+      note: 'Misafir ipe dokunur, perde açılır; sahneler değişirken perde kaydırmayla kapanıp yeniden açılır. Koyu davetiye renkleriyle güzel durur.',
+    },
   },
   labels: {
     tr: {
       dialog: 'Davetiyeyi aç',
-      welcome: 'Kapımız size açık',
-      open: 'Kapıları aç ve davetiyeyi görüntüle',
-      hint: 'Açmak için mühre dokunun',
       opening: 'Davetiyeniz açılıyor…',
       reply: 'Bizimle misiniz?',
       rsvp: 'Katılım Bildir',
       draft: 'Bu bir ön izleme. Misafirleriniz buradan katılım bildirebilir.',
+      arch: {
+        welcome: 'Kapımız size açık',
+        open: 'Kapıları aç ve davetiyeyi görüntüle',
+        hint: 'Açmak için mühre dokunun',
+      },
+      curtain: {
+        welcome: '',
+        open: 'Perdeyi aç ve davetiyeyi görüntüle',
+        hint: 'Perdeyi açmak için ipe dokunun',
+      },
     },
     en: {
       dialog: 'Open the invitation',
-      welcome: 'Our doors are open to you',
-      open: 'Open the doors and view the invitation',
-      hint: 'Tap the seal to open',
       opening: 'Opening your invitation…',
       reply: 'Will you join us?',
       rsvp: 'RSVP',
       draft: 'This is a preview. Your guests can RSVP here.',
+      arch: {
+        welcome: 'Our doors are open to you',
+        open: 'Open the doors and view the invitation',
+        hint: 'Tap the seal to open',
+      },
+      curtain: {
+        welcome: '',
+        open: 'Open the curtain and view the invitation',
+        hint: 'Tap the cord to open the curtain',
+      },
     },
   },
-  OPENING_MS: 2300,
+  // How long each opening plays before the invitation takes over.
+  OPENING_MS: { arch: 2300, curtain: 2950 },
 
   has(style) {
     return Object.hasOwn(this.STYLES, style || '');
@@ -82,23 +102,22 @@ window.LumaScenes = {
 
   decorate(root, data, appearance) {
     const l = this.text(data.language);
-    root.append(this.part('scene-frame'));
-    root
-      .querySelector('.invite-countdown')
-      ?.append(
-        this.part(
-          'scene-halo',
-          '<svg viewBox="0 0 64 98"><path pathLength="1" d="M4 97V32a28 28 0 0 1 56 0v65z"/></svg>',
-        ),
-      );
-    root.querySelector('#detailVenueArticle')?.append(this.part('scene-gate', '<i></i><i></i>'));
+    if (root.dataset.scene === 'arch') this.decorateArch(root);
+    if (root.dataset.scene === 'curtain') {
+      const canvas = this.part('scene-cloth', '', 'canvas');
+      canvas.dataset.color = appearance.paper_color || '';
+      root.append(canvas);
+      this.cloth.load();
+    }
 
     const reply = this.part(
       'scene-reply invite-section',
       '<div class="scene-seal" aria-hidden="true"><span></span></div><h2></h2><button type="button"></button>',
       'section',
     );
-    reply.querySelector('.scene-seal span').textContent = this.initials(data.names, appearance);
+    if (root.dataset.scene === 'arch')
+      reply.querySelector('.scene-seal span').textContent = this.initials(data.names, appearance);
+    else reply.querySelector('.scene-seal').remove();
     reply.querySelector('h2').textContent = l.reply;
     const button = reply.querySelector('button');
     button.textContent = l.rsvp;
@@ -113,6 +132,19 @@ window.LumaScenes = {
       '#story > *, .detail-grid article, #memories > div:first-child > *, .scene-line',
     ))
       el.dataset.reveal = '';
+  },
+
+  decorateArch(root) {
+    root.append(this.part('scene-frame'));
+    root
+      .querySelector('.invite-countdown')
+      ?.append(
+        this.part(
+          'scene-halo',
+          '<svg viewBox="0 0 64 98"><path pathLength="1" d="M4 97V32a28 28 0 0 1 56 0v65z"/></svg>',
+        ),
+      );
+    root.querySelector('#detailVenueArticle')?.append(this.part('scene-gate', '<i></i><i></i>'));
   },
 
   // "19:00 Karşılama" becomes a timed row; other lines stay as they were written.
@@ -199,6 +231,8 @@ window.LumaScenes = {
         .querySelectorAll('#inviteCountdown, #details, .scene-reply, #detailVenueArticle')
         .forEach(el => el.style.setProperty('--p', 1));
       root.querySelectorAll('[data-reveal]').forEach(el => el.style.setProperty('--q', 1));
+      if (root.dataset.scene === 'curtain')
+        this.cloth.draw(root.querySelector('.scene-cloth'), 1, this.cloth.ASIDE);
       return;
     }
     const origin = root.getBoundingClientRect().top;
@@ -213,32 +247,166 @@ window.LumaScenes = {
       ...measure('#inviteCountdown, #details, .scene-reply, #detailVenueArticle', '--p'),
       ...measure('[data-reveal]', '--q'),
     ];
+    // The curtain closes while one scene leaves and opens on the next.
+    const curtain = root.dataset.scene === 'curtain';
+    const edges = curtain
+      ? [...root.querySelectorAll('#inviteCountdown, #details, .scene-reply')].map(
+          el => el.getBoundingClientRect().top - origin,
+        )
+      : [];
     for (const [el, name, value] of values) el.style.setProperty(name, value.toFixed(4));
+    if (curtain) {
+      const open = this.curtainOpen(edges, screen);
+      this.cloth.draw(root.querySelector('.scene-cloth'), open, this.cloth.ASIDE * open);
+    }
+  },
+  // 1 when no scene change is near the middle of the screen, 0 when one is exactly there.
+  curtainOpen(edges, screen) {
+    const nearest = Math.min(Infinity, ...edges.map(top => Math.abs(top / screen - 0.5)));
+    const t = Math.min(1, Math.max(0, (nearest - 0.04) / 0.38));
+    return t * t * (3 - 2 * t);
+  },
+
+  /* Satin cloth: 30 pictures of one curtain from closed (0) to open (29), in grey. The chosen colour is
+     laid over them here, so one set serves every colour. */
+  cloth: {
+    COUNT: 30,
+    ASIDE: 0.05, // once open, the gathered cloth moves this much further out
+    frames: [],
+    load() {
+      for (let i = 0; i < this.COUNT; i++) this.frame(i);
+    },
+    frame(i) {
+      if (!this.frames[i]) {
+        this.frames[i] = new Image();
+        this.frames[i].src = `/assets/images/opening/curtain/${String(i).padStart(2, '0')}.webp`;
+      }
+      return this.frames[i];
+    },
+    ready(image) {
+      return Boolean(image?.complete && image.naturalWidth);
+    },
+    // Folds darken the cloth a lot, so the tint is brighter than the colour that was picked.
+    tint(color) {
+      const hex = /^#[0-9a-f]{6}$/i.test(color || '') ? color : '#741026';
+      return [1, 3, 5].map(i =>
+        Math.round(Math.min(255, 4 + parseInt(hex.slice(i, i + 2), 16) * 1.5)),
+      );
+    },
+    draw(canvas, open, aside = 0) {
+      if (!canvas) return;
+      const index = Math.round(Math.min(1, Math.max(0, open)) * (this.COUNT - 1));
+      const key = `${index}/${aside.toFixed(3)}/${canvas.dataset.color}`;
+      canvas.wanted = key;
+      if (canvas.shown === key) return;
+      let image = this.frame(index);
+      if (this.ready(image)) canvas.shown = key;
+      else {
+        const retry = () => {
+          if (canvas.wanted === key) this.draw(canvas, open, aside);
+        };
+        image.addEventListener('load', retry, { once: true });
+        // Until it arrives, the closest earlier picture stands in.
+        image = this.frames
+          .slice(0, index)
+          .reverse()
+          .find(item => this.ready(item));
+        if (!image) return;
+      }
+      const w = image.naturalWidth,
+        h = image.naturalHeight,
+        half = w / 2,
+        shift = Math.round(w * aside);
+      if (canvas.width !== w) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      const context = canvas.getContext('2d');
+      const cloth = () => {
+        context.drawImage(image, 0, 0, half, h, -shift, 0, half, h);
+        context.drawImage(image, half, 0, half, h, half + shift, 0, half, h);
+      };
+      context.globalCompositeOperation = 'source-over';
+      context.clearRect(0, 0, w, h);
+      cloth();
+      context.globalCompositeOperation = 'multiply';
+      context.fillStyle = `rgb(${this.tint(canvas.dataset.color).join(', ')})`;
+      context.fillRect(0, 0, w, h);
+      // Satin shines almost white where the light hits a fold.
+      context.globalCompositeOperation = 'screen';
+      context.globalAlpha = 0.05;
+      cloth();
+      context.globalAlpha = 1;
+      // The colour filled the gap too: keep only where there is cloth.
+      const mask = (this.mask ||= document.createElement('canvas'));
+      mask.width = w;
+      mask.height = h;
+      const maskContext = mask.getContext('2d');
+      maskContext.drawImage(image, 0, 0, half, h, -shift, 0, half, h);
+      maskContext.drawImage(image, half, 0, half, h, half + shift, 0, half, h);
+      context.globalCompositeOperation = 'destination-in';
+      context.drawImage(mask, 0, 0);
+    },
+    play(canvas, duration, delay) {
+      const start = performance.now() + delay;
+      const step = now => {
+        const t = Math.min(1, Math.max(0, (now - start) / duration));
+        this.draw(canvas, t, this.ASIDE * t);
+        if (t < 1 && canvas.isConnected) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    },
   },
 
   /* ---------- The opening ---------- */
 
-  buildOpening({ name, appearance = {}, guestName, lang } = {}) {
-    const l = this.text(lang);
-    const layer = document.createElement('section');
-    layer.className = 'arch-opening';
+  FRONTS: {
+    arch: '<div class="arch-doors"><div class="arch-door arch-door-left"><i></i></div><div class="arch-door arch-door-right"><i></i></div><button type="button" class="wax-seal arch-seal scene-open"><span></span></button></div>',
+    curtain:
+      '<canvas class="scene-cloth" aria-hidden="true"></canvas><p class="curtain-names"></p><button type="button" class="curtain-cord scene-open"><img src="/assets/images/opening/rope.webp" width="192" height="1200" alt=""></button>',
+  },
+  buildOpening({ name = '', appearance = {}, guestName, lang } = {}) {
+    const l = this.text(lang),
+      scene = this.STYLES[this.style()] || 'arch',
+      layer = document.createElement('section');
+    layer.className = `scene-opening ${scene}-opening`;
+    layer.dataset.opening = scene;
     layer.setAttribute('role', 'dialog');
     layer.setAttribute('aria-modal', 'true');
     layer.setAttribute('aria-label', l.dialog);
-    layer.innerHTML =
-      '<div class="arch-doors"><div class="arch-door arch-door-left"><i></i></div><div class="arch-door arch-door-right"><i></i></div><button type="button" class="wax-seal arch-seal"><span></span></button></div><div class="arch-welcome"><p class="arch-guest" hidden></p><p class="arch-text"></p></div><p class="arch-hint" aria-live="polite"></p>';
+    layer.innerHTML = `${this.FRONTS[scene]}<div class="scene-welcome"><p class="scene-guest" hidden></p><p class="scene-text"></p></div><p class="scene-hint" aria-live="polite"></p>`;
     LumaEnvelope.applyAppearance(layer, appearance, name);
     layer.dataset.font = window.LumaPresentation?.current?.font || 'classic';
-    layer.querySelector('.arch-text').textContent = l.welcome;
-    layer.querySelector('.arch-hint').textContent = l.hint;
-    layer.querySelector('.arch-seal').setAttribute('aria-label', l.open);
+    layer.querySelector('.scene-text').textContent = l[scene].welcome;
+    layer.querySelector('.scene-hint').textContent = l[scene].hint;
+    layer.querySelector('.scene-open').setAttribute('aria-label', l[scene].open);
     const greeting = window.LumaCeremony?.guestGreeting?.(guestName, lang);
     if (greeting) {
-      const guest = layer.querySelector('.arch-guest');
+      const guest = layer.querySelector('.scene-guest');
       guest.textContent = greeting;
       guest.hidden = false;
     }
+    if (scene === 'curtain') this.curtainFront(layer, name, appearance);
     return layer;
+  },
+  curtainFront(layer, name, appearance) {
+    // Two names hang on either side of the cord; anything else goes under the tassel.
+    const names = layer.querySelector('.curtain-names'),
+      parts = name.split(/\s+(?:&|ve|and)\s+/i),
+      texts = parts.length === 2 ? parts : [name];
+    names.classList.toggle('is-single', texts.length === 1);
+    names.replaceChildren(
+      ...texts.map(text => {
+        const span = document.createElement('span');
+        span.textContent = text;
+        return span;
+      }),
+    );
+    names.style.setProperty('--letters', Math.max(4, ...texts.map(text => text.length)));
+    const canvas = layer.querySelector('.scene-cloth');
+    canvas.dataset.color = appearance.paper_color || '';
+    this.cloth.load();
+    this.cloth.draw(canvas, 0);
   },
 
   // Same contract as LumaCeremony.show: owner (LumaEnvelope) keeps the layer and unlocks the page.
@@ -255,7 +423,8 @@ window.LumaScenes = {
     }
     document.documentElement.classList.add('envelope-locked');
     document.body.appendChild(layer);
-    const seal = layer.querySelector('.arch-seal');
+    const scene = layer.dataset.opening,
+      seal = layer.querySelector('.scene-open');
     const finish = () => {
       owner.close();
       if (options.onFinish) {
@@ -280,8 +449,13 @@ window.LumaScenes = {
         return;
       }
       layer.classList.add('is-open');
-      layer.querySelector('.arch-hint').textContent = l.opening;
-      this.timer = setTimeout(finish, calm ? 300 : this.OPENING_MS);
+      layer.querySelector('.scene-hint').textContent = l.opening;
+      if (scene === 'curtain') {
+        const canvas = layer.querySelector('.scene-cloth');
+        if (calm) this.cloth.draw(canvas, 1, this.cloth.ASIDE);
+        else this.cloth.play(canvas, 2300, 430);
+      }
+      this.timer = setTimeout(finish, calm ? 300 : this.OPENING_MS[scene]);
     };
     this.controller = new AbortController();
     const signal = { signal: this.controller.signal };
@@ -312,6 +486,8 @@ window.LumaScenes = {
     layer.addEventListener(
       'keydown',
       event => {
+        // The focus ring shows only to people who use the keyboard.
+        layer.classList.add('has-keyboard');
         if (event.key === 'Tab') {
           event.preventDefault();
           seal.focus({ preventScroll: true });

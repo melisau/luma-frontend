@@ -561,7 +561,7 @@ const SAMPLE_INVITATION = {
   guestNote: 'Kıyafet: yazlık şıklık. Akşam serin olabilir, ince bir şal iyi gelir.',
   schedule: '19:00 Karşılama\n20:00 Nikâh\n21:00 Akşam yemeği ve dans',
 };
-const SAMPLE_LOOKS = { 1: 'orman', zarf: 'orman', kapi: 'kapi-fildisi' };
+const SAMPLE_LOOKS = { 1: 'orman', zarf: 'orman', kapi: 'kapi-fildisi', perde: 'perde-bordo' };
 function sampleLook() {
   const name = new URLSearchParams(location.search).get('ornek') || '';
   return Object.hasOwn(SAMPLE_LOOKS, name) ? SAMPLE_LOOKS[name] : null;
