@@ -59,7 +59,7 @@
 /* Countdown: held in place while the arch is drawn around it. */
 .invitation[data-scene=arch] .invite-countdown{position:relative;display:flow-root;--tail:calc(min(66vw,330px)*1.53 - min(48vw,250px));height:165svh;padding-block:0}
 .invitation[data-scene=arch] .invite-countdown>p{position:sticky;top:calc(50svh - 74px);margin:calc(50svh - 74px) 0 calc(var(--tail) + 55px);padding:0;font-size:14px;letter-spacing:.04em;opacity:1}
-.invitation[data-scene=arch] #publicCountdown{position:sticky;top:calc(50svh - 38px);margin:calc(-39px - var(--tail)) 0 calc(var(--tail) - 125px);flex-wrap:wrap;gap:0 18px}
+.invitation[data-scene=arch] #publicCountdown{position:sticky;top:calc(50svh - 38px);margin:calc(-39px - var(--tail)) 0 calc(var(--tail) - 43px - .95*clamp(76px,22vw,128px));flex-wrap:wrap;gap:0 18px}
 .invitation[data-scene=arch] #publicCountdown>i{display:none}
 .invitation[data-scene=arch] #publicCountdown span:first-child{flex:0 0 100%}
 .invitation[data-scene=arch] #publicCountdown span:first-child b{font-size:clamp(76px,22vw,128px);line-height:.95}
