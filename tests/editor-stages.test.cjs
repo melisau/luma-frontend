@@ -32,7 +32,7 @@ test('the editor names the two stages and drops settings that change nothing',()
  const app=read('app.html'),colors=read('js/invitation-colors.js'),progress=read('js/invitation-progress.js'),presentation=read('js/presentation.js');
  assert.match(app,/class="editor-stage-divider" data-stage="1"><span>1\. AŞAMA<\/span><strong>Zarf ve açılış/);
  assert.match(colors,/<span>2\. AŞAMA<\/span><strong>Davetiyenin kendisi/);
- assert.match(progress,/title:'1\. aşama · Zarf ve açılış'/);
+ assert.match(progress,/title:'Zarf ve açılış'/);
  assert.doesNotMatch(app,/id="envelope_pattern"/);
  assert.match(app,/seal-color-field"><span>MÜHÜR YAZISI RENGİ/);
  assert.match(app,/id="inviteCountdown"/);
