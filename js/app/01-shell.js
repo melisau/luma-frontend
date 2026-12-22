@@ -142,6 +142,7 @@ function openInvitation() {
     document.getElementById('uploadDisabledNote')?.classList.add('hidden');
   }
   LumaVisualLayers.refresh();
+  if (invitation.dataset.scene) LumaScenes.attach(invitation);
   const style = document.getElementById('openingStyle').value;
   if (style === 'envelope') {
     LumaEnvelope.show({
@@ -150,6 +151,14 @@ function openInvitation() {
       appearance: LumaEnvelope.readEditor(),
       onOpen: playInvitationMusic,
       guestName: window.LumaGuestAccess?.guest?.name,
+    });
+  } else if (LumaScenes.has(style)) {
+    LumaScenes.show(LumaEnvelope, {
+      name: document.getElementById('contentCoupleNames').value || currentEventMeta().name,
+      appearance: LumaEnvelope.readEditor(),
+      onOpen: playInvitationMusic,
+      guestName: window.LumaGuestAccess?.guest?.name,
+      lang: document.documentElement.lang,
     });
   } else {
     playInvitationMusic();

@@ -2,7 +2,7 @@
 window.LumaEditorPreview={
   init(){
     const form=document.getElementById('inviteEditorForm'),layout=document.createElement('div');layout.className='editor-preview-layout';form.before(layout);layout.appendChild(form);
-    const aside=document.createElement('aside');aside.className='editor-mobile-preview';aside.innerHTML=`<div class="editor-preview-title"><strong>Mobil önizleme</strong><small>Değişiklikler anında görünür</small><p id="previewStageBadge" class="preview-stage-badge" aria-live="polite"></p></div><label class="editor-field"><span>GÖSTERİLEN ALAN</span><select id="mobilePreviewSection"><option value="opening-envelope">İlk açılış · Mühürlü zarf</option><option value="opening-gatefold">İkinci açılış · Kurdeleli kapak</option><option value="inviteHero" selected>Kapak</option><option value="story">Hikâye</option><option value="inviteCountdown">Geri sayım</option><option value="details">Etkinlik detayları</option><option value="exhibition">Fotoğraf sergisi</option><option value="memories">Anı bölümü</option></select></label><div class="editor-phone"><iframe title="Davetiyenin canlı mobil yerleşim önizlemesi" sandbox="allow-same-origin"></iframe></div><p>Görsellerin konumunu ve boyutunu kaydetmeden incele. Kaydırma animasyonlarını üstteki Canlı önizleme düğmesinden deneyebilirsin.</p>`;
+    const aside=document.createElement('aside');aside.className='editor-mobile-preview';aside.innerHTML=`<div class="editor-preview-title"><strong>Mobil önizleme</strong><small>Değişiklikler anında görünür</small><p id="previewStageBadge" class="preview-stage-badge" aria-live="polite"></p></div><label class="editor-field"><span>GÖSTERİLEN ALAN</span><select id="mobilePreviewSection"><option value="opening-envelope">İlk açılış · Mühürlü zarf</option><option value="opening-gatefold">İkinci açılış · Kurdeleli kapak</option><option value="opening-scene" hidden>Açılış · Kapalı hâli</option><option value="inviteHero" selected>Kapak</option><option value="story">Hikâye</option><option value="inviteCountdown">Geri sayım</option><option value="details">Etkinlik detayları</option><option value="exhibition">Fotoğraf sergisi</option><option value="memories">Anı bölümü</option></select></label><div class="editor-phone"><iframe title="Davetiyenin canlı mobil yerleşim önizlemesi" sandbox="allow-same-origin"></iframe></div><p>Görsellerin konumunu ve boyutunu kaydetmeden incele. Kaydırma animasyonlarını üstteki Canlı önizleme düğmesinden deneyebilirsin.</p>`;
     layout.appendChild(aside);this.layoutQuery=matchMedia('(max-width:850px)');const place=()=>{if(this.layoutQuery.matches)document.querySelector('.visual-editor').before(aside);else layout.appendChild(aside);this.schedule()};this.layoutQuery.addEventListener('change',place);place();this.frame=aside.querySelector('iframe');
     const css=[...document.querySelectorAll('link[rel=stylesheet]')].map(link=>`<link rel="stylesheet" href="${link.href.replaceAll('"','&quot;')}">`).join('');
     this.frame.srcdoc=`<!doctype html><html lang="tr"><head><meta name="viewport" content="width=device-width,initial-scale=1">${css}<style>html,body{margin:0;min-width:0;width:390px;height:780px;overflow:hidden}#invitation{display:block!important;position:relative!important;inset:auto!important;width:390px;height:780px;overflow-y:auto;overflow-x:hidden}#closeInvite,#musicBtn,audio{display:none!important}button,[data-modal]{pointer-events:none}.visual-frame{transform:none!important;opacity:1!important;clip-path:none!important}</style></head><body></body></html>`;
@@ -20,8 +20,10 @@ window.LumaEditorPreview={
     if(!target?.closest||target.closest('.visual-editor-row'))return null;
     const current=document.getElementById('mobilePreviewSection').value;
     if(target.closest('.opening-style-panel')){
+      const style=target.id==='openingStyle'?target.value:document.getElementById('openingStyle').value;
+      if(window.LumaScenes?.has(style))return 'opening-scene';
       if(target.id==='openingStyle'&&target.value!=='envelope')return 'inviteHero';
-      if(document.getElementById('openingStyle').value!=='envelope')return null;
+      if(style!=='envelope')return null;
       return ['paper_color','paper_color_hex','ribbon_color','ribbon_color_hex'].includes(target.id)||target.matches('[data-presentation=opening_hand]')?'opening-gatefold':'opening-envelope';
     }
     if(target.closest('.invitation-colors-panel')){
@@ -30,6 +32,13 @@ window.LumaEditorPreview={
     }
     if(target.closest('.editor-panel'))return current.startsWith('opening-')?'inviteHero':null;
     return null;
+  },
+  // The list offers only the closed views the chosen opening has.
+  syncOpeningOptions(){
+    const select=document.getElementById('mobilePreviewSection'),style=document.getElementById('openingStyle').value;
+    const available=window.LumaScenes?.has(style)?['opening-scene']:style==='envelope'?['opening-envelope','opening-gatefold']:[];
+    for(const option of select.options)if(option.value.startsWith('opening-'))option.hidden=!available.includes(option.value);
+    if(select.value.startsWith('opening-')&&!available.includes(select.value)){select.value=available[0]||'inviteHero';this.following=true}
   },
   showSection(section){
     const select=document.getElementById('mobilePreviewSection');
@@ -43,7 +52,7 @@ window.LumaEditorPreview={
   },
   schedule(){clearTimeout(this.timer);this.timer=setTimeout(()=>this.render(),120)},
   render(){
-    this.updateStageBadge();
+    this.syncOpeningOptions();this.updateStageBadge();
     if(!this.ready||document.getElementById('inviteEditorView').classList.contains('hidden'))return;
     const original=document.getElementById('invitation');if(!original.classList.contains('hidden'))return;
     const data=invitationContentFromForm();applyInvitationContent(data);
@@ -52,6 +61,11 @@ window.LumaEditorPreview={
     if(document.body.classList.contains('guest-draft'))clone.querySelectorAll('.rsvp-nav,.hero-rsvp,#calendarBtn,#uploadDisabledNote,#watchSlideshowBtn').forEach(el=>el.remove());
     clone.querySelectorAll('*').forEach(el=>{for(const attribute of [...el.attributes])if(attribute.name.startsWith('on'))el.removeAttribute(attribute.name)});
     const section=document.getElementById('mobilePreviewSection').value;
+    if(section==='opening-scene'){
+      const opening=LumaScenes.buildOpening({name:data.names,appearance:LumaEnvelope.readEditor(),lang:data.language});
+      opening.removeAttribute('aria-modal');opening.querySelector('button').tabIndex=-1;opening.style.cursor='default';
+      doc.body.replaceChildren(clone,opening);this.lastSection=section;this.following=false;return;
+    }
     if(section.startsWith('opening-')){
       const opening=LumaCeremony.buildLayer({name:data.names,date:dateInput.value,appearance:LumaEnvelope.readEditor()});
       opening.removeAttribute('aria-modal');opening.querySelector('.opening-instruction').remove();
@@ -63,6 +77,7 @@ window.LumaEditorPreview={
     }
     doc.body.replaceChildren(clone);clone.scrollTo({top:scroll,behavior:'instant'});
     if(this.following||this.lastSection!==document.getElementById('mobilePreviewSection').value)this.goToSection();
+    window.LumaScenes?.watch(clone);
   },
   goToSection(){
     if(!this.ready)return;const doc=this.frame.contentDocument,section=document.getElementById('mobilePreviewSection').value,target=section==='exhibition'?(doc.querySelector(`.visual-slot[data-position="${this.focusedPosition}"]`)||doc.querySelector('.visual-slot')):(doc.getElementById(section)?.classList.contains('hidden')?doc.getElementById('details'):doc.getElementById(section));if(!target)return;

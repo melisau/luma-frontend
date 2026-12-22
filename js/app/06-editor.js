@@ -119,6 +119,7 @@ function applyInvitationContent(data) {
     ?.closest('article')
     ?.classList.toggle('hidden', !hasEventDate());
   LumaPresentation.apply(data.presentation || {});
+  LumaScenes.apply(data);
 }
 // A new invitation opens with the sealed envelope; one the owner has already saved keeps its own choice.
 function defaultOpeningStyle(inv) {

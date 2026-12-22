@@ -36,6 +36,12 @@
 .font-field{margin-top:12px}
 @media(prefers-reduced-motion:reduce){.look-option{transition:none}.look-option:hover{transform:none}}
 
+/* Kemerli Kapı looks show the closed doors. */
+.look-doors{position:relative;gap:0;padding:0;overflow:hidden;background:url('/assets/images/opening/embossed-paper.webp') center/108% auto,var(--door);background-blend-mode:multiply}
+.look-doors i{width:34px;height:74px;margin-top:22px;border:1px solid #6b4f1c66}
+.look-doors i:first-child{border-radius:34px 0 0 0}.look-doors i:nth-child(2){border-left:0;border-radius:0 34px 0 0}
+.look-doors b{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-13px 0 0 -17px;background:url('/assets/images/opening/stamp.png') center/165% auto no-repeat}
+
 /* Ready-made wording */
 .wording-btn{margin:6px 0 4px;grid-column:1/-1;justify-self:start}
 .wording-help{font-size:13px;color:#6f726a}

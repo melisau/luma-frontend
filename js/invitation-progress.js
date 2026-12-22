@@ -40,7 +40,7 @@ window.LumaInvitationProgress={
   markSaved(){this.dirty={};this.render()},
   state(inv,meta){
     const presentation=inv?.presentation||{},saved=presentation.editor_saved===true,date=inv?.event_date;
-    const appearance=saved&&(presentation.appearance_confirmed===true||inv.opening_style==='envelope'||presentation.paper_style&&presentation.paper_style!=='none'||presentation.button_radius!=null);
+    const appearance=saved&&(presentation.appearance_confirmed===true||inv.opening_style&&inv.opening_style!=='classic'||presentation.paper_style&&presentation.paper_style!=='none'||presentation.button_radius!=null);
     const colors=saved&&(presentation.colors_confirmed===true||inv.design_theme&&inv.design_theme!=='romantic'||Object.keys(inv.palette||{}).length>0);
     return {appearance:Boolean(appearance),colors:Boolean(colors),date:Boolean(saved&&date&&!Number.isNaN(new Date(date).getTime())),details:Boolean(saved&&(inv?.name||'').trim()&&((inv?.venue||'').trim()||(inv?.city||'').trim()))};
   },
