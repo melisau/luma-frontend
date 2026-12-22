@@ -33,8 +33,8 @@ window.LumaConfig = {
   },
   coverAlt(src) {
     if (!this.isDefaultCover(src)) return '';
-    if (src.includes('/corporate.')) return 'Misafirlerini bekleyen konferans salonu';
-    if (src.includes('/birthday.')) return 'Doğum günü pastası ve mumlar';
+    if (src.includes('/corporate.')) return 'Dolu bir salona bakan kürsü mikrofonu';
+    if (src.includes('/birthday.')) return 'Balonların önünde puanlı mumlu doğum günü pastası';
     return 'Akdeniz bahçesinde yürüyen gelin ve damat';
   },
 
