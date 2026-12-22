@@ -52,7 +52,7 @@ Browser ──HTTPS──> Caddy ──> FastAPI ──> PostgreSQL
 | Route | Page |
 |-------|------|
 | `/` | Landing page (Turkish and English) |
-| `/app.html` | Invitation editor and host dashboard |
+| `/app.html` | Invitation editor and host dashboard (Turkish and English) |
 | `/e/{token}` | A guest's invitation |
 | `/e/{token}/upload` | Photo upload page that the table QR code opens |
 | `/e/{token}/slayt` | Slideshow |
