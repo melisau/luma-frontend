@@ -24,7 +24,7 @@
     ['[data-theme="stamp"]>p', 'Pul tam ekran fotoğrafa büyür, kaydırdıkça kartpostallar üst üste gelir.'],
     ['[data-theme="stamp"] .theme-front', 'Pul davetiyesini aç', 'aria-label'],
     ['[data-theme="envelope"] h3', 'Mühürlü Zarf'],
-    ['[data-theme="envelope"]>p', 'Mum mühür, saten fiyonk ve mektup. Hepsi tek dokunuşla.'],
+    ['[data-theme="envelope"]>p', 'Mühür kırılır, eller fiyongu çözer, mektup kaydırdıkça katlarından açılır.'],
     ['[data-theme="envelope"] .theme-front', 'Mühürlü Zarf davetiyesini aç', 'aria-label'],
     ['.theme .text-link', 'Davetiyenin tamamını gör ', 'firstText'],
     ['#guests-title', 'Kim açtı, kim geliyor, tek listede.'],

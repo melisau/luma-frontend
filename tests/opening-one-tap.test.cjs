@@ -26,7 +26,10 @@ test('one tap plays the whole opening; a second tap does not restart it and Esca
 });
 test('the card rises out of the envelope before the hands take the ribbon',()=>{
  const src=read('js/ceremony-opening.js');
- assert.match(src,/\.fromTo\(q\('\.gatefold-card'\),\{y:reduced\?0:'26vh',scale:reduced\?1:\.5\}/);
+ assert.match(src,/\.fromTo\(q\('\.gatefold-card'\),\{y:hidden,scale:small\},\{y:0,scale:1,/);
+ const at=text=>{const line=src.split('\n').find(item=>item.includes(text));return Number(line.match(/([\d.]+)\)[;]?$/)[1])};
+ assert.ok(at("{y:hidden,scale:small}")<at("{'--away':1}"));
+ assert.ok(at("{'--away':1}")<at('.to(bow,{t:1'));
  assert.match(src,/gsap\.set\(layer\.querySelectorAll\('\.ribbon-pull'\),\{autoAlpha:0\}\)/);
 });
 test('gold dust honours reduced motion, pauses in a hidden tab and stops with the envelope',()=>{
@@ -75,4 +78,14 @@ test('the landing page opens sample invitations in the look the visitor picked',
  const main=readMainSource();
  assert.match(readMainSource.compact(),/if\(isGuestDraft\(\)&&isSampleRequest\(\)\)openSampleInvitation\(\)\}/);
  assert.match(extract(main,'openSampleInvitation'),/previewEditorInvitation\(\)/);
+});
+test('every picture of the envelope and the bow is there, and the hands start and end on the ribbon',()=>{
+ const {art}=ceremony(),has=name=>assert.ok(fs.existsSync(path.join(__dirname,'..','assets/images/opening/letter',`${name}.webp`)),name);
+ for(let i=0;i<art.FLAP;i++){has(art.name('flap',i));if(i>1)has(art.name('lining',i))}
+ for(let i=0;i<art.BOW;i++)has(art.name('bow',i));
+ has('front');has('band');
+ const start=art.ribbonEnd(0),end=art.ribbonEnd(1);
+ assert.ok(Math.abs(start.x)<.5&&start.y>.5,'tied: both ends hang below the knot, over the card');
+ assert.ok(end.x<-1&&end.y<start.y,'untied: pulled out past the edge of the card');
+ assert.deepEqual([...art.tint('#FFFFFF',1.2)],[255,255,255]);
 });

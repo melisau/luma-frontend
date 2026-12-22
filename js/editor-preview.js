@@ -86,11 +86,11 @@ window.LumaEditorPreview={
     if(section.startsWith('opening-')){
       const opening=LumaCeremony.buildLayer({name:data.names,date:dateInput.value,appearance:LumaEnvelope.readEditor()});
       opening.removeAttribute('aria-modal');opening.querySelector('.opening-instruction').remove();
-      const first=section==='opening-envelope';opening.querySelector(first?'.s2-stage':'.s1-stage').remove();
+      const first=section==='opening-envelope';opening.querySelectorAll(first?'.s2-stage,.env-pocket':'.s1-stage,.s1-front').forEach(el=>el.remove());
       opening.style.position='absolute';opening.style.inset='0';opening.style.overflow='hidden';
       opening.querySelector('.opening-track').style.height='100%';opening.querySelector('.opening-scene').style.cssText='position:absolute;inset:0;width:100%;height:100%';
-      opening.querySelectorAll('.door-tail').forEach(el=>el.style.visibility='hidden');
-      doc.body.replaceChildren(clone,opening);this.lastSection=section;this.following=false;return;
+      opening.querySelectorAll('.ribbon-pull').forEach(el=>el.remove());
+      this.freeze(opening);doc.body.replaceChildren(clone,opening);this.lastSection=section;this.following=false;return;
     }
     doc.body.replaceChildren(clone);clone.scrollTo({top:scroll,behavior:'instant'});
     if(this.following||this.lastSection!==document.getElementById('mobilePreviewSection').value)this.goToSection();
@@ -100,7 +100,7 @@ window.LumaEditorPreview={
   freeze(target,source=target){
     const painted=[...source.querySelectorAll('canvas')];
     [...target.querySelectorAll('canvas')].forEach((canvas,index)=>{
-      const image=document.createElement('img'),from=painted[index];image.alt='';image.className=canvas.className;canvas.replaceWith(image);
+      const image=document.createElement('img'),from=painted[index];if(!from.wanted)return;image.alt='';image.className=canvas.className;canvas.replaceWith(image);
       const show=(tries=0)=>{if(from.shown&&from.shown===from.wanted)image.src=from.toDataURL('image/webp');else if(tries<40)setTimeout(()=>show(tries+1),150)};
       show();
     });

@@ -16,3 +16,5 @@ witch-hands.png: Kullanıcının sağladığı witch_hand.png şeffaf PNG görse
 stamp.png: Kullanıcının sağladığı şeffaf PNG mühür fotoğrafı, değiştirilmeden kopyalanmıştır. Üzerindeki baş harfler ayrı HTML katmanında gösterilir.
 
 curtain/00.webp … 29.webp, rope.webp ve rope-tile.webp (ipin tekrar eden parçası): Saten Perde teması için Blender (Cycles) ile bu proje için modellenip işlendi. 30 kare, aynı kumaşın kapalı (00) hâlinden açık (29) hâline geçişidir ve gridir; seçilen perde rengi tarayıcıda üzerine uygulanır (`js/scenes.js`, `cloth`).
+
+letter/: Mühürlü Zarf açılışı için Blender (Cycles) ile bu proje için modellenip işlendi. `flap-00…21` zarfın kapağının açılışı, `lining-02…21` aynı karelerdeki astar, `front` kartın önünde kalan cep, `bow-00…25` fiyongun çözülüşü, `band` kapıların üzerindeki kurdele. Hepsi gridir; zarf, mühür yazısı (astar) ve kurdele renkleri tarayıcıda üzerine uygulanır (`js/ceremony-opening.js`, `art`). `forest-envelope` artık bu açılışta kullanılmıyor.

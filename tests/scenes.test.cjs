@@ -62,7 +62,7 @@ test('people who ask for less motion see every scene finished', () => {
 
 test('an old event that has no scrolling theme loses nothing when content is applied', () => {
   const root = { dataset: { scene: 'arch' }, querySelectorAll: () => [] };
-  const elements = { invitation: root, openingStyle: { value: 'envelope' } };
+  const elements = { invitation: root, openingStyle: { value: 'classic' } };
   load(['js/scenes.js'], { document: { getElementById: id => elements[id] } }).LumaScenes.apply({});
   assert.equal('scene' in root.dataset, false);
 });
@@ -167,4 +167,17 @@ test('a card taller than the screen rests where its end can be read', () => {
   assert.equal(cards[0].styles['--under'], '0.5000');
   assert.equal(cards[1].styles['--under'], '0.0000');
   assert.deepEqual(cards[3].styles, {}, 'hidden cards are skipped');
+});
+
+test('the sealed envelope keeps its own opening while its invitation unfolds page by page', () => {
+  assert.equal(scenes.has('envelope'), false);
+  const page = offsetTop => {
+    const values = {};
+    return { offsetTop, offsetHeight: 500, values, style: { setProperty: (name, value) => (values[name] = Number(value)) } };
+  };
+  const pages = [page(0), page(700), page(1400)];
+  scenes.driveLetter({ scrollTop: 200, querySelectorAll: () => pages }, 800);
+  assert.equal(pages[0].values['--fold'], 1);
+  assert.ok(pages[1].values['--fold'] > 0 && pages[1].values['--fold'] < 1);
+  assert.equal(pages[2].values['--fold'], 0);
 });

@@ -4,6 +4,8 @@
 window.LumaScenes = {
   // opening_style value -> name used by the styles.
   STYLES: { arch_doors: 'arch', satin_curtain: 'curtain', postage_stamp: 'stamp' },
+  // The sealed envelope keeps its own opening (ceremony-opening.js); its invitation unfolds like a letter.
+  LETTER: { envelope: 'letter' },
   // What the opening settings mean for each theme. Fields that are not listed are hidden.
   EDITOR: {
     arch_doors: {
@@ -94,7 +96,7 @@ window.LumaScenes = {
   apply(data = {}) {
     const root = document.getElementById('invitation');
     if (!root) return;
-    const scene = this.STYLES[this.style()];
+    const scene = this.STYLES[this.style()] || this.LETTER[this.style()];
     root.querySelectorAll('.scene-part').forEach(part => part.remove());
     if (!scene) {
       delete root.dataset.scene;
@@ -121,6 +123,7 @@ window.LumaScenes = {
 
   decorate(root, data, appearance) {
     const l = this.text(data.language);
+    if (root.dataset.scene === 'letter') this.decorateLetter(root);
     if (root.dataset.scene === 'arch') this.decorateArch(root);
     if (root.dataset.scene === 'curtain') this.decorateCurtain(root, appearance);
     if (root.dataset.scene === 'stamp') this.decorateStamp(root, data);
@@ -130,7 +133,7 @@ window.LumaScenes = {
       '<div class="scene-seal" aria-hidden="true"><span></span></div><h2></h2><button type="button"></button>',
       'section',
     );
-    if (root.dataset.scene === 'arch')
+    if (['arch', 'letter'].includes(root.dataset.scene))
       reply.querySelector('.scene-seal span').textContent = this.initials(data.names, appearance);
     else reply.querySelector('.scene-seal').remove();
     reply.querySelector('h2').textContent = l.reply;
@@ -143,7 +146,8 @@ window.LumaScenes = {
     root.querySelector('#memories')?.before(reply);
 
     const schedule = root.querySelector('#detail_schedule');
-    this.programLines(schedule, data.schedule);
+    // The letter keeps the program as it was written.
+    if (root.dataset.scene !== 'letter') this.programLines(schedule, data.schedule);
     if (root.dataset.scene === 'curtain' && schedule?.querySelector('.scene-line b'))
       schedule.append(this.part('scene-cord', '<i></i>', 'span'));
     for (const el of root.querySelectorAll(
@@ -176,6 +180,27 @@ window.LumaScenes = {
         return span;
       }),
     );
+  },
+  // Only motion is added here: the layout, the colors and the pictures of the invitation stay as they are.
+  decorateLetter(root) {
+    this.lightWords(root.querySelector('#inviteStoryText'));
+    const flourish =
+      '<svg viewBox="0 0 240 34"><path pathLength="1" d="M120 24C104 6 84 4 72 14s2 20 12 12S76 4 50 12 22 27 4 20"/><path pathLength="1" d="M120 24c16-18 36-20 48-10s-2 20-12 12 8-22 34-14 28 15 46 8"/><circle cx="120" cy="27" r="2.6"/></svg>';
+    for (const section of root.querySelectorAll('#story, #details'))
+      section.prepend(this.part('scene-flourish', flourish));
+  },
+  // A page of the letter lies folded away until it comes up, then turns down flat along its upper crease.
+  driveLetter(root, screen) {
+    const pages = [
+      ...root.querySelectorAll(
+        ':scope > .invite-section, :scope > .invite-countdown, :scope > .visual-slot',
+      ),
+    ].filter(page => page.offsetHeight);
+    const folds = pages.map(page => {
+      const top = page.offsetTop - root.scrollTop;
+      return Math.min(1, Math.max(0, (screen - top) / (screen * 0.62)));
+    });
+    pages.forEach((page, index) => page.style.setProperty('--fold', folds[index].toFixed(4)));
   },
   // The cover photo is the picture on the stamp: it only gets a perforated edge and the names.
   decorateStamp(root, data) {
@@ -334,7 +359,7 @@ window.LumaScenes = {
   },
   // Parts whose own progress moves something inside them.
   TIMED:
-    '#inviteCountdown, #details, #inviteStoryText, #detail_schedule, .memory-collage, .scene-reply, #detailVenueArticle',
+    '#inviteCountdown, #details, #inviteStoryText, .scene-flourish, #detail_schedule, .memory-collage, .scene-reply, #detailVenueArticle',
   drive(root) {
     const screen = root.clientHeight;
     if (!screen) return;
@@ -350,6 +375,7 @@ window.LumaScenes = {
       this.driveStamp(root, screen, origin);
       return;
     }
+    if (root.dataset.scene === 'letter') this.driveLetter(root, screen);
     // Read every position first, then write, so scrolling never forces layout twice.
     const measure = (selector, name) =>
       [...root.querySelectorAll(selector)].map(el => {
