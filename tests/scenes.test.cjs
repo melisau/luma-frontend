@@ -111,12 +111,11 @@ test('the theme loads after the envelope and before the app', () => {
   assert.ok(app.includes('/css/scenes.css'));
 });
 
-test('the curtain is closed when a scene changes in the middle of the screen, open elsewhere', () => {
-  assert.equal(scenes.curtainOpen([400], 800), 0);
-  assert.equal(scenes.curtainOpen([0], 800), 1);
-  assert.equal(scenes.curtainOpen([-900, 1700], 800), 1);
-  assert.equal(scenes.curtainOpen([], 800), 1);
-  assert.ok(scenes.curtainOpen([520], 800) < scenes.curtainOpen([620], 800));
+test('the curtain never moves with the scroll: only the stage lights do', () => {
+  assert.equal(scenes.curtainOpen, undefined);
+  assert.equal(scenes.swing(0), 0);
+  for (let at = 0; at < 8; at += 0.1) assert.ok(Math.abs(scenes.swing(at)) <= 1);
+  assert.ok(scenes.swing(0.5) > 0.9 && scenes.swing(1.9) < -0.9);
 });
 
 test('one set of curtain pictures serves every colour', () => {

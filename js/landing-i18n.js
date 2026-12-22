@@ -18,7 +18,7 @@
     ['[data-theme="doors"]>p', 'Kabartma kâğıt kapılar açılır, sonra her sahne kaydırdıkça ilerler.'],
     ['[data-theme="doors"] .theme-front', 'Kemerli Kapı davetiyesini aç', 'aria-label'],
     ['[data-theme="curtain"] h3', 'Saten Perde'],
-    ['[data-theme="curtain"]>p', 'İpi çek, perde açılsın. Sahneler arasında kapanıp yeniden açılır.'],
+    ['[data-theme="curtain"]>p', 'İpi çek, perde açılsın. Kaydırdıkça sahne ışıkları bölümden bölüme geçer.'],
     ['[data-theme="curtain"] .theme-front', 'Saten Perde davetiyesini aç', 'aria-label'],
     ['[data-theme="envelope"] h3', 'Mühürlü Zarf'],
     ['[data-theme="envelope"]>p', 'Mum mühür, saten fiyonk ve mektup. Hepsi tek dokunuşla.'],
