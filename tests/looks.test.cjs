@@ -31,7 +31,8 @@ test('event types and fonts match what the server accepts',t=>{
  const file=path.join(__dirname,'../../luma-backend/app/schemas/invitation.py');
  if(!fs.existsSync(file))return t.skip('backend checkout not found');
  const schema=fs.readFileSync(file,'utf8');
- const literal=name=>{const line=schema.split('\n').find(l=>l.startsWith(name+' = Literal['));return [...line.matchAll(/"([^"]+)"/g)].map(m=>m[1])};
+ // The Literal may span several lines once the backend is formatted.
+ const literal=name=>{const match=schema.match(new RegExp(`^${name} = Literal\\[([^\\]]*)\\]`,'m'));assert.ok(match,name);return [...match[1].matchAll(/"([^"]+)"/g)].map(m=>m[1])};
  assert.deepEqual(Object.keys(looks.EVENT_TYPES).sort(),literal('EventType').sort());
  assert.deepEqual(Object.keys(looks.FONTS).sort(),literal('FontPair').sort());
 });
