@@ -133,7 +133,7 @@ function defaultOpeningStyle(inv) {
 }
 function setOpeningStyle(inv) {
   const select = document.getElementById('openingStyle');
-  select.value = defaultOpeningStyle(inv);
+  LumaLooks.setOpening(defaultOpeningStyle(inv));
   select.dataset.loaded = select.value;
 }
 function loadInvitationContentEditor() {
@@ -679,7 +679,7 @@ function openSampleInvitation() {
   eventDate = date;
   set('eventDateInput', LumaDates.toLocalInput(date));
   if (corporate || birthday) set('eventTypeSelect', corporate ? 'corporate' : 'birthday');
-  if (!LumaLooks.find(look)?.opening) document.getElementById('openingStyle').value = 'envelope';
+  if (!LumaLooks.find(look)?.opening) LumaLooks.setOpening('envelope');
   LumaLooks.apply(look);
   try {
     history.replaceState(null, '', location.pathname);
