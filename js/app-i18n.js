@@ -7,6 +7,7 @@
 
   const STORAGE_KEY = 'lumaLandingLanguage';
   const SKIP = '#invitation, #publicLoadError, script, style, textarea, noscript, [data-no-i18n]';
+  const SKIP_ATTRIBUTES = '#invitation, #publicLoadError, script, style, noscript, [data-no-i18n]';
   const ATTRIBUTES = ['placeholder', 'aria-label', 'title', 'alt'];
 
   const DICTIONARY = {
@@ -815,24 +816,169 @@
     [/^Etkinlik yükleniyor\.\.\. · Tarihi “Davetiye” bölümünden seçebilirsiniz$/, "Loading event... · You can choose the date in the “Invitation” section"]
   ];
 
-  function translate(text) {
+  const INVITATION_DICTIONARY = {
+    "AD SOYAD": "FULL NAME",
+    "ANI BİRİKTİR": "CREATE MEMORIES",
+    "ANI DEFTERİ": "GUESTBOOK",
+    "ANI PAYLAŞ": "SHARE A MEMORY",
+    "ANI PAYLAŞILDI": "MEMORIES SHARED",
+    "Adınız ve soyadınız": "Your first and last name",
+    "Alerji, vejetaryen menü...": "Allergies, vegetarian menu...",
+    "Anılar": "Memories",
+    "Aydınlatma Metni": "Privacy Notice",
+    "AÇIKLAMA (İSTEĞE BAĞLI)": "CAPTION (OPTIONAL)",
+    "BESLENME TERCİHİ VEYA ALERJİ (İSTEĞE BAĞLI)": "DIETARY PREFERENCE OR ALLERGY (OPTIONAL)",
+    "Bağlantı hatası. Lütfen tekrar deneyin.": "Connection error. Please try again.",
+    "Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.": "Could not connect. Check your internet and try again.",
+    "Bağlantıyı kopyala": "Copy the link",
+    "Bağlantıyı seçip kopyalayın": "Select the link and copy it",
+    "Beslenme bilginiz onay verilmediği için kaydedilmedi. Yanıtınızın geri kalanı kaydedildi.": "Your dietary details were not saved because consent was not given. The rest of your answer was saved.",
+    "Bilgilerinizi kontrol edin: geçerli e-posta ve 1–20 arası kişi sayısı gereklidir.": "Check your details: a valid email and between 1 and 20 people are needed.",
+    "Bir ömür boyu mutluluklar...": "Wishing you a lifetime of happiness...",
+    "Birden fazla seçilebilir · JPG, PNG, WebP, HEIC · Her biri en fazla 15 MB · Büyük görseller optimize edilerek saklanır.": "Several at once · JPG, PNG, WebP, HEIC · Each at most 15 MB · Large images are optimised before they are stored.",
+    "Bize bir not bırak.": "Leave us a note.",
+    "Bize iletmek istediğiniz bir not...": "A note you would like to send us...",
+    "Bu alanı doldurmak zorunda değilsiniz; katılım yanıtınız bundan etkilenmez.": "You don't have to fill this in; it doesn't affect your RSVP.",
+    "Bu davetiye için erişim kodu gerekiyor.": "This invitation needs an access code.",
+    "Bu davetiye için müzik seçilmemiş.": "No music was chosen for this invitation.",
+    "Bu davetiye kişiye özeldir. Lütfen size gönderilen kişisel bağlantıyı açın; bağlantıyı başkasıyla paylaştıysanız etkinlik sahibinden yenisini isteyin.": "This invitation is personal. Please open the personal link sent to you; if you shared it with someone, ask the host for a new one.",
+    "Bu etkinlik için fotoğraf yükleme geçici olarak kapalı.": "Photo upload is closed for this event for now.",
+    "Bu etkinlik için fotoğraf yükleme kapalı.": "Photo upload is closed for this event.",
+    "Bu güzel an hakkında birkaç kelime...": "A few words about this moment...",
+    "BÜYÜK GÜNE KALAN": "COUNTDOWN TO OUR DAY",
+    "BİZİM HİKÂYEMİZ": "OUR STORY",
+    "DAKİKA": "MINUTES",
+    "DAVETLİSİNİZ": "YOU ARE INVITED",
+    "Davetiye açılamadı": "The invitation could not be opened",
+    "Davetiye açılamadı.": "The invitation could not be opened.",
+    "Davetiye bağlantısı bulunamadı.": "The invitation link was not found.",
+    "Davetiye bu e-posta adresine özeldir.": "This invitation is for this email address only.",
+    "Davetiye bulunamadı veya artık erişime açık değil.": "The invitation was not found or is no longer available.",
+    "Davetiye şu anda yüklenemedi.": "The invitation could not be loaded right now.",
+    "Davetiyenizi doğrulayın": "Confirm your invitation",
+    "Davetiyeyi aç": "Open the invitation",
+    "Davetiyeyi kapat": "Close the invitation",
+    "E-POSTA": "EMAIL",
+    "E-POSTADAKİ 6 HANELİ KOD": "6-DIGIT CODE FROM THE EMAIL",
+    "EK NOT (İSTEĞE BAĞLI)": "NOTE (OPTIONAL)",
+    "ETKİNLİK ERİŞİM KODU": "EVENT ACCESS CODE",
+    "Etkinlik Programı": "Programme",
+    "Etkinlikte çektiğin fotoğrafları güvenle yükleyebilirsin. Aynı anda birden fazla fotoğraf seçebilir veya tek tek ekleyebilirsin.": "You can safely upload the photos you took at the event. Pick several at once or add them one by one.",
+    "Fotoğraf Yükle": "Upload Photos",
+    "Fotoğraf ekle": "Add photos",
+    "Fotoğraf yüklenirken bir hata oluştu. Lütfen tekrar deneyin.": "Something went wrong while uploading the photos. Please try again.",
+    "Fotoğraflarını bizimle paylaş 💌": "Share your photos with us 💌",
+    "Fotoğraflarınız alındı. Onaylandıktan sonra davetiyede görünecek.": "We received your photos. They will appear on the invitation once approved.",
+    "Gizlilik": "Privacy",
+    "GÜN": "DAYS",
+    "Gönder": "Send",
+    "Gönderiliyor...": "Sending...",
+    "Gözünden bizim hikâyemiz.": "Our story, through your eyes.",
+    "Günün Detayları": "Details of the Day",
+    "Henüz emin değilim": "Not sure yet",
+    "Hikâyemiz": "Our story",
+    "KATILIM BİLDİR": "RSVP",
+    "KATILIM DURUMU": "ATTENDANCE",
+    "KEŞFET": "EXPLORE",
+    "Kapat": "Close",
+    "Katılacağım": "I'll be there",
+    "Katılamayacağım": "I can't make it",
+    "Katılım Bildir": "RSVP",
+    "Katılım Bildir ↗": "RSVP ↗",
+    "Katılım yanıtı gönderilemedi. Lütfen tekrar deneyin.": "Your RSVP could not be sent. Please try again.",
+    "Katılım yanıtınız kaydedildi. Teşekkür ederiz!": "Your RSVP is saved. Thank you!",
+    "Kişisel RSVP bağlantınız": "Your personal RSVP link",
+    "Kod doğrulanamadı.": "The code could not be confirmed.",
+    "Kodu yeniden gönder": "Send the code again",
+    "Kopyalandı": "Copied",
+    "Kullanım Koşulları": "Terms of Use",
+    "KİŞİ SAYISI (SİZ DAHİL)": "NUMBER OF PEOPLE (INCLUDING YOU)",
+    "Liora ana sayfasına git": "Go to the Liora home page",
+    "Lütfen adınızı ve soyadınızı girin.": "Please enter your first and last name.",
+    "Lütfen en az bir fotoğraf seçin.": "Please choose at least one photo.",
+    "Lütfen geçerli bir e-posta adresi girin.": "Please enter a valid email address.",
+    "MESAJINIZ": "YOUR MESSAGE",
+    "Mesaj Bırak": "Leave a Message",
+    "Mesaj anı defterine eklendi.": "Message added to the guestbook.",
+    "Mesaj gönderilemedi.": "The message could not be sent.",
+    "Mesajı Bırak ♡": "Leave the Message ♡",
+    "Mesajınız alındı. Onaylandıktan sonra davetiyede görünecek.": "We received your message. It will appear on the invitation once approved.",
+    "Mesajınız ve adınız etkinlik sahibine iletilir; sahip onaylarsa diğer misafirler de görebilir.": "Your message and name go to the event host; if the host approves, other guests can see them too.",
+    "Müzik": "Music",
+    "Müzik durduruldu": "Music paused",
+    "Müziği aç veya kapat": "Play or pause the music",
+    "Müziği başlat": "Start the music",
+    "O gece yakaladığın en güzel anları bizimle paylaş. Her kare, yıllarca saklayacağımız bir hatıraya dönüşsün.": "Share the best moments you caught that night with us. Every photo becomes a memory we will keep for years.",
+    "SAAT": "HOURS",
+    "SANİYE": "SECONDS",
+    "Sevgiyle hazırlandı.": "Made with love.",
+    "Sizi aramızda görecek miyiz?": "Will you join us?",
+    "Takvime Ekle ↗": "Add to Calendar ↗",
+    "Tarih & Saat": "Date & Time",
+    "Ulaşım ve Otopark": "Getting There and Parking",
+    "Yanıt kaydedildi": "Answer saved",
+    "Yanıtımı Gönder": "Send My Answer",
+    "Yanıtınız hazırlıklarımıza yardımcı olacak. Bilgileriniz yalnızca etkinlik yöneticisiyle paylaşılır.": "Your answer helps us prepare. Your details are only shared with the event host.",
+    "Yanıtınız ve bilgileriniz bu etkinliğin sahibiyle paylaşılır ve size onay e-postası göndermek için kullanılır. Ayrıntılar:": "Your answer and details are shared with this event's host and used to send you a confirmation email. Details:",
+    "Yanıtınızı değiştirmek için bu bağlantıyı saklayın. Bağlantıyı yalnızca ilgili misafirle paylaşın.": "Keep this link to change your answer later. Only share it with the guest it belongs to.",
+    "Yasal metinler": "Legal",
+    "Yazdığım beslenme tercihi ve alerji bilgisinin, sağlık veya dini inanç bilgisi içerebileceğini biliyorum. Bu bilginin yalnızca yemek planlaması amacıyla, bu etkinliğin sahibi ve ekibi tarafından görülmesine ve etkinlik sahibi etkinliği silene kadar saklanmasına açık rıza veriyorum. Rızamı, yanıtımı düzenleyip bu alanı silerek istediğim zaman geri alabilirim.": "I know that the dietary preference and allergy details I enter may include health or religious information. I explicitly consent to the host of this event and their team seeing this information for meal planning only, and to it being kept until the host deletes the event. I can withdraw my consent at any time by editing my answer and clearing this field.",
+    "Yeni bir kod istendi. E-postanızı kontrol edin; bir dakika içinde gelmezse tekrar deneyin.": "A new code was requested. Check your email; if it doesn't arrive within a minute, try again.",
+    "Yeniden dene": "Try again",
+    "Yol Tarifi Al ↗": "Get Directions ↗",
+    "Yüklediğiniz fotoğraflar etkinlik sahibine iletilir; sahip onaylarsa diğer misafirler de görebilir. Fotoğraflar etkinlik sahibinin belirlediği süre sonunda otomatik silinir. Fotoğraftaki kişilerin paylaşıma itirazı olmadığından emin olun. Ayrıntılar:": "The photos you upload go to the event host; if the host approves, other guests can see them too. Photos are deleted automatically after the period the host set. Make sure the people in the photos are fine with sharing them. Details:",
+    "Yükleniyor...": "Uploading...",
+    "Yıllar sonra yeniden okumaktan mutluluk duyacağımız birkaç güzel kelime...": "A few kind words we'll be happy to read again years from now...",
+    "· İletişim:": "· Contact:",
+    "Çalıyor": "Playing",
+    "İletişim Bilgileri": "Contact Details",
+    "▶ Slayt gösterisini izle": "▶ Watch the slideshow",
+    "✓ Fotoğrafların başarıyla gönderildi.": "✓ Your photos were sent."
+  };
+
+  const INVITATION_PATTERNS = [
+    [/^(.+) Ayrıntılar:$/, "$1 Details:", true],
+    [/^✓ (\d+) fotoğraf gönderildi\. Onaylandıktan sonra albümde görünecek\.$/, "✓ $1 photos sent. They will appear in the album once approved."],
+    [/^✓ (\d+) fotoğraf gönderildi\. Onaylandıktan sonra albümde görünecek\. Dilersen daha fazla ekleyebilirsin\.$/, "✓ $1 photos sent. They will appear in the album once approved. You can add more if you like."],
+    [/^(\d+) fotoğraf gönderildi\. Yönetici onayından sonra paylaşılacak\.$/, "$1 photos sent. They will be shared once the host approves them."],
+    [/^Saat (\d{1,2}[:.]\d{2})$/, "At $1"],
+    [/^(\d+) fotoğraf seçildi · daha ekle$/, "$1 photos selected · add more"],
+    [/^En fazla (\d+) fotoğraf ekleyebilirsiniz\.$/, "You can add at most $1 photos."],
+    [/^(\d+) fotoğraf gönderiliyor\.\.\.$/, "Sending $1 photos..."],
+    [/^(\d+) fotoğraf yükleniyor\.\.\.$/, "Uploading $1 photos..."],
+    [/^Yükleniyor\.\.\. (\d+)\/(\d+) fotoğraf$/, "Uploading... $1/$2 photos"],
+    [/^Yükleniyor\.\.\. (\d+)%$/, "Uploading... $1%"],
+    [/^Şu an çok sayıda fotoğraf yükleniyor; (\d+) saniye sonra kendiliğinden yeniden denenecek\.\.\.$/, "Many photos are being uploaded right now; trying again by itself in $1 seconds..."],
+    [/^(.+) Kod (.+) adresine gönderildi\.$/, "$1 The code was sent to $2."]
+  ];
+
+  function translateWith(text, dictionary, patterns) {
     if (typeof text !== 'string') return null;
     const core = text.trim();
     if (!core) return null;
-    let english = Object.prototype.hasOwnProperty.call(DICTIONARY, core) ? DICTIONARY[core] : undefined;
+    let english = Object.prototype.hasOwnProperty.call(dictionary, core) ? dictionary[core] : undefined;
     if (english === undefined) {
-      for (const [pattern, output, translateParts] of PATTERNS) {
+      for (const [pattern, output, translateParts] of patterns) {
         const match = core.match(pattern);
         if (!match) continue;
         english = output.replace(/\$(\d)/g, (_, index) => {
           const part = match[Number(index)] || '';
-          return translateParts && Object.prototype.hasOwnProperty.call(DICTIONARY, part) ? DICTIONARY[part] : part;
+          return translateParts && Object.prototype.hasOwnProperty.call(dictionary, part) ? dictionary[part] : part;
         });
         break;
       }
     }
     if (english === undefined) return null;
     return text.replace(core, () => english);
+  }
+
+  function translate(text) {
+    return translateWith(text, DICTIONARY, PATTERNS);
+  }
+
+  // Texts on the invitation itself, used when the owner set its language to English.
+  function translateInvitation(text) {
+    return translateWith(text, INVITATION_DICTIONARY, INVITATION_PATTERNS);
   }
 
   function storedLanguage(storage, browserLanguage) {
@@ -843,12 +989,84 @@
     return String(browserLanguage || '').toLowerCase().startsWith('tr') ? 'tr' : 'en';
   }
 
-  const api = { translate, storedLanguage, DICTIONARY, PATTERNS, SKIP, STORAGE_KEY };
+  const api = { translate, translateInvitation, storedLanguage, DICTIONARY, PATTERNS, INVITATION_DICTIONARY, INVITATION_PATTERNS, SKIP, STORAGE_KEY };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof document === 'undefined') return;
 
   window.LumaAppI18n = api;
   const guestPage = Boolean(window.LumaConfig && LumaConfig.publicEventToken && LumaConfig.publicEventToken());
+
+  // Invitation language. On a guest page every text follows the invitation; in the panel only the
+  // invitation preview does. Switching back to Turkish restores what this layer replaced.
+  const INVITATION_SKIP = 'script, style, textarea, noscript, [data-no-i18n]';
+  const textOriginals = new WeakMap();
+  const attributeOriginals = new WeakMap();
+  let invitationLanguage = 'tr';
+  let invitationObserver = null;
+  const invitationRoots = () => (guestPage ? [document.body] : [document.getElementById('invitation')]).filter(Boolean);
+
+  function swapInvitationText(node) {
+    if (!node.parentElement || node.parentElement.closest(INVITATION_SKIP)) return;
+    const saved = textOriginals.get(node);
+    if (saved && node.nodeValue === saved.en) {
+      if (invitationLanguage === 'tr') node.nodeValue = saved.tr;
+      return;
+    }
+    if (invitationLanguage !== 'en') return;
+    const english = translateInvitation(node.nodeValue);
+    if (english === null || english === node.nodeValue) return;
+    textOriginals.set(node, { tr: node.nodeValue, en: english });
+    node.nodeValue = english;
+  }
+
+  function swapInvitationAttributes(element) {
+    if (element.closest('script, style, noscript, [data-no-i18n]')) return;
+    let saved = attributeOriginals.get(element);
+    for (const name of ATTRIBUTES) {
+      const value = element.getAttribute(name);
+      if (value === null) continue;
+      if (saved && saved[name] && value === saved[name].en) {
+        if (invitationLanguage === 'tr') element.setAttribute(name, saved[name].tr);
+        continue;
+      }
+      if (invitationLanguage !== 'en') continue;
+      const english = translateInvitation(value);
+      if (english === null || english === value) continue;
+      if (!saved) attributeOriginals.set(element, (saved = {}));
+      saved[name] = { tr: value, en: english };
+      element.setAttribute(name, english);
+    }
+  }
+
+  function swapInvitationTree(root) {
+    if (root.nodeType === Node.TEXT_NODE) return swapInvitationText(root);
+    if (root.nodeType !== Node.ELEMENT_NODE) return;
+    swapInvitationAttributes(root);
+    root.querySelectorAll('[placeholder], [aria-label], [title], [alt]').forEach(swapInvitationAttributes);
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(swapInvitationText);
+  }
+
+  api.setInvitationLanguage = function setInvitationLanguage(code) {
+    invitationLanguage = code === 'en' ? 'en' : 'tr';
+    const roots = invitationRoots();
+    roots.forEach(swapInvitationTree);
+    if (invitationLanguage !== 'en' || invitationObserver) return;
+    invitationObserver = new MutationObserver((records) => {
+      if (invitationLanguage !== 'en') return;
+      for (const record of records) {
+        if (record.type === 'characterData') swapInvitationText(record.target);
+        else if (record.type === 'attributes') swapInvitationAttributes(record.target);
+        else record.addedNodes.forEach(swapInvitationTree);
+      }
+    });
+    roots.forEach((root) => invitationObserver.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRIBUTES }));
+  };
+  // The invitation may have loaded before this script ran.
+  if (document.documentElement.lang === 'en') api.setInvitationLanguage('en');
+
   if (guestPage) return;
 
   let storage = null;
@@ -867,7 +1085,8 @@
   }
 
   function translateAttributes(element) {
-    if (skipped(element)) return;
+    // A textarea's own text is the user's, but its placeholder and label are the app's.
+    if (!element || element.closest(SKIP_ATTRIBUTES)) return;
     for (const name of ATTRIBUTES) {
       const value = element.getAttribute(name);
       if (value === null) continue;
@@ -879,7 +1098,7 @@
   function translateTree(root) {
     if (root.nodeType === Node.TEXT_NODE) return translateTextNode(root);
     if (root.nodeType !== Node.ELEMENT_NODE) return;
-    if (skipped(root)) return;
+    if (skipped(root)) return translateAttributes(root);
     translateAttributes(root);
     root.querySelectorAll('[placeholder], [aria-label], [title], [alt]').forEach(translateAttributes);
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);

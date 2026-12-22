@@ -40,11 +40,12 @@ test('English never feeds back into the dictionary or the patterns',()=>{
  for(const english of Object.values(i18n.DICTIONARY)) assert.equal(i18n.translate(english),null,english);
 });
 
-test('the invitation, its error page and guest pages are never translated',()=>{
+test('the panel layer never translates the invitation, its error page or guest pages',()=>{
  assert.match(i18n.SKIP,/#invitation/);
  assert.match(i18n.SKIP,/#publicLoadError/);
  assert.match(i18n.SKIP,/textarea/);
- assert.match(source,/publicEventToken\(\)\)\;\s*if \(guestPage\) return;/);
+ assert.match(source,/const guestPage = Boolean\(window\.LumaConfig && LumaConfig\.publicEventToken && LumaConfig\.publicEventToken\(\)\);/);
+ assert.ok(source.indexOf('if (guestPage) return;')<source.indexOf('function addSwitch('),'guest pages stop before the panel layer starts');
 });
 
 test('the language uses the same saved choice as the landing page',()=>{
@@ -60,4 +61,20 @@ test('the language uses the same saved choice as the landing page',()=>{
 test('app.html loads the layer last, after the app scripts',()=>{
  const scripts=[...app.matchAll(/<script src="([^"?]+)/g)].map(m=>m[1]);
  assert.equal(scripts.at(-1),'/js/app-i18n.js');
+});
+
+test('an English invitation translates its forms, notices and times for guests',()=>{
+ assert.equal(i18n.translateInvitation('Katılacağım'),"I'll be there");
+ assert.equal(i18n.translateInvitation('Yanıtımı Gönder'),'Send My Answer');
+ assert.equal(i18n.translateInvitation('Saat 19:00'),'At 19:00');
+ assert.equal(i18n.translateInvitation('12 fotoğraf seçildi · daha ekle'),'12 photos selected · add more');
+ assert.equal(i18n.translateInvitation('Ayşe & Mehmet'),null);
+ for(const [turkish,english] of Object.entries(i18n.INVITATION_DICTIONARY)){assert.notEqual(turkish,english);assert.equal(i18n.translateInvitation(english),null,english)}
+});
+
+test('the invitation language is applied by the editor and switches back cleanly',()=>{
+ const editor=require('./helpers/main-source.cjs')();
+ assert.match(editor,/window\.LumaAppI18n\?\.setInvitationLanguage\?\.\(invitationLanguage\)/);
+ assert.match(source,/if \(invitationLanguage === 'tr'\) node\.nodeValue = saved\.tr;/);
+ assert.match(editor,/english \? `At \$\{time\}` : `Saat \$\{time\}`/);
 });
