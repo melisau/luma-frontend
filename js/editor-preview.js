@@ -94,7 +94,7 @@ window.LumaEditorPreview={
     }
     doc.body.replaceChildren(clone);clone.scrollTo({top:scroll,behavior:'instant'});
     if(this.following||this.lastSection!==document.getElementById('mobilePreviewSection').value)this.goToSection();
-    window.LumaScenes?.watch(clone);
+    window.LumaScenes?.watch(clone);window.LumaLookStickers?.watch(clone);
   },
   // This frame runs no scripts, so a canvas shows nothing in it: a picture of what was painted takes its place.
   freeze(target,source=target){

@@ -1,7 +1,7 @@
 /* Optional paper stationery and event-owner photo exhibitions. */
 window.LumaPresentation={
   confirmations:{appearance:false,colors:false},
-  defaults:{event_type:'wedding',font:'classic',look:'',opening_hand:'gloved',paper_style:'none',paper_texture:'cotton',paper_color:'#F5F0E6',paper_text:'#354634',paper_target:'details',photo_layout:'stacked',photo_columns:2,section_transition:'none',transition_target:'all',transition_color:'#F5F0E6',opening_background_color:'',opening_text_color:'',button_radius:null},
+  defaults:{event_type:'wedding',font:'classic',look:'',stickers:'none',opening_hand:'gloved',paper_style:'none',paper_texture:'cotton',paper_color:'#F5F0E6',paper_text:'#354634',paper_target:'details',photo_layout:'stacked',photo_columns:2,section_transition:'none',transition_target:'all',transition_color:'#F5F0E6',opening_background_color:'',opening_text_color:'',button_radius:null},
   init(){
     const panel=document.createElement('section');panel.className='editor-panel presentation-panel';
     const options=values=>Object.entries(values).map(([value,label])=>`<option value="${value}">${label}</option>`).join('');

@@ -1,0 +1,20 @@
+/* Ready-made stickers of the looks (js/look-stickers.js). They stay at the edges, clear of the words. */
+.look-stickers{position:absolute!important;inset:0;z-index:2;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden;overflow:clip;pointer-events:none;--pass:.5}
+#invitation :has(>.look-stickers){position:relative}
+.look-sticker{--w:min(calc(var(--wide)*1vw),calc(var(--wide)*7px));--in:min(1,calc(var(--pass)*2.6));position:absolute;top:var(--top);width:var(--w);height:auto;filter:drop-shadow(0 6px 6px #0003);will-change:transform}
+.look-sticker.on-left{--side:-1;left:max(0px,calc(50% - 560px))}.look-sticker.on-right{--side:1;right:max(0px,calc(50% - 560px))}
+/* comes in from its edge and stays */
+.move-reach{transform:translateX(calc(var(--side)*(1.05 - var(--in)*.64)*100%)) rotate(calc(var(--side)*(-34deg + var(--in)*16deg)));transform-origin:50% 100%}
+/* comes in, looks round and leaves again */
+.move-visit{--near:max(0,calc(1 - max(var(--pass) - .5,.5 - var(--pass))*3.4));transform:translateX(calc(var(--side)*(1.05 - var(--near)*.8)*100%)) rotate(calc(var(--side)*-22deg*var(--near)))}
+/* opens where it stands */
+.move-grow{--open:max(0,min(1,calc((var(--pass) - .16)*3.6)));transform:translateX(calc(var(--side)*-14%)) scale(var(--open)) rotate(calc((1 - var(--open))*-80deg))}
+/* shines up and is gone */
+.move-fade{--near:max(0,calc(1 - max(var(--pass) - .42,.42 - var(--pass))*3.6));opacity:var(--near);transform:translateX(calc(var(--side)*-30%)) scale(calc(.5 + var(--near)*.5)) rotate(calc(var(--pass)*120deg))}
+/* flies all the way across */
+.move-cross{transform:translate(calc(var(--side)*(var(--w) - var(--pass)*(min(100vw,1120px) + var(--w)*2))),calc(var(--pass)*-70px)) scaleX(calc(var(--side)*-1)) rotate(calc(-8deg + var(--pass)*12deg))}
+/* floats up past the words */
+.move-rise{transform:translate(calc(var(--side)*-12%),calc((.45 - var(--pass))*92svh)) rotate(calc((var(--pass) - .5)*18deg))}
+/* rolls along its edge */
+.move-roll{transform:translateX(calc(var(--side)*(1 - var(--in))*110% + var(--side)*-18%)) rotate(calc(var(--side)*(1 - var(--pass))*300deg))}
+.look-sticker[src*="/plane"]{filter:drop-shadow(0 9px 6px #24476b80) contrast(1.15)}

@@ -117,6 +117,18 @@ window.LumaScenes = {
   // How long each opening plays before the invitation takes over.
   OPENING_MS: { arch: 2300, curtain: 2950, stamp: 1750, badge: 2150 },
 
+  // Themes that live in files of their own (js/scenes-birthday.js) join in here. Each one may bring:
+  // decorate, drive (called on every scroll), still (reduced motion), reply, front, ready, open and close.
+  THEMES: {},
+  add(style, scene, theme) {
+    this.STYLES[style] = scene;
+    this.THEMES[scene] = theme;
+    this.EDITOR[style] = theme.editor;
+    this.OPENING_MS[scene] = theme.duration;
+    this.FRONTS[scene] = theme.markup;
+    for (const lang of ['tr', 'en']) this.labels[lang][scene] = theme.labels[lang];
+  },
+
   has(style) {
     return Object.hasOwn(this.STYLES, style || '');
   },
@@ -168,6 +180,8 @@ window.LumaScenes = {
     if (root.dataset.scene === 'curtain') this.decorateCurtain(root, appearance);
     if (root.dataset.scene === 'stamp') this.decorateStamp(root, data);
     if (root.dataset.scene === 'badge') this.decorateBadge(root, data);
+    const theme = this.THEMES[root.dataset.scene];
+    theme?.decorate(root, data, appearance);
 
     const reply = this.part(
       'scene-reply invite-section',
@@ -188,6 +202,7 @@ window.LumaScenes = {
     root.querySelector('#memories')?.before(reply);
     if (root.dataset.scene === 'letter') this.paintLetter(root, appearance);
     if (root.dataset.scene === 'badge') this.badgeReply(root, reply, data);
+    theme?.reply?.(root, reply, data);
 
     const schedule = root.querySelector('#detail_schedule');
     this.programLines(schedule, data.schedule);
@@ -751,6 +766,7 @@ window.LumaScenes = {
       if (root.dataset.scene === 'stamp') root.style.setProperty('--cover', 1);
       if (root.dataset.scene === 'letter' && root.querySelector('#details'))
         this.fitSuite(root, root.querySelector('#details'), screen);
+      this.THEMES[root.dataset.scene]?.still?.(root, screen);
       return;
     }
     const origin = root.getBoundingClientRect().top;
@@ -761,6 +777,7 @@ window.LumaScenes = {
     }
     if (root.dataset.scene === 'letter') this.driveLetter(root, screen, origin);
     if (root.dataset.scene === 'badge') this.driveBadge(root, screen, origin);
+    this.THEMES[root.dataset.scene]?.drive?.(root, screen, origin);
     // Read every position first, then write, so scrolling never forces layout twice.
     const measure = (selector, name) =>
       [...root.querySelectorAll(selector)].map(el => {
@@ -902,6 +919,7 @@ window.LumaScenes = {
     }
     if (scene === 'curtain') this.curtainFront(layer, name, appearance);
     if (scene === 'badge') this.badgeFront(layer, name, guestName, lang);
+    this.THEMES[scene]?.front(layer, { name, appearance, guestName, lang });
     if (scene === 'stamp') {
       // The names on the stamp have the same color as on the photo it grows into.
       const ink = document
@@ -1024,6 +1042,7 @@ window.LumaScenes = {
           part.style.transform = '';
         if (!calm) this.releaseBadge(layer, invitation);
       }
+      this.THEMES[scene]?.open?.(layer, invitation, calm);
       layer.classList.add('is-open');
       layer.querySelector('.scene-hint').textContent = l.opening;
       if (scene === 'curtain') {
@@ -1033,6 +1052,7 @@ window.LumaScenes = {
       }
       this.timer = setTimeout(finish, calm ? 300 : this.OPENING_MS[scene]);
     };
+    this.THEMES[scene]?.ready?.(layer, calm);
     this.controller = new AbortController();
     const signal = { signal: this.controller.signal };
     if (scene === 'badge') {
@@ -1096,5 +1116,6 @@ window.LumaScenes = {
     this.controller = null;
     document.getElementById('invitation')?.classList.remove('scene-waiting');
     document.querySelector('.badge-opening')?.swing?.stop();
+    document.querySelector('.scene-opening')?.halt?.();
   },
 };

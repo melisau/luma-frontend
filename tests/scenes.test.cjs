@@ -11,14 +11,16 @@ function load(files, context = {}) {
   for (const file of files) vm.runInContext(read(file), sandbox);
   return sandbox.window;
 }
-const { LumaScenes: scenes } = load(['js/scenes.js']);
+const { LumaScenes: scenes, LumaBirthday: birthday } = load(['js/scenes.js', 'js/scenes-birthday.js']);
 const app = read('app.html');
 
 test('every scrolling theme can be chosen in the editor and explains its settings', () => {
   for (const style of Object.keys(scenes.STYLES)) {
     assert.ok(app.includes(`<option value="${style}">`), style);
-    assert.ok(scenes.EDITOR[style].fields.includes('paper_color'), style);
-    assert.ok(scenes.EDITOR[style].paper && scenes.EDITOR[style].note, style);
+    const { fields, paper, note } = scenes.EDITOR[style];
+    assert.ok(note, style);
+    // The forest has one colour only, so it has nothing to choose.
+    if (style !== 'forest_party') assert.ok(fields.includes('paper_color') && paper, style);
   }
   assert.equal(scenes.has('envelope'), false);
   assert.equal(scenes.has('toString'), false);
@@ -96,7 +98,7 @@ test('opening settings follow the theme in the preview', () => {
 });
 
 test('looks made for a scrolling theme set that theme', () => {
-  const { LumaLooks: looks, LumaScenes } = load(['js/scenes.js', 'js/looks.js']);
+  const { LumaLooks: looks, LumaScenes } = load(['js/scenes.js', 'js/scenes-birthday.js', 'js/looks.js']);
   const doors = looks.LOOKS.filter(look => look.opening);
   assert.ok(doors.length >= 9);
   for (const look of doors) {
@@ -253,4 +255,67 @@ test('a corporate event is offered the badge first', () => {
   const first = looks.ordered('corporate').slice(0, 3);
   assert.ok(first.every(look => look.opening === 'event_badge'));
   assert.ok(!looks.ordered('wedding').some(look => look.opening === 'event_badge' && look.recommended));
+});
+
+test('a birthday is offered its own six themes first', () => {
+  const { LumaLooks: looks } = load(['js/looks.js']);
+  const first = looks.ordered('birthday').slice(0, 11).map(look => look.opening);
+  assert.deepEqual([...new Set(first)].sort(), [
+    'birthday_cake', 'fireworks', 'forest_party', 'gold_balloons', 'princess_castle', 'race_track',
+  ]);
+  assert.ok(!looks.ordered('wedding').some(look => look.recommended && look.opening === 'birthday_cake'));
+});
+
+test('the age is read from the name of the party, not from a date or an hour', () => {
+  for (const [name, age] of [
+    ['Ela 5 Yaşında', '5'], ['Selin’in 30. yaşı', '30'], ['Lina turns 6', '6'], ['7 yaş partisi', '7'],
+    ['Defne’nin Doğum Günü', ''], ['Doğum günü 2027', ''], ['Parti 19:30', ''], ['Parti 12.06.2027', ''], ['', ''],
+  ])
+    assert.equal(birthday.ageIn(name), age, name);
+});
+
+test('any colour the owner picks leads to the closest picture there is', () => {
+  const { closest } = birthday;
+  const cars = { kirmizi: '#C8102A', mavi: '#0E5FC4', sari: '#F2A900' };
+  assert.equal(closest({ paper_color: '#0033aa' }, cars), 'mavi');
+  assert.equal(closest({ paper_color: '#ffcc22' }, cars), 'sari');
+  assert.equal(closest({}, cars), 'kirmizi');
+  assert.equal(closest({ paper_color: 'x' }, cars), 'kirmizi');
+});
+
+test('every picture a birthday theme can ask for exists', () => {
+  const folder = path.join(__dirname, '..', 'assets/images/opening/birthday');
+  const names = [
+    ...['cilek', 'cikolata'].flatMap(kind => [
+      ...['out', 'lit'].map(state => `cake-${kind}-${state}`),
+      ...[0, 1, 2].map(index => `candle-${kind}-${index}`),
+      ...['slice', 'strip', 'shells'].map(part => `${part}-${kind}`),
+    ]),
+    ...[...'0123456789'].flatMap(digit => [`number-${digit}`, `foil-${digit}`]),
+    ...['pembe', 'buz'].flatMap(kind => [
+      ...Array.from({ length: 24 }, (_, index) => `castle/${kind}-${String(index).padStart(2, '0')}`),
+      ...['sky', 'hills', 'castle', 'front', 'cloud', 'star', 'crown', 'coach', 'night'].map(part => `castle/${kind}-${part}`),
+    ]),
+    ...['kirmizi', 'mavi', 'sari'].map(kind => `car-${kind}`),
+    ...['siyah', 'sampanya'].flatMap(kind => ['closed', 'base', 'front', 'lid'].map(part => `box-${kind}-${part}`)),
+    ...['altin', 'siyah', 'inci'].map(kind => `round-${kind}`),
+    'sea', 'asphalt', 'worn', 'leaf-a', 'leaf-b', 'meadow', 'poppy', 'daisy', 'fern', 'wing',
+  ];
+  for (const name of names) assert.ok(fs.existsSync(path.join(folder, `${name}.webp`)), name);
+});
+
+test('ready-made stickers belong to real looks, exist as pictures and stay few', () => {
+  const { LumaLookStickers: stickers, LumaLooks: looks } = load(['js/looks.js', 'js/look-stickers.js']);
+  const css = read('css/look-stickers.css');
+  for (const [look, list] of Object.entries(stickers.SETS)) {
+    assert.ok(looks.find(look), look);
+    assert.ok(list.length <= 3, `${look} has too many`);
+    for (const [image, place, move, side] of list) {
+      assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets/images/stickers/looks', `${image}.webp`)), image);
+      assert.ok(stickers.PLACES[place] && css.includes(`.move-${move}{`), `${place} ${move}`);
+      assert.ok(['left', 'right'].includes(side));
+    }
+  }
+  assert.equal(stickers.has('sade-beyaz'), false);
+  assert.equal(stickers.has('toString'), false);
 });

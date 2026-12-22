@@ -122,6 +122,7 @@ function applyInvitationContent(data) {
     ?.classList.toggle('hidden', !hasEventDate());
   LumaPresentation.apply(data.presentation || {});
   LumaScenes.apply(data);
+  LumaLookStickers.apply(data.presentation);
 }
 // A new invitation opens with the sealed envelope; one the owner has already saved keeps its own choice.
 function defaultOpeningStyle(inv) {
@@ -575,6 +576,53 @@ const SAMPLE_EVENT = {
   schedule:
     '08:30 Kayıt ve kahve\n09:30 Açılış konuşması\n11:00 Paneller\n13:00 Öğle yemeği\n17:30 Kokteyl',
 };
+// Birthday samples: the same party, with a name and a line that suit each theme.
+const SAMPLE_BIRTHDAY = {
+  tagline: 'Kutlamaya davetlisiniz',
+  storyTitle: 'Bir yaş daha büyüyoruz',
+  storyText:
+    'Oyunlar, müzik ve kocaman bir pasta hazırladık. Güzel dileklerinizi yanınıza alın, gerisini bize bırakın. Sizi aramızda görmek en güzel hediye olacak.',
+  signature: '',
+  venue: 'Bahçe Evi',
+  location: 'Muğla',
+  guestNote: 'Rahat kıyafetlerle gelin; bahçede oynayacağız.',
+  schedule: '14:00 Karşılama\n14:30 Oyunlar\n16:00 Pasta\n17:00 Hediyeler',
+};
+const SAMPLE_PARTIES = {
+  'pasta-cilek': { names: 'Ela 5 Yaşında' },
+  'fisek-renkli': {
+    names: 'Deniz’in Doğum Günü',
+    storyTitle: 'Gece yarısı yeni bir yaş',
+    storyText:
+      'Deniz kenarında uzun bir masa, sevdiğimiz şarkılar ve gece yarısı havai fişekler. Bu geceyi sizinle paylaşmak istiyoruz.',
+    guestNote: 'Akşam serin olabilir, yanınıza bir hırka alın.',
+    schedule: '20:00 Karşılama\n21:00 Yemek\n23:00 Dans\n00:00 Havai fişek',
+  },
+  'sato-pembe': {
+    names: 'Lina 6 Yaşında',
+    tagline: 'Şatomuzda bir kutlama var',
+    guestNote: 'Taçlar ve pelerinler serbest, hatta bekleniyor.',
+  },
+  'yaris-kirmizi': {
+    names: 'Kerem 7 Yaşında',
+    tagline: 'Motorlar çalışıyor, hazır mısınız?',
+    storyTitle: 'Yedinci tura giriyoruz',
+  },
+  'orman-gelincik': {
+    names: 'Defne’nin Doğum Günü',
+    storyTitle: 'Ağaçların altında bir öğleden sonra',
+    storyText:
+      'Örtüleri çimlere serdik, limonata hazır. Kuş sesleri ve sevdiklerimizle yeni yaşı doğada karşılıyoruz.',
+  },
+  'altin-siyah': {
+    names: 'Selin 30 Yaşında',
+    storyTitle: 'Yeni bir on yıl',
+    storyText:
+      'Otuz yılı güldüren, ağlatan, yanından hiç ayrılmayan herkesle kutlamak istiyorum. Şık giyinin, gece uzun.',
+    guestNote: 'Siyah ve altın tonlarında şık kıyafet.',
+    schedule: '20:00 Karşılama\n21:00 Yemek\n22:30 Pasta\n23:00 Dans',
+  },
+};
 const SAMPLE_LOOKS = {
   1: 'orman',
   zarf: 'orman',
@@ -582,6 +630,12 @@ const SAMPLE_LOOKS = {
   perde: 'perde-bordo',
   pul: 'pul-deniz',
   kurumsal: 'kart-kobalt',
+  pasta: 'pasta-cilek',
+  fisek: 'fisek-renkli',
+  sato: 'sato-pembe',
+  yaris: 'yaris-kirmizi',
+  orman: 'orman-gelincik',
+  balon: 'altin-siyah',
 };
 function sampleLook() {
   const name = new URLSearchParams(location.search).get('ornek') || '';
@@ -599,7 +653,12 @@ function openSampleInvitation() {
   };
   const look = sampleLook(),
     corporate = LumaLooks.find(look)?.opening === 'event_badge',
-    sample = corporate ? SAMPLE_EVENT : SAMPLE_INVITATION;
+    birthday = SAMPLE_PARTIES[look],
+    sample = birthday
+      ? { ...SAMPLE_BIRTHDAY, ...birthday }
+      : corporate
+        ? SAMPLE_EVENT
+        : SAMPLE_INVITATION;
   set('contentCoupleNames', sample.names);
   set('contentTagline', sample.tagline);
   set('contentStoryTitle', sample.storyTitle);
@@ -613,12 +672,12 @@ function openSampleInvitation() {
     new Date().getFullYear() + 1,
     5,
     20,
-    corporate ? 9 : 19,
+    corporate ? 9 : Number(sample.schedule.slice(0, 2)),
     corporate ? 30 : 0,
   );
   eventDate = date;
   set('eventDateInput', LumaDates.toLocalInput(date));
-  if (corporate) set('eventTypeSelect', 'corporate');
+  if (corporate || birthday) set('eventTypeSelect', corporate ? 'corporate' : 'birthday');
   if (!LumaLooks.find(look)?.opening) document.getElementById('openingStyle').value = 'envelope';
   LumaLooks.apply(look);
   try {
