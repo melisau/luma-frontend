@@ -9,7 +9,13 @@
     TAU = Math.PI * 2;
 
   // A number in the name ("Ela 5 yaşında", "30. yaş") is used as the age: on the cake, the car, the balloons.
-  const ageIn = name => String(name || '').match(/(?:^|[^\d.:])(\d{1,2})(?!\d|[.:]\d)/)?.[1] || '';
+  const ageIn = name =>
+    String(name || '').match(/(?:^|[^\d.:])(1[01]\d|120|\d{1,2})(?!\d|[.:]\d)/)?.[1] || '';
+  // An age picked in the editor comes first.
+  const ageOf = name => {
+    const chosen = Number(window.LumaPresentation?.current?.age);
+    return chosen >= 1 && chosen <= 120 ? String(Math.floor(chosen)) : ageIn(name);
+  };
   const picture = (name, className = '') => {
     const image = new Image();
     image.src = `${IMAGES}${name}.webp`;
@@ -260,10 +266,14 @@
         picture(`cake-${kind}-out`),
         picture(`cake-${kind}-lit`, 'cake-lit'),
       ),
-      age = ageIn(name);
+      age = ageOf(name);
     // An age is burnt as number candles, otherwise there are five thin ones.
     const stands = age
-      ? [...age].map((digit, index) => [50 + (index - (age.length - 1) / 2) * 13.4, 31.4, digit])
+      ? [...age].map((digit, index) => [
+          50 + (index - (age.length - 1) / 2) * (age.length > 2 ? 11 : 13.4),
+          31.4,
+          digit,
+        ])
       : CANDLES;
     stands.forEach(([x, y, kindOf], index) => {
       const candle = make(
@@ -283,6 +293,7 @@
     editor: {
       fields: ['paper_color'],
       paper: 'PASTA RENGİ',
+      age: true,
       note: 'Misafir dokunur, mumlar üflenir ve davetiye açılır. Etkinlik adında yaş varsa (örneğin “Ela 5 yaşında”) pastanın üzerinde rakam mumlar yanar. Pasta iki renktir: çilekli ve çikolatalı.',
     },
     labels: {
@@ -998,7 +1009,17 @@
     reply(root, reply, data) {
       reply.querySelector('h2').textContent = scenes.text(data.language).castle.reply;
       const night = scenes.part('castle-night');
-      night.append(picture(`castle/${root.dataset.kind}-night`));
+      const keep = make('castle-keep', picture(`castle/${root.dataset.kind}-night`)),
+        portrait = window.LumaVisualLayers?.portrait;
+      if (portrait) {
+        // The owner's photo stands in the light of the gate, behind the flowers.
+        const photo = new Image();
+        photo.src = window.LumaEventData?.coverFullUrl(portrait.src) || portrait.src;
+        photo.alt = nameOf(root, data);
+        photo.style.objectPosition = `${portrait.x}% ${portrait.y}%`;
+        keep.append(make('gate-photo', photo));
+      }
+      night.append(keep);
       reply.prepend(night);
     },
     drive(root, screen, origin) {
@@ -1012,10 +1033,22 @@
 
   const carKind = appearance =>
     closest(appearance, { kirmizi: '#C8102A', mavi: '#0E5FC4', sari: '#F2A900' });
+  // The kinds of car to choose from. The racing car has the plain file names.
+  const CARS = {
+    racer: 'Klasik yarış arabası',
+    city: 'Normal araba',
+    sport: 'Spor araba',
+    jeep: 'Jip',
+  };
+  const carPicture = (type, kind) => (type === 'racer' ? `car-${kind}` : `car-${type}-${kind}`);
   const car = (kind, name) => {
     const number = document.createElement('b');
-    number.textContent = ageIn(name) || String(name).trim().charAt(0).toLocaleUpperCase('tr');
-    return make('car', picture(`car-${kind}`), number);
+    number.textContent = ageOf(name) || String(name).trim().charAt(0).toLocaleUpperCase('tr');
+    const chosen = window.LumaPresentation?.current?.car,
+      type = Object.hasOwn(CARS, chosen || '') ? chosen : 'racer',
+      element = make('car', picture(carPicture(type, kind)), number);
+    element.dataset.car = type;
+    return element;
   };
   join('race_track', 'race', {
     duration: 3500,
@@ -1024,6 +1057,8 @@
     editor: {
       fields: ['paper_color'],
       paper: 'ARABA RENGİ',
+      cars: true,
+      age: true,
       note: 'Misafir dokunur, ışıklar söner ve araba kalkar; sonra davetiyeyi kaydırdıkça araba pist boyunca ilerler. Etkinlik adında yaş varsa arabanın numarası olur. Kırmızı, mavi ve sarı araba vardır.',
     },
     labels: {
@@ -1323,8 +1358,9 @@
     return holder;
   };
   const balloons = name => {
-    const age = ageIn(name),
+    const age = ageOf(name),
       kinds = ['altin', 'inci', 'siyah'],
+      big = age.length > 2 ? 37 : 44,
       // How far below its place each balloon starts, so that all of them rise out of the box.
       from = (y, size) =>
         `--dy:calc(${((96 - y) * 0.86).toFixed(1)}svh - ${(size * 0.9).toFixed(1)}vmin);`;
@@ -1346,7 +1382,7 @@
       list.push(
         balloon(
           '',
-          `${from(42, 44)}left:${50 + (index - (age.length - 1) / 2) * 34}%;top:42%;--s:44;--i:${index + 2}`,
+          `${from(42, big)}left:${50 + (index - (age.length - 1) / 2) * big * 0.77}%;top:42%;--s:${big};--i:${index + 2}`,
           digit,
         ),
       ),
@@ -1360,6 +1396,7 @@
     editor: {
       fields: ['paper_color'],
       paper: 'KUTU RENGİ',
+      age: true,
       note: 'Misafir hediye kutusuna dokunur, kapak kalkar ve altın balonlar yükselir. Etkinlik adında yaş varsa folyo balonlar o yaşı yazar. Kalan gün sayısı da altın folyo balonlarla gösterilir. Siyah ve şampanya kutu vardır.',
     },
     labels: {
@@ -1425,5 +1462,11 @@
     },
   });
 
-  window.LumaBirthday = { ageIn, closest };
+  window.LumaBirthday = {
+    ageIn,
+    ageOf,
+    closest,
+    CARS,
+    carImage: (type, color) => `${IMAGES}${carPicture(type, carKind({ paper_color: color }))}.webp`,
+  };
 })();

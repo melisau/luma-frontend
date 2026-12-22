@@ -45,6 +45,7 @@ window.LumaEditorPreview={
   },
   // The list offers only the closed views the chosen opening has.
   syncOpeningOptions(){
+    window.LumaGatePortrait?.sync();
     const select=document.getElementById('mobilePreviewSection'),available=this.closedViews();
     for(const option of select.options)if(option.value.startsWith('opening-'))option.hidden=!available.includes(option.value);
     if(select.value.startsWith('opening-')&&!available.includes(select.value)){select.value=available[0]||'inviteHero';this.following=true}

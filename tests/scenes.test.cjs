@@ -319,3 +319,30 @@ test('ready-made stickers belong to real looks, exist as pictures and stay few',
   assert.equal(stickers.has('sade-beyaz'), false);
   assert.equal(stickers.has('toString'), false);
 });
+
+test('an age chosen in the editor comes before the one in the name', () => {
+  const window = load(['js/scenes.js', 'js/scenes-birthday.js']);
+  const { ageOf, ageIn } = window.LumaBirthday;
+  assert.equal(ageOf('Ela 5 Yaşında'), '5');
+  for (const [age, shown] of [[9, '9'], ['18', '18'], [100, '100'], [null, '5'], ['', '5'], [0, '5'], [121, '5']]) {
+    window.LumaPresentation = { current: { age } };
+    assert.equal(ageOf('Ela 5 Yaşında'), shown, String(age));
+  }
+  assert.equal(ageIn('Dedem 100 yaşında'), '100');
+});
+
+test('every car can be driven in every colour', () => {
+  for (const car of Object.keys(birthday.CARS))
+    for (const color of ['#C8102A', '#0E5FC4', '#F2A900']) {
+      const image = birthday.carImage(car, color);
+      assert.ok(fs.existsSync(path.join(__dirname, '..', image)), image);
+    }
+});
+
+test('the photo in the gate has a place of its own and never shows among the other pictures', () => {
+  const layers = read('js/visual-layers.js'), gate = read('js/gate-portrait.js');
+  assert.match(gate, /POSITION: 'scene-portrait'/);
+  assert.match(layers, /if\(item\.position==='scene-portrait'\)return;/);
+  assert.match(layers, /this\.portrait=layers\.filter/);
+  assert.ok(app.includes('/js/gate-portrait.js') && app.includes('/css/gate-portrait.css'));
+});

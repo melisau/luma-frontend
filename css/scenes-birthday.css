@@ -230,7 +230,13 @@
 @keyframes coach-bob{50%{transform:translateY(-2px) rotate(.7deg)}}
 .invitation[data-scene=castle] .scene-reply{height:158svh;justify-content:flex-start;overflow:clip;padding-top:0;color:#fff;background:linear-gradient(var(--invite-details-background),var(--night) 34%)}
 .castle-night{position:absolute;inset:0;pointer-events:none}
-.castle-night img{position:absolute;left:50%;bottom:-2%;width:max(100vw,60svh);translate:-50% 0;transform:scale(calc(1.16 - var(--p,1)*.16));transform-origin:50% 100%;-webkit-mask:linear-gradient(#0000,#000 24%);mask:linear-gradient(#0000,#000 24%)}
+.castle-keep{position:absolute;left:50%;bottom:-2%;width:max(100vw,60svh);aspect-ratio:860/1530;translate:-50% 0;transform:scale(calc(1.16 - var(--p,1)*.16));transform-origin:50% 100%;-webkit-mask:linear-gradient(#0000,#000 24%);mask:linear-gradient(#0000,#000 24%)}
+.castle-keep:has(.gate-photo){width:max(100vw,min(150vw,72svh))}
+.castle-keep>img{display:block;width:100%;height:100%}
+/* As the gate comes nearer the light in it clears and the photo is there. */
+.gate-photo{position:absolute;left:39.767%;top:72.68%;width:20.465%;height:19.739%;opacity:clamp(0,calc((var(--p,1) - .5)*3.4),1);-webkit-mask:url('/assets/images/opening/birthday/castle/gate.webp') 0 0/100% 100%;mask:url('/assets/images/opening/birthday/castle/gate.webp') 0 0/100% 100%}
+.gate-photo img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.14 - clamp(0,calc((var(--p,1) - .5)*2),1)*.14))}
+.gate-photo::after{content:'';position:absolute;inset:0;border-radius:50% 50% 0 0/28% 28% 0 0;box-shadow:inset 0 0 18px 4px #ffdca6b3,inset 0 0 60px 6px #ffcf8f59;background:linear-gradient(#ffd9a014 60%,#5b35503d)}
 .invitation[data-scene=castle] .details-section article>:is(i,svg){display:none}
 .invitation[data-scene=castle] .scene-reply h2{position:relative;margin:26svh 0 22px;color:#FFF3DD;text-shadow:0 2px 22px var(--night)}
 .invitation[data-scene=castle] .scene-reply button{position:relative;color:#54265f;background:#FFE9BD}
@@ -238,7 +244,8 @@
 /* ---- Yarış pisti ---- */
 .car{position:absolute;left:0;top:0;width:var(--car-w,48px);aspect-ratio:1/2;filter:drop-shadow(-4px 7px 5px #0007)}
 .car>img{display:block;width:100%;height:100%}
-.car b{position:absolute;left:0;right:0;top:34.2%;translate:0 -50%;font:800 calc(var(--car-w,48px)*.155)/1 'Manrope',Arial,sans-serif;letter-spacing:-.05em;color:#15171C;text-align:center}
+.car b{position:absolute;left:0;right:0;top:var(--plate,34.2%);translate:0 -50%;font:800 calc(var(--car-w,48px)*.155)/1 'Manrope',Arial,sans-serif;letter-spacing:-.05em;color:#15171C;text-align:center}
+.car[data-car=city]{--plate:27.3%}.car[data-car=sport]{--plate:30.6%}.car[data-car=jeep]{--plate:26.9%}
 .race-opening{color:#fff;background:#E4DED0}
 .race-opening .party-names,.invitation[data-scene=race] :is(h1,h2){font-family:'Manrope',Arial,sans-serif;font-weight:800;letter-spacing:-.055em}
 .race-road{position:absolute;left:50%;width:min(100vw,720px);translate:-50% 0;bottom:0;height:230svh;background:url('/assets/images/opening/birthday/asphalt.webp') 50% 100%/256px}
