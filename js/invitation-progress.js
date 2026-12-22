@@ -1,8 +1,8 @@
 /* Invitation checklist: saved progress comes from the event, never from browser storage. */
 window.LumaInvitationProgress={
   steps:[
-    {key:'appearance',title:'1. aşama · Zarf ve açılış',help:'Zarfı ve açılışı seç, beğenince onayla.',target:'.opening-style-panel'},
-    {key:'colors',title:'2. aşama · Davetiye renkleri',help:'Davetiye renklerini seç, beğenince onayla.',target:'.invitation-colors-panel'},
+    {key:'appearance',title:'Zarf ve açılış',help:'Zarfı ve açılışı seç, beğenince onayla.',target:'.opening-style-panel'},
+    {key:'colors',title:'Davetiye renkleri',help:'Davetiye renklerini seç, beğenince onayla.',target:'.invitation-colors-panel'},
     {key:'date',title:'Tarih ve saat',help:'Geri sayımda ve davetiyede görünür.',target:'#eventDateInput'},
     {key:'details',title:'Temel bilgiler',help:'Ev sahibi adı ve mekân ya da şehir.',target:'.content-editor-panel'}
   ],
@@ -13,7 +13,7 @@ window.LumaInvitationProgress={
     const rows=section.querySelector('#invitationProgressSteps');
     for(const [index,step] of this.steps.entries()){
       const card=document.createElement('article');card.className='invitation-progress-step';card.dataset.step=step.key;
-      card.innerHTML=`<div class="invitation-progress-step-top"><span class="invitation-progress-number">${index+1}</span><strong>${step.title}</strong><small></small></div><p>${step.help}</p><button type="button">Bu adıma git →</button>`;
+      card.innerHTML=`<div class="invitation-progress-step-top"><span class="invitation-progress-number">${index+1}</span><small class="invitation-progress-status"></small></div><strong>${step.title}</strong><p>${step.help}</p><button type="button">Bu adıma git</button>`;
       card.querySelector('button').onclick=()=>{const target=document.querySelector(step.target)?.closest('.editor-panel')||document.querySelector(step.target);if(!target)return;window.scrollTo({top:target.getBoundingClientRect().top+window.scrollY-94,behavior:'smooth'});target.querySelector('select,input,button')?.focus({preventScroll:true})};
       rows.appendChild(card);
     }
@@ -61,7 +61,10 @@ window.LumaInvitationProgress={
     for(const step of this.steps){
       const card=this.element.querySelector(`[data-step=${step.key}]`),status=card.querySelector('small');
       card.classList.toggle('complete',display[step.key]);
-      status.textContent=display[step.key]?(this.dirty?.[step.key]||!saved[step.key]?'Tamamlandı · Kaydet':'Tamamlandı'):'Yapılacak';
+      const state=display[step.key]?(this.dirty?.[step.key]||!saved[step.key]?'unsaved':'done'):'todo';
+      status.dataset.state=state;
+      status.textContent={todo:'Yapılacak',done:'Tamamlandı',unsaved:'Kaydedilmedi'}[state];
+      if(state==='unsaved')status.title='Tamamlandı; kalıcı olması için Kaydet\'e bas.';else status.removeAttribute('title');
     }
     for(const key of ['appearance','colors']){
       const button=document.querySelector(`[data-confirm=${key}]`);

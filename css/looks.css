@@ -5,26 +5,36 @@
 .invitation[data-font=script] .hero-copy h1,.invitation[data-font=script] .signature,.luxury-opening[data-font=script] .opening-name{font-family:'Great Vibes','Cormorant Garamond',cursive;font-weight:400;letter-spacing:0}
 .invitation[data-font=script] .hero-copy h1 i{font-style:normal}
 
-/* Ready-made looks panel */
-.looks-panel .look-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
-.look-option{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:8px 8px 10px;border:1px solid #e3ded4;border-radius:10px;background:#fff;text-align:left;cursor:pointer}
-.look-option:hover,.look-option:focus-visible{border-color:#25463B;outline:none}
-.look-option.selected{border-color:#25463B;box-shadow:0 0 0 2px #25463B33}
-.look-option strong{font-size:12px;margin-top:6px}
-.look-option small{font-size:13px;line-height:1.4;color:#7a7c75}
-.look-badge{position:absolute;top:6px;right:6px;font-size:12px;letter-spacing:.4px;background:#25463B;color:#fff;border-radius:999px;padding:2px 7px}
-.look-swatch{display:flex;width:100%;height:70px;border-radius:7px;overflow:hidden}
-.look-envelope{position:relative;flex:0 0 42%;display:block}
-.look-envelope i{position:absolute;left:0;right:0;top:44%;height:7px}
-.look-card{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:6px 8px}
-.look-card b{font-size:22px;line-height:1;font-weight:500}
-.look-card em{display:block;height:5px;border-radius:3px}
+/* Ready-made looks panel: each card shows the envelope beside the invitation paper. */
+.looks-panel .look-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:12px;margin-top:14px}
+.look-option{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:0;border:1px solid #e4e1d9;border-radius:14px;background:#fff;text-align:left;cursor:pointer;overflow:hidden;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.look-option:hover{border-color:#c9cfc4;box-shadow:0 8px 22px #20231f14;transform:translateY(-2px)}
+.look-option:focus-visible{outline:2px solid #25463B;outline-offset:2px}
+.look-option.selected{border-color:#25463B;box-shadow:0 0 0 1px #25463B,0 8px 22px #25463b1f}
+.look-swatch{display:flex;align-items:center;justify-content:center;gap:10px;height:96px;padding:12px 14px;background:#f3f1ec;border-bottom:1px solid #00000010}
+.look-envelope{position:relative;flex:0 0 58px;height:42px;border-radius:4px;box-shadow:0 2px 6px #0000001f;overflow:hidden}
+.look-envelope::before{content:'';position:absolute;inset:0 0 auto;height:62%;background:#00000017;clip-path:polygon(0 0,100% 0,50% 100%)}
+.look-envelope i{position:absolute;left:50%;top:62%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;box-shadow:0 0 0 2px #ffffff40}
+.look-card{flex:0 0 64px;height:72px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:8px 9px;border-radius:4px;box-shadow:0 2px 8px #0000001a}
+.look-card b{font-size:20px;line-height:1;font-weight:500;margin-bottom:2px}
+.look-card em{display:block;height:4px;border-radius:2px}
+.look-card em:nth-of-type(2){width:80%}
+.look-card em:nth-of-type(3){width:60%}
 .look-font-classic{font-family:'Cormorant Garamond',Georgia,serif}
 .look-font-modern{font-family:'Playfair Display',Georgia,serif}
 .look-font-script{font-family:'Great Vibes',cursive;font-weight:400!important}
 .look-font-clean{font-family:'Manrope',Arial,sans-serif;font-weight:600!important}
+.look-body{display:flex;flex-direction:column;gap:3px;padding:11px 13px 13px}
+.look-option strong{font-size:14px;font-weight:600;color:#20231f}
+.look-option small{font-size:13px;line-height:1.45;color:#7a7c75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.look-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#2f5a3f}
+.look-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:#628d72}
+.look-check{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:#25463B;color:#fff;display:none;place-items:center;font-size:12px;box-shadow:0 2px 6px #0000002e}
+.look-check::before{content:'✓'}
+.look-option.selected .look-check{display:grid}
 .look-status{font-size:13px;color:#4d5049;min-height:1em;margin:10px 0 0}
 .font-field{margin-top:12px}
+@media(prefers-reduced-motion:reduce){.look-option{transition:none}.look-option:hover{transform:none}}
 
 /* Ready-made wording */
 .wording-btn{margin:6px 0 4px;grid-column:1/-1;justify-self:start}

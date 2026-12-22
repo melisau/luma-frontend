@@ -73,7 +73,7 @@ window.LumaLooks = {
     const grid = document.getElementById('lookGrid'); if (!grid) return;
     const type = document.getElementById('eventTypeSelect').value || 'wedding';
     const current = document.getElementById('lookInput').value;
-    grid.innerHTML = this.ordered(type).map(look => `<button type="button" class="look-option${look.id === current ? ' selected' : ''}" data-look="${look.id}" role="listitem" aria-pressed="${look.id === current}">${this.swatch(look)}<strong>${look.name}</strong><small>${look.note}</small>${look.recommended ? '<span class="look-badge">Önerilen</span>' : ''}</button>`).join('');
+    grid.innerHTML = this.ordered(type).map(look => `<button type="button" class="look-option${look.id === current ? ' selected' : ''}" data-look="${look.id}" role="listitem" aria-pressed="${look.id === current}">${this.swatch(look)}<span class="look-body">${look.recommended ? '<span class="look-badge">Önerilen</span>' : ''}<strong>${look.name}</strong><small>${look.note}</small></span><span class="look-check" aria-hidden="true"></span></button>`).join('');
     grid.querySelectorAll('[data-look]').forEach(button => button.onclick = () => this.apply(button.dataset.look));
   },
 
