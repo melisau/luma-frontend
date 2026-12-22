@@ -65,9 +65,12 @@ function applyInvitationContent(data){
   document.getElementById('detailDate')?.closest('article')?.classList.toggle('hidden',!hasEventDate());
   LumaPresentation.apply(data.presentation||{});
 }
+// A new invitation opens with the sealed envelope; one the owner has already saved keeps its own choice.
+function defaultOpeningStyle(inv){return inv&&(inv.name||inv.presentation?.editor_saved===true)?(inv.opening_style||'classic'):'envelope'}
+function setOpeningStyle(inv){const select=document.getElementById('openingStyle');select.value=defaultOpeningStyle(inv);select.dataset.loaded=select.value}
 function loadInvitationContentEditor(){
   const meta=currentEventMeta(),inv=LumaEventData.cache.invitation;
-  if(!inv&&!meta.id){LumaPresentation.fillEditor({});LumaPresentation.apply({});LumaVisualLayers.fillEditor([]);LumaVisualLayers.apply([],defaultCover);LumaInvitationProgress.markSaved();return;}
+  if(!inv&&!meta.id){setOpeningStyle(null);LumaPresentation.fillEditor({});LumaPresentation.apply({});LumaVisualLayers.fillEditor([]);LumaVisualLayers.apply([],defaultCover);LumaInvitationProgress.markSaved();return;}
   const data={
     names:inv?.name||meta.name||'',
     tagline:inv?.tagline||'',
@@ -85,7 +88,7 @@ function loadInvitationContentEditor(){
     visual_layers:inv?.visual_layers||[],
     palette:inv?.palette||{}
   };
-  document.getElementById('openingStyle').value=inv?.opening_style||'classic';
+  setOpeningStyle(inv);
   LumaEnvelope.fillEditor(inv||{});
   LumaVisualLayers.fillEditor(data.visual_layers);
   LumaPresentation.fillEditor(data.presentation);
@@ -217,3 +220,18 @@ document.getElementById('inviteEditorForm').onsubmit=async e=>{
   }catch(err){toast(err?.message||'Davetiye ayarları kaydedilemedi.')}
   finally{if(button){button.disabled=false;button.textContent=originalLabel}}
 };
+
+// The landing page's sample invitation (/app.html?ornek=1): a filled-in draft that opens the way a guest sees it.
+// Nothing is saved; closing the preview leaves the sample in the editor to start from.
+const SAMPLE_INVITATION={names:'Elif & Deniz',tagline:'Birlikte, en sevdiklerimizle',storyTitle:'Bir yaz akşamı başladı',storyText:'Bir arkadaş sofrasında tanıştık; o akşamdan beri her güzel anı birlikte biriktiriyoruz. Şimdi en güzelini sizinle paylaşmak istiyoruz.',signature:'Elif & Deniz',venue:'Zeytin Bahçesi',location:'Bodrum, Muğla',guestNote:'Kıyafet: yazlık şıklık. Akşam serin olabilir, ince bir şal iyi gelir.',schedule:'19:00 Karşılama\n20:00 Nikâh\n21:00 Akşam yemeği ve dans'};
+function isSampleRequest(){return new URLSearchParams(location.search).get('ornek')==='1'}
+function openSampleInvitation(){
+  const set=(id,value)=>{const field=document.getElementById(id);if(!field)return;field.value=value;field.dispatchEvent(new Event('input',{bubbles:true}))};
+  const sample=SAMPLE_INVITATION;
+  set('contentCoupleNames',sample.names);set('contentTagline',sample.tagline);set('contentStoryTitle',sample.storyTitle);set('contentStoryText',sample.storyText);set('contentSignature',sample.signature);
+  set('contentVenue',sample.venue);set('contentLocation',sample.location);set('contentGuestNote',sample.guestNote);set('content_schedule',sample.schedule);
+  const date=new Date(new Date().getFullYear()+1,5,20,19,0);eventDate=date;set('eventDateInput',LumaDates.toLocalInput(date));
+  const opening=document.getElementById('openingStyle');opening.value='envelope';opening.dispatchEvent(new Event('change',{bubbles:true}));
+  try{history.replaceState(null,'',location.pathname)}catch{}
+  previewEditorInvitation();
+}

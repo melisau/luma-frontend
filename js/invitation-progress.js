@@ -44,9 +44,11 @@ window.LumaInvitationProgress={
     const colors=saved&&(presentation.colors_confirmed===true||inv.design_theme&&inv.design_theme!=='romantic'||Object.keys(inv.palette||{}).length>0);
     return {appearance:Boolean(appearance),colors:Boolean(colors),date:Boolean(saved&&date&&!Number.isNaN(new Date(date).getTime())),details:Boolean(saved&&(inv?.name||'').trim()&&((inv?.venue||'').trim()||(inv?.city||'').trim()))};
   },
+  // The sealed envelope is the default now, so only a change from the loaded opening counts as a choice.
+  openingChanged(){const select=document.getElementById('openingStyle');return Boolean(select)&&select.value!==(select.dataset?.loaded||'envelope')},
   draftState(){
     const date=document.getElementById('eventDateInput').value,name=document.getElementById('contentCoupleNames').value.trim(),venue=document.getElementById('contentVenue').value.trim(),city=document.getElementById('contentLocation').value.trim();
-    return {appearance:Boolean(LumaPresentation.confirmations.appearance||document.getElementById('openingStyle').value==='envelope'||LumaPresentation.readEditor().paper_style!=='none'||LumaPresentation.readEditor().button_radius!=null),colors:Boolean(LumaPresentation.confirmations.colors||document.getElementById('contentTheme').value!=='romantic'||Object.keys(LumaInvitationColors.readEditor()).length),date:Boolean(date&&!Number.isNaN(new Date(date).getTime())),details:Boolean(name&&(venue||city))};
+    return {appearance:Boolean(LumaPresentation.confirmations.appearance||this.openingChanged()||LumaPresentation.readEditor().paper_style!=='none'||LumaPresentation.readEditor().button_radius!=null),colors:Boolean(LumaPresentation.confirmations.colors||document.getElementById('contentTheme').value!=='romantic'||Object.keys(LumaInvitationColors.readEditor()).length),date:Boolean(date&&!Number.isNaN(new Date(date).getTime())),details:Boolean(name&&(venue||city))};
   },
   displayState(saved,draft,dirty){return Object.fromEntries(this.steps.map(step=>[step.key,dirty?.[step.key]?draft[step.key]:saved[step.key]]))},
   render(){
