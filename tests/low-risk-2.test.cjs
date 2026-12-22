@@ -19,5 +19,5 @@ test('Halloween stickers and witch hands are no longer offered, old saves still 
 test('phones get a full-screen preview in the sticky editor bar',()=>{
  assert.match(read('app.html'),/class="editor-actions">.*id="editorFullPreview"/);
  assert.match(read('css/styles.css'),/\.editor-fullscreen-preview\{display:none\}@media\(max-width:1050px\)\{\.editor-fullscreen-preview\{display:inline-flex\}\}/);
- assert.match(require('./helpers/main-source.cjs')(),/editorFullPreview'\)\?\.addEventListener\('click',\(\)=>\{applyInvitationContent\(invitationContentFromForm\(\)\);openInvitation\(\)\}\)/);
+ assert.match(require('./helpers/main-source.cjs').compact(),/editorFullPreview'\)\?\.addEventListener\('click',\(\)=>\{applyInvitationContent\(invitationContentFromForm\(\)\);openInvitation\(\)\}\)/);
 });

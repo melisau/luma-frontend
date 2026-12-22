@@ -14,5 +14,11 @@ function readMainSource() {
   return mainScriptFiles().map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('');
 }
 
+// The same source squeezed by compact(), for tests that match source text.
+function readCompactMainSource() {
+  return require('./compact.cjs').compact(readMainSource());
+}
+
 module.exports = readMainSource;
+module.exports.compact = readCompactMainSource;
 module.exports.mainScriptFiles = mainScriptFiles;
