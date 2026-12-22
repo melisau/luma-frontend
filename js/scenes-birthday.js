@@ -332,15 +332,18 @@
         name = party(root, data);
       root.dataset.kind = kind;
       stage(root, 'cake-stage', cake(kind, name));
-      root.style.setProperty('--strip', `url(${IMAGES}strip-${kind}.webp)`);
-      root.style.setProperty('--shells', `url(${IMAGES}shells-${kind}.webp)`);
       digitRow(root, 'number-row', (digit, index) => {
         const candle = make('candle candle-number', picture(`number-${digit}`), flame());
         candle.style.setProperty('--i', index);
         return candle;
       });
-      for (const article of root.querySelectorAll('#details article'))
-        article.append(scenes.part('tier-glaze'), scenes.part('tier-foot'));
+      // A small dessert stands above each piece of information.
+      const sweets = [`cupcake-${kind}`, `macaron-${kind}`, 'berry'];
+      root.querySelectorAll('#details article').forEach((article, index) => {
+        const sweet = scenes.part('sweet');
+        sweet.append(picture(`sweet-${sweets[index % sweets.length]}`));
+        article.prepend(sweet);
+      });
       const story = root.querySelector('#story'),
         random = scenes.seeded(name),
         sprinkles = scenes.part('sprinkles');
@@ -1159,7 +1162,8 @@
         left = lane,
         right = width - lane,
         middle = width / 2,
-        gap = Math.min(170, screen * 0.2);
+        // Long, easy bends: the car changes sides slowly.
+        gap = width < 720 ? Math.min(200, screen * 0.235) : Math.min(260, screen * 0.29);
       const run = (selector, x) => {
         const box = top(selector);
         if (box && box[1] - box[0] > gap * 1.2)
@@ -1199,7 +1203,7 @@
         const point = line.getPointAtLength((total * index) / steps);
         table.push([point.y, point.x]);
       }
-      root.road = { table, from: points[0][0] + wide * 0.9, to: end };
+      root.road = { table, step: total / steps, from: points[0][0] + wide * 0.9, to: end };
       // Where the road runs, the words make room.
       root.style.setProperty('--lane', `${lane + wide / 2 + (width < 720 ? 18 : 40)}px`);
     },
@@ -1211,12 +1215,22 @@
         root.roadKey = key;
         this.lay(root, screen);
         root.roadKey = `${root.clientWidth}/${root.scrollHeight}/${screen}`;
+        root.carAt = null;
       }
-      const { table, from, to } = root.road,
+      const { from, to } = root.road,
         far = Math.max(1, root.scrollHeight - screen),
         moved = root.scrollTop,
         // The car starts under the name and is a little further down the screen as the page goes on.
-        y = clamp(moved + screen * (0.72 - 0.2 * between(moved, 0, far)), from, to);
+        goal = clamp(moved + screen * (0.72 - 0.2 * between(moved, 0, far)), from, to);
+      root.carGoal = this.lengthAt(root.road, goal);
+      if (root.carAt == null || scenes.calm()) this.place(root, root.carGoal);
+      else {
+        this.place(root, root.carAt);
+        this.follow(root);
+      }
+    },
+    // The length of road that has been driven when the car is at this height of the page.
+    lengthAt({ table, step }, y) {
       let low = 0,
         high = table.length - 1;
       while (high - low > 1) {
@@ -1224,13 +1238,51 @@
         if (table[mid][0] <= y) low = mid;
         else high = mid;
       }
-      const a = table[Math.max(0, low - 2)],
-        b = table[Math.min(table.length - 1, high + 2)],
-        t = clamp((y - table[low][0]) / Math.max(0.01, table[high][0] - table[low][0])),
-        x = table[low][1] + (table[high][1] - table[low][1]) * t,
+      const t = clamp((y - table[low][0]) / Math.max(0.01, table[high][0] - table[low][0]));
+      return (low + t) * step;
+    },
+    // The car has weight. It drives along the road at its own pace, also where the road crosses the page,
+    // and rolls to its place after the scroll. Only when it would fall far behind does it go faster.
+    follow(root) {
+      if (root.carRolls) return;
+      root.carRolls = true;
+      let before = performance.now(),
+        speed = 0;
+      const roll = now => {
+        const seconds = Math.min(0.05, (now - before) / 1000),
+          way = root.carGoal - root.carAt,
+          screen = root.clientHeight;
+        before = now;
+        if (!root.isConnected || root.dataset.scene !== 'race' || Math.abs(way) < 0.5) {
+          root.carRolls = false;
+          return;
+        }
+        const pace = Math.max(420, screen * 0.62),
+          late = Math.max(0, Math.abs(way) / screen - 1.1),
+          top = pace * (1 + late * late * 5),
+          wish = Math.max(-top, Math.min(top, way * 2));
+        speed += (wish - speed) * (1 - Math.exp(-seconds * 6));
+        this.place(root, root.carAt + speed * seconds);
+        requestAnimationFrame(roll);
+      };
+      requestAnimationFrame(roll);
+    },
+    place(root, length) {
+      root.carAt = length;
+      const { table, step } = root.road,
+        road = root.querySelector('.road'),
+        moved = root.scrollTop,
+        origin = root.getBoundingClientRect().top,
+        at = clamp(length / step, 0, table.length - 1),
+        low = Math.min(table.length - 2, Math.floor(at)),
+        [from, to] = [table[low], table[low + 1]],
+        y = from[0] + (to[0] - from[0]) * (at - low),
+        x = from[1] + (to[1] - from[1]) * (at - low),
+        a = table[Math.max(0, low - 2)],
+        b = table[Math.min(table.length - 1, low + 3)],
         turn = (Math.atan2(b[1] - a[1], b[0] - a[0]) * -180) / Math.PI;
-      const wheels = road.querySelector('.car');
-      wheels.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) rotate(${(180 + turn).toFixed(2)}deg)`;
+      road.querySelector('.car').style.transform =
+        `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) rotate(${(180 + turn).toFixed(2)}deg)`;
       root.style.setProperty('--car', (y - moved).toFixed(1));
       for (const line of root.querySelectorAll('.scene-line'))
         line.classList.toggle('is-passed', line.getBoundingClientRect().top - origin < y - moved);
