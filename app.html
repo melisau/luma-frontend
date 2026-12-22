@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="/css/looks.css?v=steps-1" />
   <link rel="stylesheet" href="/css/editor-steps.css?v=1" />
   <link rel="stylesheet" href="/css/ceremony-opening.css?v=onetap-1" />
-  <link rel="stylesheet" href="/css/scenes.css?v=curtain-2" />
+  <link rel="stylesheet" href="/css/scenes.css?v=stamp-1" />
   <link rel="stylesheet" href="/css/ui.css?v=7" />
   <style>@media(max-width:1050px){.editor-grid{grid-template-columns:1fr}.add-guest-form{grid-template-columns:1fr 1fr}}@media(max-width:700px){.editor-heading{align-items:flex-start}.editor-heading .ghost-btn{width:38px;padding:0;font-size:0}.editor-panel{padding:18px}.cover-dropzone{height:240px}.editor-actions{position:sticky;bottom:10px;z-index:2}.add-guest-form{grid-template-columns:1fr}.guest-toolbar{align-items:stretch;flex-direction:column}.guest-search{margin:0}.guest-search input{width:100%}}</style>
   <style>@media(max-width:700px){.content-fields{grid-template-columns:1fr}.content-fields .full{grid-column:1}}</style>
@@ -137,7 +137,7 @@
         <a class="brand guest-draft-home" href="/" aria-label="Liora ana sayfaya dön"><span>Liora</span></a>
         <div class="editor-heading"><div><p class="eyebrow">DAVETİYE YÖNETİMİ</p><h1>Davetiyeni özelleştir</h1></div><div class="editor-heading-actions"><div class="guest-draft-auth-actions"><button id="guestDraftLoginBtn" type="button">Giriş yap</button><button id="guestDraftRegisterBtn" type="button">Kayıt ol</button></div><button id="editorPreviewBtn" class="ghost-btn" type="button"><i data-icon="eye"></i>Canlı önizleme</button></div></div>
         <form id="inviteEditorForm" class="editor-grid">
-          <section class="editor-panel opening-style-panel"><div class="editor-panel-head"><span>1</span><div><h2>Zarf ve açılış</h2><p>Misafirlerinizi nasıl karşılamak istersiniz? Yandaki önizleme bu bölümde açılışı gösterir.</p></div></div><label class="editor-field"><span>AÇILIŞ DENEYİMİ</span><select id="openingStyle"><option value="classic">Klasik · Davetiyeyi doğrudan göster</option><option value="envelope" selected>Mühürlü Zarf · Tek dokunuşla aç</option><option value="arch_doors">Kemerli Kapı · Kâğıt kapılar, kaydırdıkça ilerler</option><option value="satin_curtain">Saten Perde · Kaydırdıkça sahne ışıkları</option></select></label><div class="envelope-customization"><label class="editor-field"><span>ZARF RENGİ</span><input type="color" id="envelope_color" value="#25463B"></label><label class="editor-field"><span>KURDELELİ KAPAK RENGİ</span><input type="color" id="paper_color" value="#fffdf7"></label><label class="editor-field"><span>FİYONK / KURDELE RENGİ</span><input type="color" id="ribbon_color" value="#718CA2"></label><label class="editor-field"><span>MÜHÜR ÜZERİNDEKİ YAZI</span><select id="seal_motif"><option value="original">Orijinal mühür · Yazısız</option><option value="monogram">Baş harfler</option></select></label><label class="editor-field seal-color-field"><span>MÜHÜR YAZISI RENGİ</span><input type="color" id="seal_color" value="#C9AA78"></label></div><p class="opening-description">Bu ayarlar yalnızca “Mühürlü Zarf” açılışında görünür. İlk zarfı ve kurdeleli kapağı mobil önizlemeden inceleyebilirsiniz.</p></section>
+          <section class="editor-panel opening-style-panel"><div class="editor-panel-head"><span>1</span><div><h2>Zarf ve açılış</h2><p>Misafirlerinizi nasıl karşılamak istersiniz? Yandaki önizleme bu bölümde açılışı gösterir.</p></div></div><label class="editor-field"><span>AÇILIŞ DENEYİMİ</span><select id="openingStyle"><option value="classic">Klasik · Davetiyeyi doğrudan göster</option><option value="envelope" selected>Mühürlü Zarf · Tek dokunuşla aç</option><option value="arch_doors">Kemerli Kapı · Kâğıt kapılar, kaydırdıkça ilerler</option><option value="satin_curtain">Saten Perde · Kaydırdıkça sahne ışıkları</option><option value="postage_stamp">Pul · Fotoğraf pula dönüşür, kartlar üst üste gelir</option></select></label><div class="envelope-customization"><label class="editor-field"><span>ZARF RENGİ</span><input type="color" id="envelope_color" value="#25463B"></label><label class="editor-field"><span>KURDELELİ KAPAK RENGİ</span><input type="color" id="paper_color" value="#fffdf7"></label><label class="editor-field"><span>FİYONK / KURDELE RENGİ</span><input type="color" id="ribbon_color" value="#718CA2"></label><label class="editor-field"><span>MÜHÜR ÜZERİNDEKİ YAZI</span><select id="seal_motif"><option value="original">Orijinal mühür · Yazısız</option><option value="monogram">Baş harfler</option></select></label><label class="editor-field seal-color-field"><span>MÜHÜR YAZISI RENGİ</span><input type="color" id="seal_color" value="#C9AA78"></label></div><p class="opening-description">Bu ayarlar yalnızca “Mühürlü Zarf” açılışında görünür. İlk zarfı ve kurdeleli kapağı mobil önizlemeden inceleyebilirsiniz.</p></section>
           <section class="editor-panel"><div class="editor-panel-head"><span>3</span><div><h2>Tarih ve saat</h2><p>Geri sayım ve davetiye detayları otomatik güncellenir.</p></div></div><label class="editor-field"><span>ETKİNLİK TARİHİ VE SAATİ</span><input id="eventDateInput" type="datetime-local" required></label><div class="date-preview"><i data-icon="calendar"></i><div><small>SEÇİLEN TARİH</small><strong id="selectedDatePreview">Tarih seçilmedi</strong></div></div></section>
           <section class="editor-panel"><div class="editor-panel-head"><span>4</span><div><h2>Kapak görseli</h2><p>Yatay ve yüksek çözünürlüklü bir fotoğraf önerilir.</p></div></div><label id="coverDropzone" class="cover-dropzone"><input id="coverImageInput" type="file" accept="image/jpeg,image/png,image/webp" hidden><img id="coverPreview" src="/assets/images/wedding-hero.webp" alt="Seçilen kapak görseli önizlemesi"><span class="cover-overlay"><i data-icon="upload"></i><b>Görseli değiştir</b><small>JPG, PNG veya WebP · En fazla 3 MB</small></span></label><button id="resetCoverBtn" class="text-btn" type="button">Varsayılan görsele dön</button></section>
           <section class="editor-panel music-editor-panel"><div class="editor-panel-head"><span>5</span><div><h2>Arka plan müziği</h2><p>Misafirler davetiyeyi açtığında çalacak müziği seçin.</p></div></div><label id="musicDropzone" class="music-dropzone"><input id="musicFileInput" type="file" accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/ogg" hidden><i data-icon="upload"></i><div><b id="musicFileName">Müzik dosyası seç</b><small>MP3, M4A, WAV veya OGG · En fazla 15 MB</small></div></label><div id="musicAdminPreview" class="music-admin-preview hidden"><audio id="musicPreviewAudio" controls></audio><button id="removeMusicBtn" class="text-btn" type="button">Müziği kaldır</button></div></section>
@@ -271,7 +271,7 @@
   <script src="/js/vendor/ScrollTrigger.min.js"></script>
   <script src="/js/ceremony-opening.js?v=onetap-1"></script>
   <script src="/js/envelope.js?v=curtain-2"></script>
-  <script src="/js/scenes.js?v=curtain-2"></script>
+  <script src="/js/scenes.js?v=stamp-1"></script>
   <script src="/js/date-utils.js?v=1"></script>
   <script src="/js/rsvp-access.js?v=1"></script>
   <script src="/js/guest-access.js?v=1"></script>
@@ -284,7 +284,7 @@
   <script src="/js/invitation-progress.js?v=steps-1"></script>
   <script src="/js/editor-preview.js?v=steps-1"></script>
   <script src="/js/editor-steps.js?v=1"></script>
-  <script src="/js/looks.js?v=curtain-2"></script>
+  <script src="/js/looks.js?v=stamp-1"></script>
   <script src="/js/wording.js?v=1"></script>
   <script src="/js/invite-sender.js?v=1"></script>
   <script src="/js/story-image.js?v=2"></script>
@@ -294,8 +294,8 @@
   <script src="/js/app/03-guests.js?v=split-1"></script>
   <script src="/js/app/04-account.js?v=split-1"></script>
   <script src="/js/app/05-profile.js?v=split-1"></script>
-  <script src="/js/app/06-editor.js?v=curtain-2"></script>
+  <script src="/js/app/06-editor.js?v=stamp-1"></script>
   <script src="/js/app/07-invitation.js?v=onetap-2"></script>
   <script src="/js/modal-focus.js?v=1"></script>
-  <script src="/js/app-i18n.js?v=curtain-2"></script></body>
+  <script src="/js/app-i18n.js?v=stamp-1"></script></body>
 </html>

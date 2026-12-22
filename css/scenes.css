@@ -187,4 +187,73 @@
 .invitation[data-scene=curtain] .scene-reply button{opacity:clamp(0,calc(var(--p,1)*4 - 2.4),1)}
 .invitation[data-scene=curtain] .close-invite{background:#0d0305a6;border-color:#ffffff40}
 
-@media(prefers-reduced-motion:reduce){.curtain-cord,.is-open .curtain-cord{animation:none}.is-open .curtain-cord{opacity:0}.arch-doors,.arch-door,.is-open .arch-doors{transition:none;transform:none!important}.scene-opening{transition:opacity .25s}.scene-opening.is-open{opacity:0}}
+/* ---- Pul: shared by the opening and the invitation, so one takes over from the other unseen ---- */
+.scene-stamp-edge{--bite:7.5vmin;position:absolute;left:-10vmin;top:-10vmin;width:calc(100vw + 20vmin);width:round(up,calc(100vw + 20vmin),var(--bite));height:calc(100vh + 20vmin);height:round(up,calc(100vh + 20vmin),var(--bite));background:#fdfbf6;--holes:linear-gradient(#000 0 0) center/calc(100% - 9vmin) calc(100% - 9vmin) no-repeat,radial-gradient(circle,#0000 2.45vmin,#000 2.6vmin) -3.75vmin -3.75vmin/var(--bite) var(--bite);-webkit-mask:var(--holes);mask:var(--holes)}
+.scene-stamp-names{margin:0;padding:max(9vh,64px) 6vw 0;text-align:left;font:400 min(17vw,calc(150vw/var(--n,8)),15vh)/.98 'Playfair Display',Georgia,serif;letter-spacing:-.02em;color:var(--invite-hero-text,#24476B)}
+.scene-stamp-names span{display:block;font-size:min(17vw,calc(140vw/var(--letters,8)),15vh)}
+
+/* ---- Pul: the opening. An envelope lies on embossed paper, with the stamp and its postmark on it. ---- */
+.stamp-opening{--x:13vw;--y:3vh;--s:.42;--turn:3deg;--emboss:url('/assets/images/opening/embossed-paper.webp') center/cover;color:#fff;background:radial-gradient(120vmax 90vmax at 18% 0,#ffffff3d,#0000 60%),radial-gradient(120vmax 120vmax at 100% 100%,#0006,#0000 62%),var(--emboss),var(--card,#24476B);background-blend-mode:soft-light,normal,multiply,normal}
+.stamp-opening::before{content:"";position:absolute;inset:0;background:var(--emboss);mix-blend-mode:soft-light;opacity:.32}
+.mail{position:absolute;inset:0;transition:transform .95s cubic-bezier(.6,0,.75,.3),opacity .3s .6s}
+.mail-front,.mail-under{position:absolute;left:-8vw;top:27vh;width:114vw;height:66vh;border-radius:5px;transform:rotate(-4deg)}
+.mail-under{background:color-mix(in srgb,var(--card,#24476B),#e6d6b8 82%) url('/assets/images/paper/cotton-paper.webp') center/420px;background-blend-mode:multiply;transform:translate(2vw,-1.6vh) rotate(3.5deg);box-shadow:0 18px 40px -8px #0008}
+.mail-front{--line:color-mix(in srgb,var(--card,#24476B),#fff 12%);padding:12px;background:linear-gradient(160deg,#fff8,#0000 40%,#5b43201f),url('/assets/images/paper/cotton-paper.webp') center/420px,#fbf4e6;background-blend-mode:normal,multiply;box-shadow:0 1px 0 #fff inset,0 30px 60px -14px #000a,0 4px 10px #0004}
+.mail-front::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:11px;background:repeating-linear-gradient(118deg,var(--line) 0 20px,#0000 20px 34px,#b5574b 34px 54px,#0000 54px 68px);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.86}
+.mail-to{position:absolute;left:16vw;right:12vw;bottom:9vh;margin:0;padding-bottom:4px;border-bottom:1px solid #22384d40;font:400 clamp(30px,8.6vw,46px)/1.1 'Great Vibes','Cormorant Garamond',cursive;color:#22384d;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stamp-front{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;transform:translate(var(--x),var(--y)) scale(var(--s)) rotate(var(--turn));filter:drop-shadow(0 1vmin 1vmin #0005);transition:transform 1.45s cubic-bezier(.62,.02,.14,1) .2s}
+.stamp-front>img,.stamp-front>.scene-stamp-names{position:absolute;inset:0;width:100%;height:100%}
+.stamp-front>img{object-fit:cover;object-position:50% 38%}
+.mail-mark{position:absolute;left:4vw;top:49vh;width:56vw;max-width:360px;color:#1c2b3c;rotate:-11deg;mix-blend-mode:multiply;opacity:.82;pointer-events:none;transition:opacity .2s}
+.mail-mark svg{display:block;width:100%;height:auto}.mail-mark text,.scene-postmark text{font:700 15px var(--sans);fill:currentColor;stroke:none}.mark-ring{font:600 9.5px var(--sans)!important}
+@media(prefers-reduced-motion:no-preference){
+.mail,.stamp-front{animation:mail-in 1s cubic-bezier(.2,.75,.25,1) both}
+.mail-mark{animation:mark-down .3s cubic-bezier(.5,0,.8,.4) 1.05s both}
+}
+@keyframes mail-in{from{translate:0 78vh}}
+@keyframes mark-down{from{opacity:0;scale:1.7}}
+@media(hover:hover){.stamp-opening:not(.is-open) .stamp-front:hover{transform:translate(var(--x),calc(var(--y) - .6vh)) scale(calc(var(--s)*1.02)) rotate(calc(var(--turn)*.6));transition:transform .3s}}
+.stamp-front:focus-visible{outline:none}.has-keyboard .stamp-front:focus-visible~.scene-hint{outline:2px solid #fff;outline-offset:6px}
+.stamp-opening.is-open .stamp-front{transform:none}.stamp-opening.is-open .mail{transform:translateY(90vh) rotate(5deg);opacity:0}.stamp-opening.is-open .mail-mark{opacity:0!important;animation:none}
+.stamp-opening .scene-welcome{left:0;top:max(6vh,28px);width:100%;padding:0 max(8vw,calc((100vw - 1100px)/2));translate:0;text-align:left;font:400 clamp(34px,10vw,60px)/1.08 'Playfair Display',Georgia,serif;pointer-events:none}
+.stamp-opening .scene-welcome small{display:block;margin-top:10px;font:400 16px/1.4 var(--sans);opacity:.9}.stamp-opening .scene-guest{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stamp-opening .scene-hint{left:50%;right:auto;bottom:max(2.4vh,env(safe-area-inset-bottom));translate:-50% 0;padding:9px 18px;border-radius:99px;white-space:nowrap;background:color-mix(in srgb,var(--card,#24476B),#000 38%)}
+@media(min-aspect-ratio:1/1){.stamp-opening{--x:10vw;--y:0vh;--s:.36;--turn:2.5deg}.mail-front,.mail-under{left:calc(50vw - 62vh);top:23vh;width:124vh;height:64vh}.mail-to{left:9vh;right:62vh;bottom:9vh}.mail-mark{left:calc(50vw - 52vh);top:41vh;width:42vh}.stamp-opening .scene-welcome{font-size:clamp(30px,6vh,54px);top:5vh}}
+
+/* ---- Pul: the photo shrinks into the stamp on the first card, then cards pile up ---- */
+.invitation[data-scene=stamp]{--ground:var(--scene-paper,#24476B);--gold:var(--invite-heading,#24476B);--card-w:min(90vw,560px);background:url('/assets/images/opening/embossed-paper.webp') center/cover,var(--ground);background-blend-mode:multiply;overflow-x:clip}
+.invitation[data-scene=stamp] .invite-hero{display:block;height:200vh;height:200svh;min-height:0;overflow:visible;background:none;isolation:isolate;z-index:0}
+.invitation[data-scene=stamp] .invite-hero>:is(img,.scene-stamp-back,.scene-stamp-names){--to-x:21vw;--to-y:-24vh;--to-s:.3;transform:translate(calc(var(--cover,0)*var(--to-x)),calc(var(--cover,0)*var(--to-y))) scale(calc(1 - var(--cover,0)*(1 - var(--to-s)))) rotate(calc(var(--cover,0)*5deg));transform-origin:50vw 50vh}
+.invitation[data-scene=stamp] .invite-hero>img{position:sticky;top:0;z-index:3;display:block;width:100%;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;object-fit:cover;object-position:50% 38%;-webkit-mask:none;mask:none;inset:auto;top:0}
+.invitation[data-scene=stamp] .scene-stamp-back{z-index:2}.invitation[data-scene=stamp] .scene-stamp-names{z-index:4}
+.invitation[data-scene=stamp] :is(.scene-stamp-back,.scene-stamp-names){position:sticky;top:0;width:100%;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh}
+.invitation[data-scene=stamp] .hero-copy{position:sticky;inset:auto;top:13vh;z-index:1;box-sizing:border-box;width:var(--card-w);height:74vh;margin:0 auto -74vh;padding:0 clamp(24px,7vw,44px) 5vh;align-items:flex-start;justify-content:flex-end;text-align:left;border-radius:10px;background:#fdfbf6 url('/assets/images/paper/cotton-paper.webp') center/420px;background-blend-mode:multiply;box-shadow:0 24px 44px -20px #0009;opacity:1;transform:translateY(calc((1 - var(--cover,0))*10vh - var(--under,0)*4vh)) rotate(calc(var(--under,0)*-4deg))}
+.invitation[data-scene=stamp] .hero-copy>:is(p,h1){width:100%;padding:0;text-align:left;text-indent:0}
+.invitation[data-scene=stamp] .hero-copy .script{font-size:19px;margin-bottom:8px}
+.invitation[data-scene=stamp] .hero-copy h1{padding:0;font-family:'Playfair Display',Georgia,serif;font-size:clamp(38px,min(11vw,8vh),60px);line-height:1.05}
+.invitation[data-scene=stamp] .hero-copy .hero-date{margin-top:16px;padding-top:14px;border-top:1px solid #0000001f;width:100%;text-align:left}
+.scene-postmark{position:absolute;left:18px;top:9vh;width:min(46%,210px);color:var(--invite-text,#22384D);rotate:-9deg;opacity:calc(var(--cover,0)*2.4 - 1.7);pointer-events:none}
+.scene-postmark svg{display:block;width:100%;height:auto;stroke:none;fill:none;opacity:.75}
+.invitation[data-scene=stamp]>:is(.invite-section,.invite-countdown){position:sticky;top:var(--rest,7vh);box-sizing:border-box;width:var(--card-w);min-height:78vh;margin:0 auto 34vh;padding:9vh clamp(24px,7vw,44px);border-radius:10px;background-image:url('/assets/images/paper/cotton-paper.webp');background-size:420px;background-blend-mode:multiply;box-shadow:0 24px 44px -20px #0009;text-align:left;transform:translateY(calc(var(--under,0)*-3vh)) rotate(calc(var(--tilt,0deg) + var(--under,0)*-3deg))}
+.invitation[data-scene=stamp]>:is(.invite-section,.invite-countdown):nth-of-type(even){--tilt:.7deg}.invitation[data-scene=stamp]>:is(.invite-section,.invite-countdown):nth-of-type(odd){--tilt:-.5deg}
+.invitation[data-scene=stamp]>.hidden{display:none}
+.invitation[data-scene=stamp] :is(h2,.scene-line b){font-family:'Playfair Display',Georgia,serif}
+.invitation[data-scene=stamp] h2{font-size:clamp(34px,9.5vw,50px);line-height:1.08}
+.invitation[data-scene=stamp] .invite-countdown{display:grid;align-content:center;background-color:var(--invite-countdown-background,#fdfbf6)}
+.invitation[data-scene=stamp] .invite-countdown>p{font-size:16px;letter-spacing:.02em}
+.invitation[data-scene=stamp] #publicCountdown{justify-content:flex-start;flex-wrap:wrap;gap:0 22px}.invitation[data-scene=stamp] #publicCountdown span{text-align:left}
+.invitation[data-scene=stamp] .detail-grid{max-width:none;margin-top:24px}.invitation[data-scene=stamp] .detail-grid article{padding:20px 0;border-top:1px solid #0000001f;text-align:left}
+.invitation[data-scene=stamp] .detail-grid article>i{display:none}
+.invitation[data-scene=stamp] .scene-line{display:grid;grid-template-columns:86px 1fr;align-items:baseline;padding:13px 0;border-bottom:1px solid #0000001f;clip-path:inset(0 calc((1 - var(--q,1))*100%) 0 0);opacity:1;transform:none}
+.invitation[data-scene=stamp] .scene-line b{font-size:21px}
+.invitation[data-scene=stamp] .scene-reply{display:grid;align-content:center;justify-items:start}.invitation[data-scene=stamp] .scene-reply h2{margin-top:0}
+.invitation[data-scene=stamp] .memory-actions{justify-content:flex-start}
+.invitation[data-scene=stamp] .memory-section>div:first-child>p:nth-of-type(2){margin-inline:0}
+.invitation[data-scene=stamp] .memory-collage{--b:16px;width:min(230px,70%);padding:12px;rotate:3deg;background:#fdfbf6;--holes:linear-gradient(#000 0 0) center/calc(100% - 10px) calc(100% - 10px) no-repeat,radial-gradient(circle,#0000 4px,#000 4.6px) -8px -8px/16px 16px;filter:drop-shadow(0 8px 10px #0004)}
+.invitation[data-scene=stamp] .memory-collage::before{content:"";position:absolute;inset:-6px;background:#fff;-webkit-mask:var(--holes);mask:var(--holes)}
+.invitation[data-scene=stamp] .memory-collage>img{position:relative;inset:auto;width:100%;height:100%;border-radius:0}
+.invitation[data-scene=stamp] .invite-footer{position:relative;margin-top:-10vh;background:var(--ground);color:#fff;text-align:center}.invitation[data-scene=stamp] .invite-footer :is(p,small,a,span,nav){color:#fff}
+.invitation[data-scene=stamp] .close-invite{z-index:120;color:#22384d;background:#fdfbf6e6;border-color:#0002}
+@media(min-aspect-ratio:1/1){.invitation[data-scene=stamp] .invite-hero>:is(img,.scene-stamp-back,.scene-stamp-names){--to-x:160px;--to-y:-22vh;--to-s:.15}.scene-stamp-names{padding-left:max(6vw,calc((100vw - 1200px)/2))}}
+
+@media(prefers-reduced-motion:reduce){.stamp-front{transition:none!important}.curtain-cord,.is-open .curtain-cord{animation:none}.is-open .curtain-cord{opacity:0}.arch-doors,.arch-door,.is-open .arch-doors{transition:none;transform:none!important}.scene-opening{transition:opacity .25s}.scene-opening.is-open{opacity:0}}

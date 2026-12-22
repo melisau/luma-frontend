@@ -28,7 +28,7 @@ test('every scrolling theme can be chosen in the editor and explains its setting
 test('Turkish and English guests get the same set of texts', () => {
   const keys = labels =>
     Object.entries(labels).flatMap(([key, value]) =>
-      typeof value === 'string' ? key : Object.keys(value).map(part => `${key}.${part}`),
+      typeof value !== 'object' ? key : Object.keys(value).map(part => `${key}.${part}`),
     );
   assert.deepEqual(keys(scenes.labels.tr), keys(scenes.labels.en));
   for (const scene of Object.values(scenes.STYLES)) {
@@ -98,7 +98,7 @@ test('opening settings follow the theme in the preview', () => {
 test('looks made for a scrolling theme set that theme', () => {
   const { LumaLooks: looks, LumaScenes } = load(['js/scenes.js', 'js/looks.js']);
   const doors = looks.LOOKS.filter(look => look.opening);
-  assert.ok(doors.length >= 6);
+  assert.ok(doors.length >= 9);
   for (const look of doors) {
     assert.ok(LumaScenes.has(look.opening), look.id);
     assert.equal(look.backdrop, undefined, look.id);
@@ -129,4 +129,42 @@ test('one set of curtain pictures serves every colour', () => {
   assert.deepEqual([...scenes.cloth.tint('#000000')], [4, 4, 4]);
   assert.ok(scenes.cloth.tint('#FFFFFF').every(value => value === 255));
   assert.deepEqual([...scenes.cloth.tint('red')], [...scenes.cloth.tint('#741026')]);
+});
+
+test('the stamp breaks two names over two lines and keeps any other title whole', () => {
+  const lines = [];
+  const doc = {
+    getElementById: () => null,
+    createElement: () => {
+      const line = { style: { setProperty: (name, value) => (line.letters = value) } };
+      lines.push(line);
+      return line;
+    },
+  };
+  const { LumaScenes: live } = load(['js/scenes.js'], { document: doc });
+  const texts = name => [...live.stampNames(name)].map(line => line.textContent);
+  assert.deepEqual(texts('Elif & Deniz'), ['Elif', '& Deniz']);
+  assert.deepEqual(texts('Ayşe ve Mehmet'), ['Ayşe', '& Mehmet']);
+  assert.deepEqual(texts("Ela'nın Doğum Günü"), ["Ela'nın Doğum Günü"]);
+  assert.equal(lines[0].letters, 7);
+});
+
+test('a card taller than the screen rests where its end can be read', () => {
+  const card = (top, height) => {
+    const styles = {};
+    return {
+      styles,
+      offsetHeight: height,
+      getBoundingClientRect: () => ({ top }),
+      querySelectorAll: () => [],
+      style: { setProperty: (name, value) => (styles[name] = value) },
+    };
+  };
+  const cards = [card(56, 600), card(400, 1200), card(2000, 600), card(0, 0)];
+  scenes.driveStamp({ querySelectorAll: () => cards, querySelector: () => null }, 800, 0);
+  assert.equal(cards[0].styles['--rest'], '56.00000000000001px');
+  assert.equal(cards[1].styles['--rest'], '-440px');
+  assert.equal(cards[0].styles['--under'], '0.5000');
+  assert.equal(cards[1].styles['--under'], '0.0000');
+  assert.deepEqual(cards[3].styles, {}, 'hidden cards are skipped');
 });

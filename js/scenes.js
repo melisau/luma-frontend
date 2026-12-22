@@ -3,7 +3,7 @@
    to 1); css/scenes.css decides what they move. */
 window.LumaScenes = {
   // opening_style value -> name used by the styles.
-  STYLES: { arch_doors: 'arch', satin_curtain: 'curtain' },
+  STYLES: { arch_doors: 'arch', satin_curtain: 'curtain', postage_stamp: 'stamp' },
   // What the opening settings mean for each theme. Fields that are not listed are hidden.
   EDITOR: {
     arch_doors: {
@@ -15,6 +15,11 @@ window.LumaScenes = {
       fields: ['paper_color'],
       paper: 'PERDE RENGİ',
       note: 'Misafir ipe dokunur, perde açılır ve kenarlarda toplu kalır; kaydırdıkça sahne ışıkları döner, bilgiler tek tek sahneye gelir. Koyu davetiye renkleriyle güzel durur.',
+    },
+    postage_stamp: {
+      fields: ['paper_color'],
+      paper: 'ZEMİN RENGİ',
+      note: 'Misafir pula dokunur, pul tam ekran fotoğrafa büyür; kaydırdıkça karta geri yapışır ve yeni kartlar üst üste gelir. Kapak fotoğrafınız pulun üzerinde görünür.',
     },
   },
   labels: {
@@ -34,6 +39,13 @@ window.LumaScenes = {
         open: 'Perdeyi aç ve davetiyeyi görüntüle',
         hint: 'Perdeyi açmak için ipe dokunun',
       },
+      stamp: {
+        welcome: 'Size bir kart var',
+        to: 'Sevdiklerimize',
+        sender: name => `${name} gönderdi`,
+        open: 'Kartı aç ve davetiyeyi görüntüle',
+        hint: 'Açmak için pula dokunun',
+      },
     },
     en: {
       dialog: 'Open the invitation',
@@ -51,10 +63,17 @@ window.LumaScenes = {
         open: 'Open the curtain and view the invitation',
         hint: 'Tap the cord to open the curtain',
       },
+      stamp: {
+        welcome: 'You have a card',
+        to: 'To our loved ones',
+        sender: name => `From ${name}`,
+        open: 'Open the card and view the invitation',
+        hint: 'Tap the stamp to open',
+      },
     },
   },
   // How long each opening plays before the invitation takes over.
-  OPENING_MS: { arch: 2300, curtain: 2950 },
+  OPENING_MS: { arch: 2300, curtain: 2950, stamp: 1750 },
 
   has(style) {
     return Object.hasOwn(this.STYLES, style || '');
@@ -104,6 +123,7 @@ window.LumaScenes = {
     const l = this.text(data.language);
     if (root.dataset.scene === 'arch') this.decorateArch(root);
     if (root.dataset.scene === 'curtain') this.decorateCurtain(root, appearance);
+    if (root.dataset.scene === 'stamp') this.decorateStamp(root, data);
 
     const reply = this.part(
       'scene-reply invite-section',
@@ -156,6 +176,72 @@ window.LumaScenes = {
         return span;
       }),
     );
+  },
+  // The cover photo is the picture on the stamp: it only gets a perforated edge and the names.
+  decorateStamp(root, data) {
+    const hero = root.querySelector('#inviteHero');
+    if (!hero) return;
+    const names = this.part('scene-stamp-names', '', 'p');
+    names.replaceChildren(...this.stampNames(data.names));
+    const mark = this.part('scene-postmark', this.postmark(data.names));
+    root.querySelector('.hero-copy')?.append(mark);
+    hero.append(this.part('scene-stamp-back', '<i class="scene-stamp-edge"></i>'), names);
+  },
+  // A worn ink postmark: the names run around it, the date sits in the middle.
+  postmark(name = '') {
+    const [day, month, year] = (document.getElementById('heroDate')?.textContent || '')
+      .split(/[^\d]+/)
+      .filter(Boolean);
+    const id = `mark${(this.marks = (this.marks || 0) + 1)}`;
+    const holder = document.createElement('div');
+    holder.innerHTML = `<svg viewBox="0 0 250 112"><defs><path id="${id}" d="M56 56m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/><filter id="${id}w" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 5.9"/><feComposite in="SourceGraphic" operator="in"/></filter></defs><g filter="url(#${id}w)"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="56" cy="56" r="50"/><circle cx="56" cy="56" r="28" stroke-width="1.6"/><path d="M112 28q14-10 28 0t28 0 28 0 28 0 28 0M114 45q14-10 28 0t28 0 28 0 28 0 28 0M114 62q14-10 28 0t28 0 28 0 28 0 28 0M112 79q14-10 28 0t28 0 28 0 28 0 28 0"/></g><text class="mark-ring"><textPath href="#${id}" textLength="218"></textPath></text><text x="56" y="54" text-anchor="middle"></text><text x="56" y="69" text-anchor="middle"></text></g></svg>`;
+    const [, first, second] = holder.querySelectorAll('text');
+    holder.querySelector('textPath').textContent = name
+      ? `${name.toLocaleUpperCase('tr')} · ${name.toLocaleUpperCase('tr')} · `
+      : '';
+    first.textContent = day && month ? `${day}.${month}` : '';
+    second.textContent = year || '';
+    return holder.innerHTML;
+  },
+  stampNames(name = '') {
+    const parts = name.split(/\s+(?:&|ve|and)\s+/i);
+    const texts = parts.length === 2 ? [parts[0], `& ${parts[1]}`] : [name];
+    return texts.map(text => {
+      const line = document.createElement('span');
+      line.textContent = text;
+      line.style.setProperty('--letters', Math.max(4, ...texts.map(item => item.length)));
+      return line;
+    });
+  },
+  // Cards of the invitation, in reading order; each one slides over the one before it.
+  cards(root) {
+    return [
+      ...root.querySelectorAll(':scope > .invite-section, :scope > .invite-countdown'),
+    ].filter(card => card.offsetHeight);
+  },
+  driveStamp(root, screen, origin) {
+    const cards = this.cards(root);
+    const sizes = cards.map(card => ({
+      top: card.getBoundingClientRect().top - origin,
+      height: card.offsetHeight,
+      parts: card.querySelectorAll('[data-reveal]'),
+    }));
+    const arrived = sizes.map(({ top, height }) => {
+      const rest = Math.min(screen * 0.07, screen * 0.95 - height);
+      return Math.min(1, Math.max(0, (screen - top) / (screen - Math.max(0, rest))));
+    });
+    cards.forEach((card, index) => {
+      const { height, parts } = sizes[index];
+      // A card taller than the screen is read to its end before the next one covers it.
+      card.style.setProperty('--rest', `${Math.min(screen * 0.07, screen * 0.95 - height)}px`);
+      card.style.setProperty('--under', (arrived[index + 1] || 0).toFixed(4));
+      parts.forEach((part, order) => {
+        const start = 0.35 + (order / Math.max(1, parts.length)) * 0.35;
+        const shown = Math.min(1, Math.max(0, (arrived[index] - start) / 0.3));
+        part.style.setProperty('--q', shown.toFixed(4));
+      });
+    });
+    root.querySelector('.hero-copy')?.style.setProperty('--under', (arrived[0] || 0).toFixed(4));
   },
   decorateArch(root) {
     root.append(this.part('scene-frame'));
@@ -255,10 +341,15 @@ window.LumaScenes = {
     if (this.calm()) {
       root.querySelectorAll(this.TIMED).forEach(el => el.style.setProperty('--p', 1));
       root.querySelectorAll('[data-reveal]').forEach(el => el.style.setProperty('--q', 1));
+      if (root.dataset.scene === 'stamp') root.style.setProperty('--cover', 1);
       return;
     }
     const origin = root.getBoundingClientRect().top;
     root.style.setProperty('--cover', Math.min(1, Math.max(0, root.scrollTop / screen)).toFixed(4));
+    if (root.dataset.scene === 'stamp') {
+      this.driveStamp(root, screen, origin);
+      return;
+    }
     // Read every position first, then write, so scrolling never forces layout twice.
     const measure = (selector, name) =>
       [...root.querySelectorAll(selector)].map(el => {
@@ -372,6 +463,8 @@ window.LumaScenes = {
     arch: '<div class="arch-doors"><div class="arch-door arch-door-left"><i></i></div><div class="arch-door arch-door-right"><i></i></div><button type="button" class="wax-seal arch-seal scene-open"><span></span></button></div>',
     curtain:
       '<canvas class="scene-cloth" aria-hidden="true"></canvas><p class="curtain-names"></p><button type="button" class="curtain-cord scene-open"><img src="/assets/images/opening/rope.webp" width="192" height="1200" alt=""></button>',
+    stamp:
+      '<div class="mail" aria-hidden="true"><i class="mail-under"></i><div class="mail-front"><p class="mail-to"></p></div></div><button type="button" class="stamp-front scene-open"><span class="scene-stamp-edge"></span><img alt=""><span class="scene-stamp-names"></span></button><div class="mail-mark" aria-hidden="true"></div>',
   },
   buildOpening({ name = '', appearance = {}, guestName, lang } = {}) {
     const l = this.text(lang),
@@ -395,6 +488,21 @@ window.LumaScenes = {
       guest.hidden = false;
     }
     if (scene === 'curtain') this.curtainFront(layer, name, appearance);
+    if (scene === 'stamp') {
+      // The names on the stamp have the same color as on the photo it grows into.
+      const ink = document
+        .getElementById('invitation')
+        ?.style.getPropertyValue('--invite-hero-text');
+      if (ink) layer.style.setProperty('--invite-hero-text', ink);
+      const sender = document.createElement('small');
+      sender.textContent = name ? l.stamp.sender(name) : '';
+      layer.querySelector('.scene-text').append(sender);
+      layer.querySelector('.mail-to').textContent = greeting || l.stamp.to;
+      layer.querySelector('.mail-mark').innerHTML = this.postmark(name);
+      layer.querySelector('.stamp-front img').src =
+        document.getElementById('inviteCoverImage')?.src || '/assets/images/wedding-hero.webp';
+      layer.querySelector('.scene-stamp-names').replaceChildren(...this.stampNames(name));
+    }
     return layer;
   },
   curtainFront(layer, name, appearance) {
