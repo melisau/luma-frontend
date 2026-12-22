@@ -10,6 +10,11 @@ test('known texts are translated and their surrounding spaces kept',()=>{
  assert.equal(i18n.translate('Değişiklikleri Kaydet'),'Save Changes');
 });
 
+test('editor texts without Turkish letters are translated too',()=>{
+ for(const text of ['Temel bilgiler','Davetiye renkleri','Sade Beyaz','Kurumsal etkinlik','Kapak','Etkinlik yok'])assert.ok(i18n.translate(text),text);
+ assert.equal(i18n.translate('12 KB uygulama verisi'),'12 KB of app data');
+});
+
 test('unknown texts, such as names the user typed, stay as they are',()=>{
  assert.equal(i18n.translate('Ayşe & Mehmet'),null);
  assert.equal(i18n.translate('   '),null);
