@@ -252,18 +252,18 @@ test('the sample photo of a couple never shows on a corporate invitation', () =>
 
 test('a corporate event is offered the badge first', () => {
   const { LumaLooks: looks } = load(['js/looks.js']);
-  const first = looks.ordered('corporate').slice(0, 3);
+  const first = looks.forType('corporate').slice(0, 3);
   assert.ok(first.every(look => look.opening === 'event_badge'));
-  assert.ok(!looks.ordered('wedding').some(look => look.opening === 'event_badge' && look.recommended));
+  assert.ok(!looks.forType('wedding').some(look => look.opening === 'event_badge'));
 });
 
 test('a birthday is offered its own six themes first', () => {
   const { LumaLooks: looks } = load(['js/looks.js']);
-  const first = looks.ordered('birthday').slice(0, 11).map(look => look.opening);
+  const first = looks.forType('birthday').slice(0, 11).map(look => look.opening);
   assert.deepEqual([...new Set(first)].sort(), [
     'birthday_cake', 'fireworks', 'forest_party', 'gold_balloons', 'princess_castle', 'race_track',
   ]);
-  assert.ok(!looks.ordered('wedding').some(look => look.recommended && look.opening === 'birthday_cake'));
+  assert.ok(!looks.forType('wedding').some(look => look.opening === 'birthday_cake'));
 });
 
 test('the age is read from the name of the party, not from a date or an hour', () => {

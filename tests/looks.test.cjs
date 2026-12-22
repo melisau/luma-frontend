@@ -17,14 +17,34 @@ test('every look sets a full, valid palette, envelope and a known font',()=>{
   for(const type of look.types)assert.ok(Object.hasOwn(looks.EVENT_TYPES,type),`${look.id}:${type}`);
  }
 });
-test('every event type has at least one recommended look, shown first',()=>{
+test('every event type lists only the looks made for it, and enough of them',()=>{
  for(const type of Object.keys(looks.EVENT_TYPES)){
-  const ordered=looks.ordered(type);
-  assert.equal(ordered.length,looks.LOOKS.length);
-  assert.ok(ordered[0].recommended,type);
-  const firstOther=ordered.findIndex(look=>!look.recommended);
-  if(firstOther>=0)assert.ok(ordered.slice(firstOther).every(look=>!look.recommended),type);
+  const listed=looks.forType(type);
+  assert.ok(listed.length>=5,`${type}: ${listed.length}`);
+  assert.ok(listed.every(look=>look.fits&&look.types.includes(type)),type);
  }
+});
+test('birthday and company looks stay out of every other kind of event',()=>{
+ for(const type of Object.keys(looks.EVENT_TYPES)){
+  for(const look of looks.forType(type))assert.ok(!look.opening||looks.suits(look.opening,type),`${type}:${look.id}`);
+  assert.equal(looks.forType(type).some(look=>look.id==='kurumsal'),type==='corporate',type);
+ }
+ assert.ok(looks.suits('arch_doors','birthday')&&looks.suits('envelope','corporate'));
+ assert.ok(!looks.suits('event_badge','birthday')&&!looks.suits('race_track','corporate'));
+});
+test('company events and birthdays see pictures without a couple on them',()=>{
+ const folder=path.join(__dirname,'../assets/images/looks');
+ for(const type of Object.keys(looks.EVENT_TYPES))for(const look of looks.forType(type)){
+  const picture=looks.pictureOf(look,type);
+  assert.ok(fs.existsSync(path.join(folder,`${picture}.webp`)),picture);
+  if(look.types.length>1)assert.equal(picture,['corporate','birthday'].includes(type)?`${look.id}-${type}`:look.id);
+ }
+});
+test('a look chosen earlier stays visible, last, after the event type changes',()=>{
+ const listed=looks.forType('corporate','yaris-kirmizi');
+ assert.equal(listed.at(-1).id,'yaris-kirmizi');assert.equal(listed.at(-1).fits,false);
+ assert.equal(listed.filter(look=>!look.fits).length,1);
+ assert.deepEqual(looks.forType('corporate','kart-kobalt').map(look=>look.id),looks.forType('corporate').map(look=>look.id));
 });
 test('event types and fonts match what the server accepts',t=>{
  // Only when the backend checkout sits next to this one (local work); CI checks out one repo.

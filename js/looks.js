@@ -61,13 +61,13 @@ window.LumaLooks = {
     { id: 'altin-sampanya', name: 'Altın Balon · Şampanya', note: 'Şampanya rengi kutu, altın ve inci balonlar', types: ['birthday'], font: 'modern', opening: 'gold_balloons',
       envelope: { envelope_color: '#25463B', paper_color: '#EADCC8', ribbon_color: '#718CA2' },
       palette: { background: '#FAF4EA', text: '#3F3326', heading: '#80591C', hero_text: '#FFFFFF', details_background: '#F2E7D5', memory_background: '#FAF4EA', memory_text: '#3F3326', badge_background: '#80591C', badge_text: '#FFFFFF', button_background: '#80591C', button_text: '#FFFFFF', countdown_background: '#F2E7D5', countdown_text: '#5E4114' } },
-    { id: 'perde-gece', name: 'Saten Perde · Gece', note: 'Gece mavisi saten, gala ve kurumsal davetler için', types: ['corporate', 'wedding', 'birthday', 'other'], font: 'classic', opening: 'satin_curtain',
+    { id: 'perde-gece', name: 'Saten Perde · Gece', note: 'Gece mavisi saten, gala ve kurumsal davetler için', types: ['corporate', 'wedding', 'birthday', 'henna', 'circumcision', 'other'], font: 'classic', opening: 'satin_curtain',
       envelope: { envelope_color: '#25463B', paper_color: '#1E3058', ribbon_color: '#718CA2' },
       palette: { background: '#080E20', text: '#EEF0F6', heading: '#EBD3A0', hero_text: '#FFFFFF', details_background: '#080E20', memory_background: '#080E20', memory_text: '#EEF0F6', badge_background: '#3B5384', badge_text: '#FFFFFF', button_background: '#EBD3A0', button_text: '#10182C', countdown_background: '#080E20', countdown_text: '#EEF0F6' } },
     { id: 'perde-orman', name: 'Saten Perde · Orman', note: 'Koyu yeşil saten ve altın', types: ['nikah', 'engagement', 'other'], font: 'classic', opening: 'satin_curtain',
       envelope: { envelope_color: '#25463B', paper_color: '#1D4838', ribbon_color: '#718CA2' },
       palette: { background: '#07140D', text: '#F0F1E6', heading: '#E6D09A', hero_text: '#FFFFFF', details_background: '#07140D', memory_background: '#07140D', memory_text: '#F0F1E6', badge_background: '#2F6B4E', badge_text: '#FFFFFF', button_background: '#E6D09A', button_text: '#12241A', countdown_background: '#07140D', countdown_text: '#F0F1E6' } },
-    { id: 'pul-deniz', name: 'Pul · Deniz', note: 'Fotoğraflı pul ve kartpostal; sahil ve şehir dışı davetler', types: ['wedding', 'nikah', 'birthday', 'engagement'], font: 'modern', opening: 'postage_stamp',
+    { id: 'pul-deniz', name: 'Pul · Deniz', note: 'Fotoğraflı pul ve kartpostal; sahil ve şehir dışı davetler', types: ['wedding', 'nikah', 'birthday', 'engagement', 'circumcision'], font: 'modern', opening: 'postage_stamp',
       envelope: { envelope_color: '#25463B', paper_color: '#24476B', ribbon_color: '#718CA2' },
       palette: { background: '#FDFBF6', text: '#22384D', heading: '#24476B', hero_text: '#24476B', details_background: '#F2F5F6', memory_background: '#FDFBF6', memory_text: '#22384D', badge_background: '#8F4D4C', badge_text: '#FFFFFF', button_background: '#24476B', button_text: '#FFFFFF', countdown_background: '#EEF3F6', countdown_text: '#22384D' } },
     { id: 'pul-zeytin', name: 'Pul · Zeytin', note: 'Zeytin yeşili zeminde kartpostal; bağ ve bahçe davetleri', types: ['wedding', 'engagement', 'other'], font: 'modern', opening: 'postage_stamp',
@@ -79,7 +79,7 @@ window.LumaLooks = {
     { id: 'orman', name: 'Orman Yeşili', note: 'Koyu yeşil zarf, krem davetiye', types: ['wedding', 'engagement', 'nikah'], font: 'classic',
       envelope: { envelope_color: '#25463B', paper_color: '#FFFDF7', ribbon_color: '#718CA2' },
       palette: { background: '#F8F5EF', text: '#242B27', heading: '#25463B', hero_text: '#FFFFFF', details_background: '#EDF0E7', memory_background: '#F8F5EF', memory_text: '#242B27', badge_background: '#925551', badge_text: '#FFFFFF', button_background: '#25463B', button_text: '#FFFFFF', countdown_background: '#25463B', countdown_text: '#FFFFFF' } },
-    { id: 'gece-altin', name: 'Gece & Altın', note: 'Siyah zemin, altın vurgular; akşam davetleri için', types: ['wedding', 'engagement', 'corporate'], font: 'modern',
+    { id: 'gece-altin', name: 'Gece & Altın', note: 'Siyah zemin, altın vurgular; akşam davetleri için', types: ['wedding', 'engagement', 'corporate', 'henna'], font: 'modern',
       backdrop: { background: '#0E0E0E', text: '#D4AF6A' },
       envelope: { envelope_color: '#161616', paper_color: '#F4ECDD', ribbon_color: '#C9A55A' },
       palette: { background: '#121212', text: '#EDE6D6', heading: '#D4AF6A', hero_text: '#FFFFFF', details_background: '#1C1C1C', memory_background: '#121212', memory_text: '#EDE6D6', badge_background: '#C9A55A', badge_text: '#121212', button_background: '#C9A55A', button_text: '#121212', countdown_background: '#0B0B0B', countdown_text: '#D4AF6A' } },
@@ -103,7 +103,7 @@ window.LumaLooks = {
       backdrop: { background: '#FFF3E6', text: '#A8406A' },
       envelope: { envelope_color: '#A8D5E2', paper_color: '#FFFDF5', ribbon_color: '#F4B6C2' },
       palette: { background: '#FFFDF5', text: '#3D4A5C', heading: '#D96C8E', hero_text: '#FFFFFF', details_background: '#EAF6F9', memory_background: '#FFFDF5', memory_text: '#3D4A5C', badge_background: '#F4B6C2', badge_text: '#3D4A5C', button_background: '#D96C8E', button_text: '#FFFFFF', countdown_background: '#5BA9BE', countdown_text: '#FFFFFF' } },
-    { id: 'kurumsal', name: 'Kurumsal Lacivert', note: 'Lacivert ve sade altın; lansman, gala, toplantı', types: ['corporate', 'other'], font: 'modern',
+    { id: 'kurumsal', name: 'Kurumsal Lacivert', note: 'Lacivert ve sade altın; lansman, gala, toplantı', types: ['corporate'], font: 'modern',
       backdrop: { background: '#131B2E', text: '#D9C08E' },
       envelope: { envelope_color: '#1F2A44', paper_color: '#F7F7F5', ribbon_color: '#B9975B' },
       palette: { background: '#FFFFFF', text: '#1F2A44', heading: '#1F2A44', hero_text: '#FFFFFF', details_background: '#F1F3F7', memory_background: '#FFFFFF', memory_text: '#1F2A44', badge_background: '#B9975B', badge_text: '#FFFFFF', button_background: '#1F2A44', button_text: '#FFFFFF', countdown_background: '#1F2A44', countdown_text: '#FFFFFF' } },
@@ -113,18 +113,26 @@ window.LumaLooks = {
       palette: { background: '#FFFFFF', text: '#181818', heading: '#181818', hero_text: '#FFFFFF', details_background: '#F4F4F2', memory_background: '#FFFFFF', memory_text: '#181818', badge_background: '#151515', badge_text: '#FFFFFF', button_background: '#151515', button_text: '#FFFFFF', countdown_background: '#151515', countdown_text: '#FFFFFF' } }
   ],
 
-  // Looks made for this event type first, the rest after (order kept within each group).
-  ordered(eventType) {
-    const fits = look => look.types.includes(eventType);
-    return [...this.LOOKS.filter(fits), ...this.LOOKS.filter(look => !fits(look))].map(look => ({ ...look, recommended: fits(look) }));
+  // Openings made for one kind of event; every other opening suits all of them.
+  ONLY_FOR: {
+    event_badge: 'corporate', birthday_cake: 'birthday', fireworks: 'birthday', princess_castle: 'birthday',
+    race_track: 'birthday', forest_party: 'birthday', gold_balloons: 'birthday'
   },
+  // The looks made for this event type, and nothing else. A look already chosen stays in the list,
+  // at its end, so the owner still sees what the invitation wears after changing the event type.
+  forType(eventType, current = '') {
+    const fits = look => look.types.includes(eventType), chosen = this.find(current);
+    const looks = this.LOOKS.filter(fits).map(look => ({ ...look, fits: true }));
+    return chosen && !fits(chosen) ? [...looks, { ...chosen, fits: false }] : looks;
+  },
+  suits(opening, eventType) { return !this.ONLY_FOR[opening] || this.ONLY_FOR[opening] === eventType; },
   find(id) { return this.LOOKS.find(look => look.id === id) || null; },
 
   init() {
     const panel = document.createElement('section');
     panel.className = 'editor-panel looks-panel';
     const typeOptions = Object.entries(this.EVENT_TYPES).map(([value, label]) => `<option value="${value}">${label}</option>`).join('');
-    panel.innerHTML = `<div class="editor-panel-head"><span>✧</span><div><h2>Hazır görünümler</h2><p>Ne kutladığınızı seçin; size uygun görünümler öne gelir. Bir görünüm zarfı, davetiye renklerini ve yazı tipini birlikte ayarlar, sonra her birini ayrıca değiştirebilirsiniz.</p></div></div>
+    panel.innerHTML = `<div class="editor-panel-head"><span>✧</span><div><h2>Hazır görünümler</h2><p>Ne kutladığınızı seçin; yalnızca ona uygun görünümler listelenir. Bir görünüm zarfı, davetiye renklerini ve yazı tipini birlikte ayarlar, sonra her birini ayrıca değiştirebilirsiniz.</p></div></div>
       <label class="editor-field"><span>NE KUTLUYORSUNUZ?</span><select id="eventTypeSelect" data-presentation="event_type">${typeOptions}</select></label>
       <input type="hidden" data-presentation="look" id="lookInput">
       <div id="lookGrid" class="look-grid" role="list"></div>
@@ -140,18 +148,33 @@ window.LumaLooks = {
     this.render();
   },
 
-  // A picture of the opening this look sets up (assets/images/looks, one per look).
-  swatch(look) {
-    return `<span class="look-swatch" style="background:${look.backdrop?.background || look.envelope.paper_color}"><img src="/assets/images/looks/${look.id}.webp" width="288" height="380" alt="" loading="lazy" decoding="async"></span>`;
+  // A picture of the opening this look sets up (assets/images/looks, one per look). A look that also suits
+  // couples has a second picture for company events and birthdays, without two people's names on it.
+  pictureOf(look, eventType) {
+    const own = look.types.length > 1 && look.types.includes(eventType) && ['corporate', 'birthday'].includes(eventType);
+    return own ? `${look.id}-${eventType}` : look.id;
+  },
+  swatch(look, eventType) {
+    return `<span class="look-swatch" style="background:${look.backdrop?.background || look.envelope.paper_color}"><img src="/assets/images/looks/${this.pictureOf(look, eventType)}.webp" width="288" height="380" alt="" loading="lazy" decoding="async"></span>`;
+  },
+
+  // The opening menu offers what suits the event type, plus the opening the invitation already has.
+  setOpening(value) {
+    const select = document.getElementById('openingStyle'); if (!select) return;
+    this.openings ||= [...select.options].map(option => [option.value, option.textContent]);
+    const type = document.getElementById('eventTypeSelect')?.value || 'wedding';
+    select.replaceChildren(...this.openings.filter(([opening]) => opening === value || this.suits(opening, type)).map(([opening, label]) => new Option(label, opening)));
+    select.value = value;
   },
 
   render() {
+    this.setOpening(document.getElementById('openingStyle')?.value);
     const grid = document.getElementById('lookGrid'); if (!grid) return;
     const type = document.getElementById('eventTypeSelect').value || 'wedding';
     const name = document.getElementById('contentCoupleNames');
     if (name) name.placeholder = type === 'corporate' ? 'Örn. Yıl Sonu Buluşması 2027' : 'Örn. Ela\'nın Doğum Günü';
     const current = document.getElementById('lookInput').value;
-    grid.innerHTML = this.ordered(type).map(look => `<button type="button" class="look-option${look.id === current ? ' selected' : ''}" data-look="${look.id}" role="listitem" aria-pressed="${look.id === current}">${this.swatch(look)}<span class="look-body">${look.recommended ? '<span class="look-badge">Önerilen</span>' : ''}<strong>${look.name}</strong><small>${look.note}</small></span><span class="look-check" aria-hidden="true"></span></button>`).join('');
+    grid.innerHTML = this.forType(type, current).map(look => `<button type="button" class="look-option${look.id === current ? ' selected' : ''}" data-look="${look.id}" role="listitem" aria-pressed="${look.id === current}">${this.swatch(look, type)}<span class="look-body">${look.fits ? '' : '<span class="look-badge">Şu anki görünümünüz</span>'}<strong>${look.name}</strong><small>${look.note}</small></span><span class="look-check" aria-hidden="true"></span></button>`).join('');
     const stickers = document.querySelector('.look-stickers-field');
     if (stickers) stickers.hidden = !window.LumaLookStickers?.has(current);
     grid.querySelectorAll('[data-look]').forEach(button => button.onclick = () => this.apply(button.dataset.look));
@@ -161,8 +184,8 @@ window.LumaLooks = {
     const look = this.find(id); if (!look) return;
     // Looks made for a scrolling theme bring their opening; the others leave such a theme for the envelope.
     const opening = document.getElementById('openingStyle');
-    if (opening && look.opening) opening.value = look.opening;
-    else if (opening && window.LumaScenes?.has(opening.value)) opening.value = 'envelope';
+    if (opening && look.opening) this.setOpening(look.opening);
+    else if (opening && window.LumaScenes?.has(opening.value)) this.setOpening('envelope');
     LumaEnvelope.fillEditor({ ...LumaEnvelope.readEditor(), ...look.envelope });
     LumaPresentation.preview?.();
     const theme = document.getElementById('contentTheme')?.value || 'romantic';
