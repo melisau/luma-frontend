@@ -561,12 +561,27 @@ const SAMPLE_INVITATION = {
   guestNote: 'Kıyafet: yazlık şıklık. Akşam serin olabilir, ince bir şal iyi gelir.',
   schedule: '19:00 Karşılama\n20:00 Nikâh\n21:00 Akşam yemeği ve dans',
 };
+// A corporate sample speaks of an event, not of two people.
+const SAMPLE_EVENT = {
+  names: 'Yarının Şirketleri Zirvesi',
+  tagline: 'Sizi aramızda görmekten memnuniyet duyarız',
+  storyTitle: 'Bir gün, on iki konuşmacı',
+  storyText:
+    'Sektörün karar vericilerini aynı salonda buluşturuyoruz. Yapay zekâdan sürdürülebilir üretime, önümüzdeki on yılı belirleyecek konuları birlikte konuşacağız.',
+  signature: '',
+  venue: 'Haliç Kongre Merkezi',
+  location: 'İstanbul',
+  guestNote: 'Kayıt 08.30’da başlar. Girişte adınızı söylemeniz yeterli.',
+  schedule:
+    '08:30 Kayıt ve kahve\n09:30 Açılış konuşması\n11:00 Paneller\n13:00 Öğle yemeği\n17:30 Kokteyl',
+};
 const SAMPLE_LOOKS = {
   1: 'orman',
   zarf: 'orman',
   kapi: 'kapi-fildisi',
   perde: 'perde-bordo',
   pul: 'pul-deniz',
+  kurumsal: 'kart-kobalt',
 };
 function sampleLook() {
   const name = new URLSearchParams(location.search).get('ornek') || '';
@@ -582,7 +597,9 @@ function openSampleInvitation() {
     field.value = value;
     field.dispatchEvent(new Event('input', { bubbles: true }));
   };
-  const sample = SAMPLE_INVITATION;
+  const look = sampleLook(),
+    corporate = LumaLooks.find(look)?.opening === 'event_badge',
+    sample = corporate ? SAMPLE_EVENT : SAMPLE_INVITATION;
   set('contentCoupleNames', sample.names);
   set('contentTagline', sample.tagline);
   set('contentStoryTitle', sample.storyTitle);
@@ -592,10 +609,16 @@ function openSampleInvitation() {
   set('contentLocation', sample.location);
   set('contentGuestNote', sample.guestNote);
   set('content_schedule', sample.schedule);
-  const date = new Date(new Date().getFullYear() + 1, 5, 20, 19, 0);
+  const date = new Date(
+    new Date().getFullYear() + 1,
+    5,
+    20,
+    corporate ? 9 : 19,
+    corporate ? 30 : 0,
+  );
   eventDate = date;
   set('eventDateInput', LumaDates.toLocalInput(date));
-  const look = sampleLook();
+  if (corporate) set('eventTypeSelect', 'corporate');
   if (!LumaLooks.find(look)?.opening) document.getElementById('openingStyle').value = 'envelope';
   LumaLooks.apply(look);
   try {

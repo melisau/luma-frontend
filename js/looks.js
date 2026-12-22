@@ -19,6 +19,15 @@ window.LumaLooks = {
     { id: 'perde-bordo', name: 'Saten Perde · Bordo', note: 'Bordo saten perde ve altın yazılar; kına gecesi ve akşam davetleri', types: ['henna', 'wedding', 'engagement'], font: 'classic', opening: 'satin_curtain',
       envelope: { envelope_color: '#25463B', paper_color: '#7A0C1B', ribbon_color: '#718CA2' },
       palette: { background: '#1C060A', text: '#F8EDD8', heading: '#F0D49A', hero_text: '#FFFFFF', details_background: '#1C060A', memory_background: '#1C060A', memory_text: '#F8EDD8', badge_background: '#8A2A3C', badge_text: '#FFFFFF', button_background: '#F0D49A', button_text: '#2A120F', countdown_background: '#1C060A', countdown_text: '#F8EDD8' } },
+    { id: 'kart-kobalt', name: 'Yaka Kartı · Kobalt', note: 'Askılı yaka kartı ve etkinliğe özel desen; lansman, zirve, toplantı', types: ['corporate'], font: 'clean', opening: 'event_badge',
+      envelope: { envelope_color: '#25463B', paper_color: '#1F3FE0', ribbon_color: '#718CA2' },
+      palette: { background: '#F5F6F3', text: '#171B26', heading: '#0F1424', hero_text: '#FFFFFF', details_background: '#E2E6EC', memory_background: '#F5F6F3', memory_text: '#171B26', badge_background: '#FF5B35', badge_text: '#0F1424', button_background: '#1F3FE0', button_text: '#FFFFFF', countdown_background: '#1F3FE0', countdown_text: '#FFFFFF' } },
+    { id: 'kart-grafit', name: 'Yaka Kartı · Grafit', note: 'Koyu grafit ve şampanya; gala, ödül gecesi', types: ['corporate'], font: 'clean', opening: 'event_badge',
+      envelope: { envelope_color: '#25463B', paper_color: '#3A3E44', ribbon_color: '#718CA2' },
+      palette: { background: '#141618', text: '#E8E8E3', heading: '#F5F4EF', hero_text: '#FFFFFF', details_background: '#1F2326', memory_background: '#141618', memory_text: '#E8E8E3', badge_background: '#5E666E', badge_text: '#FFFFFF', button_background: '#D3B684', button_text: '#141618', countdown_background: '#0D0F10', countdown_text: '#F5F4EF' } },
+    { id: 'kart-petrol', name: 'Yaka Kartı · Petrol', note: 'Petrol yeşili ve hardal; konferans, yıl sonu buluşması', types: ['corporate'], font: 'clean', opening: 'event_badge',
+      envelope: { envelope_color: '#25463B', paper_color: '#0F5560', ribbon_color: '#718CA2' },
+      palette: { background: '#F4F5EF', text: '#16282C', heading: '#0B3138', hero_text: '#FFFFFF', details_background: '#DEE6E2', memory_background: '#F4F5EF', memory_text: '#16282C', badge_background: '#EDB447', badge_text: '#0B3138', button_background: '#0F5560', button_text: '#FFFFFF', countdown_background: '#0B3138', countdown_text: '#F4F5EF' } },
     { id: 'perde-gece', name: 'Saten Perde · Gece', note: 'Gece mavisi saten, gala ve kurumsal davetler için', types: ['corporate', 'wedding', 'birthday', 'other'], font: 'classic', opening: 'satin_curtain',
       envelope: { envelope_color: '#25463B', paper_color: '#1E3058', ribbon_color: '#718CA2' },
       palette: { background: '#080E20', text: '#EEF0F6', heading: '#EBD3A0', hero_text: '#FFFFFF', details_background: '#080E20', memory_background: '#080E20', memory_text: '#EEF0F6', badge_background: '#3B5384', badge_text: '#FFFFFF', button_background: '#EBD3A0', button_text: '#10182C', countdown_background: '#080E20', countdown_text: '#EEF0F6' } },
@@ -105,6 +114,8 @@ window.LumaLooks = {
   render() {
     const grid = document.getElementById('lookGrid'); if (!grid) return;
     const type = document.getElementById('eventTypeSelect').value || 'wedding';
+    const name = document.getElementById('contentCoupleNames');
+    if (name) name.placeholder = type === 'corporate' ? 'Örn. Yıl Sonu Buluşması 2027' : 'Örn. Ela\'nın Doğum Günü';
     const current = document.getElementById('lookInput').value;
     grid.innerHTML = this.ordered(type).map(look => `<button type="button" class="look-option${look.id === current ? ' selected' : ''}" data-look="${look.id}" role="listitem" aria-pressed="${look.id === current}">${this.swatch(look)}<span class="look-body">${look.recommended ? '<span class="look-badge">Önerilen</span>' : ''}<strong>${look.name}</strong><small>${look.note}</small></span><span class="look-check" aria-hidden="true"></span></button>`).join('');
     grid.querySelectorAll('[data-look]').forEach(button => button.onclick = () => this.apply(button.dataset.look));

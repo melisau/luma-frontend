@@ -217,3 +217,40 @@ test('details that do not fit on a card, or have their own background, stay a pl
   assert.equal(setup({ paper: true }), undefined);
   assert.equal(setup({ background: 'url(x)' }), undefined);
 });
+
+test('the badge pattern belongs to the name: the same every time, different for another event', () => {
+  const summit = JSON.stringify(scenes.tiles('Yarının Şirketleri Zirvesi'));
+  assert.equal(summit, JSON.stringify(scenes.tiles('Yarının Şirketleri Zirvesi')));
+  assert.notEqual(summit, JSON.stringify(scenes.tiles('Ödül Gecesi')));
+  for (const name of ['', 'A', 'Yıl Sonu Buluşması', 'Lansman 2027']) {
+    const tiles = scenes.tiles(name);
+    assert.equal(tiles.length, 16);
+    tiles.forEach(([, colour, ground], index) => {
+      assert.notEqual(colour, ground, 'a shape is always visible on its tile');
+      if (index % 4) assert.notEqual(ground, tiles[index - 1][2]);
+      if (index > 3) assert.notEqual(ground, tiles[index - 4][2]);
+    });
+  }
+});
+
+test('a long event name gets smaller letters on the badge', () => {
+  assert.equal(scenes.titleSize('Ödül Gecesi'), 1);
+  assert.ok(scenes.titleSize('Sürdürülebilirlik Zirvesi') < 0.75);
+  assert.equal(scenes.titleSize('Çok '.repeat(60)), 0.5);
+});
+
+test('the sample photo of a couple never shows on a corporate invitation', () => {
+  const states = [];
+  const element = { classList: { toggle: (name, on) => states.push(on) }, style: {} };
+  scenes.setMosaicPhoto(element, 'https://x/assets/images/wedding-hero.webp');
+  scenes.setMosaicPhoto(element, 'https://x/covers/zirve.webp');
+  scenes.setMosaicPhoto(element, '');
+  assert.deepEqual(states, [false, true, false]);
+});
+
+test('a corporate event is offered the badge first', () => {
+  const { LumaLooks: looks } = load(['js/looks.js']);
+  const first = looks.ordered('corporate').slice(0, 3);
+  assert.ok(first.every(look => look.opening === 'event_badge'));
+  assert.ok(!looks.ordered('wedding').some(look => look.opening === 'event_badge' && look.recommended));
+});
