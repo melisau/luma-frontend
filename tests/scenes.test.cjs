@@ -289,9 +289,13 @@ test('every picture a birthday theme can ask for exists', () => {
     ...['cilek', 'cikolata'].flatMap(kind => [
       ...['out', 'lit'].map(state => `cake-${kind}-${state}`),
       ...[0, 1, 2].map(index => `candle-${kind}-${index}`),
-      ...['slice', 'sweet-cupcake', 'sweet-macaron'].map(part => `${part}-${kind}`),
+      ...['slice', 'sweet-cupcake'].map(part => `${part}-${kind}`),
+      ...[1, 2].map(bite => `sweet-cupcake-${kind}-${bite}`),
+      ...['clear', 'shade', 'top', 'lean'].map(part => `sweet-macaron-${kind}-${part}`),
     ]),
     'sweet-berry',
+    'sweet-berry-1',
+    'sweet-berry-2',
     ...[...'0123456789'].flatMap(digit => [`number-${digit}`, `foil-${digit}`]),
     ...['pembe', 'buz'].flatMap(kind => [
       ...Array.from({ length: 24 }, (_, index) => `castle/${kind}-${String(index).padStart(2, '0')}`),

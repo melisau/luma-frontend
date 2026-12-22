@@ -286,6 +286,171 @@
     });
     return holder;
   };
+  // A dessert that loses a bite at every touch; after the second one a fresh one takes its place.
+  function bitten(name, label, colors) {
+    const sweet = scenes.part('sweet', '', 'button'),
+      looks = [picture(`sweet-${name}`), picture(`sweet-${name}-1`), picture(`sweet-${name}-2`)];
+    sweet.type = 'button';
+    sweet.setAttribute('aria-label', label);
+    sweet.append(...looks);
+    let bites = 0;
+    sweet.addEventListener('click', event => {
+      bites = (bites + 1) % looks.length;
+      looks.forEach((look, index) => look.classList.toggle('is-eaten', index !== bites));
+      navigator.vibrate?.(10);
+      if (scenes.calm()) return;
+      const fresh = bites === 0;
+      sweet.animate(
+        fresh
+          ? [{ scale: 0.7, opacity: 0.2 }, { scale: 1.05, opacity: 1, offset: 0.7 }, { scale: 1 }]
+          : [
+              { scale: 1 },
+              { scale: '1.04 .93', rotate: '-2deg', offset: 0.3 },
+              { scale: '.985 1.02', rotate: '1deg', offset: 0.65 },
+              { scale: 1 },
+            ],
+        { duration: fresh ? 420 : 340, easing: 'cubic-bezier(.3,.7,.3,1)', composite: 'replace' },
+      );
+      if (!fresh) crumbs(sweet, event, colors);
+    });
+    looks.slice(1).forEach(look => look.classList.add('is-eaten'));
+    return sweet;
+  }
+  function crumbs(sweet, event, colors) {
+    const box = sweet.getBoundingClientRect(),
+      x = event.detail ? event.clientX - box.left : box.width * 0.6,
+      y = event.detail ? event.clientY - box.top : box.height * 0.5;
+    for (let index = 0; index < 11; index++) {
+      const crumb = document.createElement('i'),
+        size = 3 + Math.random() * 6,
+        side = (Math.random() - 0.4) * box.width * 0.5;
+      crumb.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size * (0.7 + Math.random() * 0.4)}px;background:${colors[index % colors.length]}`;
+      sweet.append(crumb);
+      crumb.animate(
+        [
+          { transform: 'translate(-50%,-50%)' },
+          {
+            transform: `translate(${side * 0.6}px,${-12 - Math.random() * 30}px) rotate(120deg)`,
+            easing: 'cubic-bezier(.5,0,.9,.6)',
+            offset: 0.32,
+          },
+          {
+            transform: `translate(${side}px,${box.height * (0.35 + Math.random() * 0.2)}px) rotate(300deg)`,
+            opacity: 1,
+            offset: 0.85,
+          },
+          { transform: `translate(${side}px,${box.height * 0.5}px) rotate(320deg)`, opacity: 0 },
+        ],
+        { duration: 620 + Math.random() * 320, easing: 'cubic-bezier(.1,.6,.5,1)' },
+      ).onfinish = () => crumb.remove();
+    }
+  }
+  // Three macarons. The upper two can be taken and pulled away; let go, they roll back to their place.
+  function macarons(kind, label) {
+    const sweet = scenes.part('sweet sweet-macarons', '', 'button'),
+      part = name => picture(`sweet-macaron-${kind}-${name}`),
+      shade = part('shade'),
+      pieces = [
+        { node: part('top'), away: [-0.1, -0.13, -9], middle: '37% 34%' },
+        { node: part('lean'), away: [0.13, 0.015, 8], middle: '75% 60%' },
+      ].map(piece => ({ ...piece, x: 0, y: 0, dx: 0, dy: 0, held: false }));
+    sweet.type = 'button';
+    sweet.setAttribute('aria-label', label);
+    for (const { node, middle } of pieces) node.style.transformOrigin = middle;
+    sweet.append(part('clear'), shade, ...pieces.map(piece => piece.node));
+    let running = false,
+      before = 0,
+      grip = null;
+    const draw = () => {
+      let apart = 0;
+      for (const { node, x, y, away } of pieces) {
+        apart = Math.max(apart, Math.hypot(x, y));
+        node.style.transform =
+          x || y
+            ? `translate(${(x * 100).toFixed(2)}%,${(y * 100).toFixed(2)}%) rotate(${(x * Math.abs(away[2]) * 7).toFixed(2)}deg)`
+            : '';
+      }
+      shade.style.opacity = clamp(1 - apart * 9).toFixed(3);
+    };
+    const roll = now => {
+      const seconds = Math.min(0.033, (now - before) / 1000);
+      before = now;
+      let still = true;
+      for (const piece of pieces) {
+        if (piece.held) continue;
+        piece.dx += (-190 * piece.x - 15 * piece.dx) * seconds;
+        piece.dy += (-190 * piece.y - 15 * piece.dy) * seconds;
+        piece.x += piece.dx * seconds;
+        piece.y += piece.dy * seconds;
+        if (Math.hypot(piece.x, piece.y) > 0.0006 || Math.hypot(piece.dx, piece.dy) > 0.01)
+          still = false;
+        else piece.x = piece.y = piece.dx = piece.dy = 0;
+      }
+      draw();
+      running = !still && sweet.isConnected;
+      if (running) requestAnimationFrame(roll);
+    };
+    const go = () => {
+      if (running) return;
+      running = true;
+      before = performance.now();
+      requestAnimationFrame(roll);
+    };
+    // The further it is pulled, the harder it pulls back.
+    const soft = value => 0.62 * Math.tanh(value / 0.62);
+    sweet.addEventListener('pointerdown', event => {
+      if (event.button || grip) return;
+      sweet.pulled = false;
+      const box = sweet.getBoundingClientRect(),
+        x = (event.clientX - box.left) / box.width,
+        y = (event.clientY - box.top) / box.height,
+        piece = x > 0.62 || (x > 0.5 && y > 0.5) ? pieces[1] : pieces[0];
+      grip = {
+        id: event.pointerId,
+        piece,
+        x: event.clientX,
+        y: event.clientY,
+        size: box.width,
+        moved: false,
+      };
+      sweet.setPointerCapture(event.pointerId);
+    });
+    sweet.addEventListener('pointermove', event => {
+      if (grip?.id !== event.pointerId) return;
+      const x = event.clientX - grip.x,
+        y = event.clientY - grip.y;
+      if (!grip.moved && Math.hypot(x, y) < 5) return;
+      grip.moved = grip.piece.held = true;
+      grip.piece.node.style.zIndex = 2;
+      pieces.find(piece => piece !== grip.piece).node.style.zIndex = '';
+      grip.piece.x = soft(x / grip.size);
+      grip.piece.y = soft(y / grip.size);
+      grip.piece.dx = grip.piece.dy = 0;
+      draw();
+    });
+    const release = event => {
+      if (grip?.id !== event.pointerId) return;
+      grip.piece.held = false;
+      sweet.pulled = grip.moved;
+      grip = null;
+      go();
+    };
+    sweet.addEventListener('pointerup', release);
+    sweet.addEventListener('pointercancel', release);
+    // A touch without pulling: both jump apart and come back.
+    sweet.addEventListener('click', () => {
+      if (sweet.pulled) return (sweet.pulled = false);
+      navigator.vibrate?.(10);
+      if (scenes.calm()) return;
+      for (const piece of pieces) {
+        piece.dx = piece.away[0] * 34;
+        piece.dy = piece.away[1] * 34;
+      }
+      go();
+    });
+    return sweet;
+  }
+
   join('birthday_cake', 'cake', {
     duration: 3300,
     markup:
@@ -302,12 +467,16 @@
         open: 'Mumları üfle ve davetiyeyi aç',
         hint: 'Mumları üflemek için dokunun',
         reply: 'Size de bir dilim ayırdık',
+        bite: 'Bir ısırık al',
+        pull: 'Makaronları ayır',
       },
       en: {
         welcome: '',
         open: 'Blow out the candles and open the invitation',
         hint: 'Tap to blow out the candles',
         reply: 'We saved you a slice',
+        bite: 'Take a bite',
+        pull: 'Pull the macarons apart',
       },
     },
     front(layer, { name, appearance }) {
@@ -337,13 +506,21 @@
         candle.style.setProperty('--i', index);
         return candle;
       });
-      // A small dessert stands above each piece of information.
-      const sweets = [`cupcake-${kind}`, `macaron-${kind}`, 'berry'];
-      root.querySelectorAll('#details article').forEach((article, index) => {
-        const sweet = scenes.part('sweet');
-        sweet.append(picture(`sweet-${sweets[index % sweets.length]}`));
-        article.prepend(sweet);
-      });
+      // A small dessert stands above each piece of information: two are bitten at a touch, the macarons come apart.
+      const words = scenes.text(data.language).cake,
+        sweets = [
+          () =>
+            bitten(
+              `cupcake-${kind}`,
+              words.bite,
+              kind === 'cilek' ? ['#D9A860', '#F6C3CC'] : ['#6B3A1F', '#8A5130'],
+            ),
+          () => macarons(kind, words.pull),
+          () => bitten('berry', words.bite, ['#C9182A', '#351609']),
+        ];
+      root
+        .querySelectorAll('#details article')
+        .forEach((article, index) => article.prepend(sweets[index % sweets.length]()));
       const story = root.querySelector('#story'),
         random = scenes.seeded(name),
         sprinkles = scenes.part('sprinkles');
@@ -362,6 +539,9 @@
     },
     drive(root) {
       root.querySelector('.number-row')?.build?.();
+      for (const sweet of root.querySelectorAll('.sweet:not(.is-near)'))
+        if (Number(sweet.parentNode.style.getPropertyValue('--q')) > 0.75)
+          sweet.classList.add('is-near');
     },
   });
   // Moves a picture of the opening onto the same picture of the invitation, so one takes over from the other.
@@ -1203,7 +1383,12 @@
         const point = line.getPointAtLength((total * index) / steps);
         table.push([point.y, point.x]);
       }
-      root.road = { table, step: total / steps, from: points[0][0] + wide * 0.9, to: end };
+      // The road driven so far, summed over the height of the page: gives an average over any stretch at once.
+      const step = total / steps,
+        sums = [0];
+      for (let index = 1; index <= steps; index++)
+        sums.push(sums[index - 1] + (table[index][0] - table[index - 1][0]) * (index - 0.5) * step);
+      root.road = { table, sums, step, from: points[0][0] + wide * 0.9, to: end };
       // Where the road runs, the words make room.
       root.style.setProperty('--lane', `${lane + wide / 2 + (width < 720 ? 18 : 40)}px`);
     },
@@ -1220,12 +1405,18 @@
       const { from, to } = root.road,
         far = Math.max(1, root.scrollHeight - screen),
         moved = root.scrollTop,
-        // The car starts under the name and is a little further down the screen as the page goes on.
-        goal = clamp(moved + screen * (0.72 - 0.2 * between(moved, 0, far)), from, to);
-      root.carGoal = this.lengthAt(root.road, goal);
+        // The car starts under the name and is a little further up the screen as the page goes on.
+        middle = moved + screen * (0.7 - 0.18 * between(moved, 0, far)),
+        // Where the road crosses the page the car sets off a little early and arrives a little late,
+        // so it goes with the scroll without racing sideways. It never leaves the screen.
+        reach = screen * 0.24 * Math.min(1, moved / (screen * 0.4), (far - moved) / (screen * 0.5)),
+        height = value => clamp(value, from, to);
+      root.carGoal = this.lengthBetween(root.road, height(middle - reach), height(middle + reach));
+      root.carFrom = this.lengthAt(root.road, height(moved + screen * 0.16));
+      root.carTo = this.lengthAt(root.road, height(moved + screen * 0.86));
       if (root.carAt == null || scenes.calm()) this.place(root, root.carGoal);
       else {
-        this.place(root, root.carAt);
+        this.place(root, clamp(root.carAt, root.carFrom, root.carTo));
         this.follow(root);
       }
     },
@@ -1241,28 +1432,32 @@
       const t = clamp((y - table[low][0]) / Math.max(0.01, table[high][0] - table[low][0]));
       return (low + t) * step;
     },
-    // The car has weight. It drives along the road at its own pace, also where the road crosses the page,
-    // and rolls to its place after the scroll. Only when it would fall far behind does it go faster.
+    lengthBetween(road, top, bottom) {
+      const sum = y => {
+        const { table, sums, step } = road,
+          at = this.lengthAt(road, y) / step,
+          low = Math.min(table.length - 2, Math.floor(at));
+        return sums[low] + (y - table[low][0]) * ((low + at) / 2) * step;
+      };
+      return bottom - top < 2
+        ? this.lengthAt(road, (top + bottom) / 2)
+        : (sum(bottom) - sum(top)) / (bottom - top);
+    },
+    // A turn of the mouse wheel jumps; the car glides to its place in a moment.
     follow(root) {
       if (root.carRolls) return;
       root.carRolls = true;
-      let before = performance.now(),
-        speed = 0;
+      let before = performance.now();
       const roll = now => {
-        const seconds = Math.min(0.05, (now - before) / 1000),
-          way = root.carGoal - root.carAt,
-          screen = root.clientHeight;
+        const seconds = Math.min(0.05, Math.max(0, now - before) / 1000),
+          way = root.carGoal - root.carAt;
         before = now;
         if (!root.isConnected || root.dataset.scene !== 'race' || Math.abs(way) < 0.5) {
           root.carRolls = false;
           return;
         }
-        const pace = Math.max(420, screen * 0.62),
-          late = Math.max(0, Math.abs(way) / screen - 1.1),
-          top = pace * (1 + late * late * 5),
-          wish = Math.max(-top, Math.min(top, way * 2));
-        speed += (wish - speed) * (1 - Math.exp(-seconds * 6));
-        this.place(root, root.carAt + speed * seconds);
+        const next = root.carAt + way * (1 - Math.exp(-seconds * 11));
+        this.place(root, clamp(next, root.carFrom, root.carTo));
         requestAnimationFrame(roll);
       };
       requestAnimationFrame(roll);
