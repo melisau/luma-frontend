@@ -33,7 +33,8 @@ frontend/
 │   ├── app/                # Panel, editor and invitation, split by area (loaded in file order)
 │   ├── gallery.js          # Photo gallery and moderation
 │   ├── upload.js           # Guest photo upload
-│   └── qr.js               # QR code generation
+│   ├── qr.js               # QR code generation
+│   └── app-i18n.js         # English for the signed-in app (loaded last)
 ├── assets/
 │   └── images/
 ├── scripts/
@@ -252,3 +253,10 @@ Davetiye görünümü → Kurdeleyi açan eller alanında beyaz eldiven veya Hal
 İlk zarf mührü kullanıcının sağladığı stamp.png fotoğrafını kullanır. Mühür üzerindeki yazı alanı orijinal yazısız fotoğraf veya isimlerden türetilen baş harfler arasında seçilir; renk seçicisi baş harf rengini belirler. Kalp atışı animasyonu açılış başlayınca durur; azaltılmış hareket tercihinde çalışmaz.
 
 Görsel katman düzenleyicisindeki hazır Halloween stickerları kullanıcı tarafından sağlanan dört PNG görselidir. Seçim düzenlenebilir taslak oluşturur; Kaydet sırasında normal görsel yükleme yoluyla etkinliğe ait varlık olarak saklanır. Stickerlarda kaydırmayla dönme, dönerek kaybolma ve opaklığı azalarak kaybolma efektleri bulunur; hareketi azalt tercihi animasyonları kapatır.
+
+## English in the app
+
+The editor and dashboard are written in Turkish. `js/app-i18n.js` swaps known Turkish texts for English when the TR/EN switch (sidebar, editor heading and sign-in card) is set to EN, or when nothing is saved and the browser language is not Turkish. The choice is stored under the same `lumaLandingLanguage` key as the landing page. Guest pages (`/e/...`) and the invitation itself are never translated, because each invitation has its own language setting.
+
+When you add a Turkish text to the app, add it to `DICTIONARY` in `js/app-i18n.js`. A text with a number or a name in it goes in `PATTERNS` instead. Texts the layer does not know stay in Turkish.
+
