@@ -144,7 +144,7 @@ function loadInvitationContentEditor() {
     LumaPresentation.fillEditor({});
     LumaPresentation.apply({});
     LumaVisualLayers.fillEditor([]);
-    LumaVisualLayers.apply([], defaultCover);
+    LumaVisualLayers.apply([], pendingCover);
     LumaInvitationProgress.markSaved();
     return;
   }
@@ -207,7 +207,7 @@ function loadInvitationContentEditor() {
       document.getElementById('inviteCoverImage').src = pendingCover;
     document.querySelector('.event-thumb').style.backgroundImage = `url("${pendingCover}")`;
   }
-  const memorySrc = inv?.memory_cover_url || defaultCover;
+  const memorySrc = inv?.memory_cover_url || currentDefaultCover();
   memoryCoverPreview.src = memorySrc;
   document.getElementById('publicMemoryFallback').src = memorySrc;
   LumaInvitationProgress.markSaved();
@@ -305,7 +305,7 @@ coverInput.addEventListener('change', () => readCover(coverInput.files[0]));
   }),
 );
 dropzone.addEventListener('drop', e => readCover(e.dataTransfer.files[0]));
-document.getElementById('resetCoverBtn').onclick = () => setCover(defaultCover);
+document.getElementById('resetCoverBtn').onclick = () => setCover(currentDefaultCover());
 const memoryCoverInput = document.getElementById('memoryCoverInput'),
   memoryCoverPreview = document.getElementById('memoryCoverPreview');
 let pendingMemoryCover,
@@ -360,9 +360,24 @@ document.getElementById('resetMemoryCoverBtn').onclick = () => {
   pendingMemoryCover = undefined;
   removePendingMemoryCover = true;
   memoryCoverInput.value = '';
-  memoryCoverPreview.src = defaultCover;
-  showMemoryCoverInInvitation(defaultCover);
+  memoryCoverPreview.src = currentDefaultCover();
+  showMemoryCoverInInvitation(currentDefaultCover());
 };
+// A photo the owner has not picked follows the event type: a couple has no place on a birthday.
+function syncDefaultCovers() {
+  if (LumaConfig.isDefaultCover(pendingCover)) {
+    setCover(currentDefaultCover());
+    LumaVisualLayers.apply(LumaVisualLayers.readEditor(), pendingCover);
+  }
+  if (LumaConfig.isDefaultCover(memoryCoverPreview.src)) {
+    memoryCoverPreview.src = currentDefaultCover();
+    showMemoryCoverInInvitation(currentDefaultCover());
+  }
+}
+document.getElementById('eventTypeSelect').addEventListener('change', () => {
+  syncDefaultCovers();
+  window.LumaEditorPreview?.schedule?.();
+});
 const musicInput = document.getElementById('musicFileInput'),
   musicFileName = document.getElementById('musicFileName'),
   musicAdminPreview = document.getElementById('musicAdminPreview'),
@@ -515,7 +530,7 @@ document.getElementById('inviteEditorForm').onsubmit = async e => {
     };
     if (!savePayload.names) savePayload.names = currentEventMeta().name || '';
     await LumaEventData.saveInvitation(token, savePayload);
-    if (cover === defaultCover) await LumaEventData.removeCover(token);
+    if (LumaConfig.isDefaultCover(cover)) await LumaEventData.removeCover(token);
     else if (typeof cover === 'string' && (cover.startsWith('data:') || cover.startsWith('blob:')))
       await LumaEventData.uploadCover(token, cover);
     if (removeMusic) await LumaEventData.removeMusic(token);
@@ -533,7 +548,7 @@ document.getElementById('inviteEditorForm').onsubmit = async e => {
     guestDraftPending = false;
     guestDraftSnapshot = null;
     document.getElementById('publicMemoryFallback').src =
-      LumaEventData.cache.invitation?.memory_cover_url || defaultCover;
+      LumaEventData.cache.invitation?.memory_cover_url || currentDefaultCover();
     LumaInvitationProgress.markSaved();
     updateStorageCard();
     updateDashboard();
@@ -576,6 +591,30 @@ const SAMPLE_EVENT = {
   guestNote: 'Kayıt 08.30’da başlar. Girişte adınızı söylemeniz yeterli.',
   schedule:
     '08:30 Kayıt ve kahve\n09:30 Açılış konuşması\n11:00 Paneller\n13:00 Öğle yemeği\n17:30 Kokteyl',
+};
+const SAMPLE_EVENTS = {
+  'kart-grafit': {
+    names: 'Yılın Ödülleri 2027',
+    storyTitle: 'Emeğin sahneye çıktığı gece',
+    storyText:
+      'Bir yıl boyunca fark yaratan ekipleri ve projeleri aynı sahnede alkışlıyoruz. Bu gecede sizi de aramızda görmek istiyoruz.',
+    guestNote: 'Koyu renk takım veya gece kıyafeti.',
+    schedule: '19:00 Karşılama\n20:00 Yemek\n21:00 Ödül töreni\n22:30 Müzik',
+  },
+  'kart-petrol': {
+    names: 'Mavi Ekonomi Konferansı',
+    storyTitle: 'Denizden gelen fikirler',
+    storyText:
+      'Araştırmacılar, girişimciler ve belediyeler bir günlüğüne buluşuyor. Temiz enerjiden kıyı turizmine, uygulanmış örnekleri yerinde dinleyeceğiz.',
+  },
+  'perde-gece': {
+    names: 'Yıl Sonu Galası',
+    storyTitle: 'Yılı birlikte kapatıyoruz',
+    storyText:
+      'Bir yılın emeğini, güzel bir sofra ve canlı müzikle kutluyoruz. Yerinizi ayırdık, sizi bekliyoruz.',
+    guestNote: 'Koyu renk takım veya gece kıyafeti.',
+    schedule: '19:00 Karşılama\n20:00 Yemek\n21:30 Canlı müzik',
+  },
 };
 // Birthday samples: the same party, with a name and a line that suit each theme.
 const SAMPLE_BIRTHDAY = {
@@ -631,6 +670,9 @@ const SAMPLE_LOOKS = {
   perde: 'perde-bordo',
   pul: 'pul-deniz',
   kurumsal: 'kart-kobalt',
+  odul: 'kart-grafit',
+  konferans: 'kart-petrol',
+  gala: 'perde-gece',
   pasta: 'pasta-cilek',
   fisek: 'fisek-renkli',
   sato: 'sato-pembe',
@@ -653,12 +695,12 @@ function openSampleInvitation() {
     field.dispatchEvent(new Event('input', { bubbles: true }));
   };
   const look = sampleLook(),
-    corporate = LumaLooks.find(look)?.opening === 'event_badge',
+    corporate = LumaLooks.find(look)?.types[0] === 'corporate',
     birthday = SAMPLE_PARTIES[look],
     sample = birthday
       ? { ...SAMPLE_BIRTHDAY, ...birthday }
       : corporate
-        ? SAMPLE_EVENT
+        ? { ...SAMPLE_EVENT, ...SAMPLE_EVENTS[look] }
         : SAMPLE_INVITATION;
   set('contentCoupleNames', sample.names);
   set('contentTagline', sample.tagline);
@@ -679,6 +721,7 @@ function openSampleInvitation() {
   eventDate = date;
   set('eventDateInput', LumaDates.toLocalInput(date));
   if (corporate || birthday) set('eventTypeSelect', corporate ? 'corporate' : 'birthday');
+  syncDefaultCovers();
   if (!LumaLooks.find(look)?.opening) LumaLooks.setOpening('envelope');
   LumaLooks.apply(look);
   try {

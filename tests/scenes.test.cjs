@@ -5,8 +5,13 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+const LumaConfig = (() => {
+  const window = { fetch() {} };
+  vm.runInNewContext(read('js/config.js'), { window, location: { port: '', pathname: '/', search: '' }, document: {}, URLSearchParams });
+  return window.LumaConfig;
+})();
 function load(files, context = {}) {
-  const sandbox = { window: {}, document: { getElementById: () => null }, ...context };
+  const sandbox = { window: {}, document: { getElementById: () => null }, LumaConfig, ...context };
   vm.createContext(sandbox);
   for (const file of files) vm.runInContext(read(file), sandbox);
   return sandbox.window;
@@ -247,7 +252,23 @@ test('the sample photo of a couple never shows on a corporate invitation', () =>
   scenes.setMosaicPhoto(element, 'https://x/assets/images/wedding-hero.webp');
   scenes.setMosaicPhoto(element, 'https://x/covers/zirve.webp');
   scenes.setMosaicPhoto(element, '');
-  assert.deepEqual(states, [false, true, false]);
+  scenes.setMosaicPhoto(element, 'https://x/assets/images/covers/corporate.webp');
+  assert.deepEqual(states, [false, true, false, false]);
+});
+
+test('an invitation without a photo of its own shows one that suits the event', () => {
+  assert.match(LumaConfig.coverFor('wedding'), /wedding-hero/);
+  assert.match(LumaConfig.coverFor(undefined), /wedding-hero/);
+  for (const type of ['corporate', 'birthday']) {
+    const cover = LumaConfig.coverFor(type);
+    assert.match(cover, new RegExp(`covers/${type}`));
+    assert.ok(fs.existsSync(path.join(__dirname, '..', cover)), cover);
+    assert.ok(LumaConfig.isDefaultCover(`https://x${cover}`));
+    assert.doesNotMatch(LumaConfig.coverAlt(cover), /gelin/);
+  }
+  assert.equal(LumaConfig.isDefaultCover('blob:https://x/1'), false);
+  assert.equal(LumaConfig.isDefaultCover('/assets/images/memory-presets/birthday.webp'), false);
+  assert.equal(LumaConfig.coverAlt('https://x/covers/own.jpg'), '');
 });
 
 test('a corporate event is offered the badge first', () => {

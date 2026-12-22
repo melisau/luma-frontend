@@ -111,7 +111,7 @@
       title.textContent = l.memoryTitle;
     // The owner's photo gets a place of its own; the app's sample photo of a couple never shows.
     const photo = document.getElementById('inviteCoverImage')?.src || '';
-    if (photo && !/\/wedding-hero\./.test(photo)) {
+    if (photo && !LumaConfig.isDefaultCover(photo)) {
       const frame = scenes.part('party-photo', '<i></i>');
       frame.querySelector('i').style.backgroundImage = `url(${JSON.stringify(photo)})`;
       root.querySelector('#inviteHero')?.after(frame);
@@ -119,7 +119,7 @@
     const memory = root.querySelector('#publicMemoryFallback');
     root
       .querySelector('#publicMemoryCollage')
-      ?.classList.toggle('no-sample', /\/wedding-hero\./.test(memory?.src || ''));
+      ?.classList.toggle('no-sample', LumaConfig.isDefaultCover(memory?.src));
     return name;
   };
   const stage = (root, className, ...children) => {
@@ -351,8 +351,8 @@
       part = name => picture(`sweet-macaron-${kind}-${name}`),
       shade = part('shade'),
       pieces = [
-        { node: part('top'), away: [-0.1, -0.13, -9], middle: '37% 34%' },
-        { node: part('lean'), away: [0.13, 0.015, 8], middle: '75% 60%' },
+        { node: part('top'), away: [-0.1, -0.13, -9], leans: [-0.07, -0.012], middle: '37% 34%' },
+        { node: part('lean'), away: [0.13, 0.015, 8], leans: [0.022, 0.002], middle: '75% 60%' },
       ].map(piece => ({ ...piece, x: 0, y: 0, dx: 0, dy: 0, held: false }));
     sweet.type = 'button';
     sweet.setAttribute('aria-label', label);
@@ -360,7 +360,8 @@
     sweet.append(part('clear'), shade, ...pieces.map(piece => piece.node));
     let running = false,
       before = 0,
-      grip = null;
+      grip = null,
+      open = 0;
     const draw = () => {
       let apart = 0;
       for (const { node, x, y, away } of pieces) {
@@ -378,13 +379,19 @@
       let still = true;
       for (const piece of pieces) {
         if (piece.held) continue;
-        piece.dx += (-190 * piece.x - 15 * piece.dx) * seconds;
-        piece.dy += (-190 * piece.y - 15 * piece.dy) * seconds;
+        const x = open * piece.leans[0],
+          y = open * piece.leans[1];
+        piece.dx += (-190 * (piece.x - x) - 15 * piece.dx) * seconds;
+        piece.dy += (-190 * (piece.y - y) - 15 * piece.dy) * seconds;
         piece.x += piece.dx * seconds;
         piece.y += piece.dy * seconds;
-        if (Math.hypot(piece.x, piece.y) > 0.0006 || Math.hypot(piece.dx, piece.dy) > 0.01)
+        if (Math.hypot(piece.x - x, piece.y - y) > 0.0006 || Math.hypot(piece.dx, piece.dy) > 0.01)
           still = false;
-        else piece.x = piece.y = piece.dx = piece.dy = 0;
+        else {
+          piece.x = x;
+          piece.y = y;
+          piece.dx = piece.dy = 0;
+        }
       }
       draw();
       running = !still && sweet.isConnected;
@@ -437,6 +444,16 @@
     };
     sweet.addEventListener('pointerup', release);
     sweet.addEventListener('pointercancel', release);
+    // Under the mouse they lean apart a little and stay so: they can be taken.
+    const lean = amount => () => {
+      if (scenes.calm()) return;
+      open = amount;
+      go();
+    };
+    sweet.addEventListener('pointerenter', event => event.pointerType === 'mouse' && lean(1)());
+    sweet.addEventListener('pointerleave', lean(0));
+    sweet.addEventListener('focus', () => sweet.matches(':focus-visible') && lean(1)());
+    sweet.addEventListener('blur', lean(0));
     // A touch without pulling: both jump apart and come back.
     sweet.addEventListener('click', () => {
       if (sweet.pulled) return (sweet.pulled = false);
@@ -518,9 +535,13 @@
           () => macarons(kind, words.pull),
           () => bitten('berry', words.bite, ['#C9182A', '#351609']),
         ];
-      root
-        .querySelectorAll('#details article')
-        .forEach((article, index) => article.prepend(sweets[index % sweets.length]()));
+      root.querySelectorAll('#details article').forEach((article, index) => {
+        const sweet = sweets[index % sweets.length]();
+        sweet.style.setProperty('--turn', index);
+        // Once touched it has no more need to call.
+        sweet.addEventListener('pointerdown', () => sweet.classList.add('is-known'));
+        article.prepend(sweet);
+      });
       const story = root.querySelector('#story'),
         random = scenes.seeded(name),
         sprinkles = scenes.part('sprinkles');
@@ -537,11 +558,12 @@
       plate.append(picture(`slice-${root.dataset.kind}`));
       reply.prepend(plate);
     },
-    drive(root) {
+    drive(root, screen, origin) {
       root.querySelector('.number-row')?.build?.();
-      for (const sweet of root.querySelectorAll('.sweet:not(.is-near)'))
-        if (Number(sweet.parentNode.style.getPropertyValue('--q')) > 0.75)
-          sweet.classList.add('is-near');
+      for (const sweet of root.querySelectorAll('.sweet:not(.is-near)')) {
+        const box = sweet.getBoundingClientRect();
+        if (box.top - origin < screen * 0.7 && box.bottom > origin) sweet.classList.add('is-near');
+      }
     },
   });
   // Moves a picture of the opening onto the same picture of the invitation, so one takes over from the other.

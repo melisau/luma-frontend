@@ -424,7 +424,7 @@ window.LumaScenes = {
   },
   // The app's own sample photo shows a wedding couple, which has no place here.
   setMosaicPhoto(element, photo) {
-    const own = Boolean(photo) && !/\/wedding-hero\./.test(photo);
+    const own = Boolean(photo) && !LumaConfig.isDefaultCover(photo);
     element.classList.toggle('has-photo', own);
     element.style.backgroundImage = own ? `url(${JSON.stringify(photo)})` : '';
   },
@@ -500,7 +500,7 @@ window.LumaScenes = {
       article.append(mark);
     });
     const memory = root.querySelector('#publicMemoryFallback');
-    if (memory && /\/wedding-hero\./.test(memory.src)) memory.after(this.mosaic(name));
+    if (memory && LumaConfig.isDefaultCover(memory.src)) memory.after(this.mosaic(name));
   },
   badgeReply(root, reply, data) {
     const stage = document.createElement('div'),

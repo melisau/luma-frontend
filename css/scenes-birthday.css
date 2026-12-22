@@ -121,9 +121,17 @@
 .invitation[data-scene=cake] .details-section article>button.sweet{position:relative;min-height:0;padding:0;border:0;border-radius:24px;background:none;box-shadow:none;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .sweet .is-eaten{opacity:0}.sweet i{position:absolute;border-radius:45% 55% 60% 40%;pointer-events:none}
 .sweet-macarons{cursor:grab!important}.sweet-macarons:active{cursor:grabbing!important}
-/* One small shake as it arrives says that it can be touched. */
-@media(prefers-reduced-motion:no-preference){.sweet.is-near{animation:taste .7s .5s ease-in-out}}
+/* It says that it can be touched: under the mouse it rises and leans in; on a phone, where nothing hovers, it stirs
+   every few seconds, one dessert after the other, until it has been touched. */
+@media(prefers-reduced-motion:no-preference){
+  .sweet.is-near:not(.is-known){animation:taste .7s .5s ease-in-out}
+  .sweet img{transition:translate .45s cubic-bezier(.2,1.5,.4,1),rotate .45s cubic-bezier(.2,1.5,.4,1),scale .45s cubic-bezier(.2,1.5,.4,1);transform-origin:42% 88%}
+  @media(hover:hover){.sweet:not(.sweet-macarons):hover img{translate:0 -3.5%;rotate:-5deg;scale:1.07}.sweet:not(.sweet-macarons):active img{translate:0;rotate:0deg;scale:.97}}
+  .sweet:not(.sweet-macarons):focus-visible img{translate:0 -3.5%;rotate:-5deg;scale:1.07}
+  @media(hover:none){.sweet.is-near:not(.is-known){animation:stir 4.8s calc(.5s + var(--turn,0)*.9s) ease-in-out infinite}}
+}
 @keyframes taste{20%{rotate:-4deg}45%{rotate:3.4deg}70%{rotate:-1.6deg}}
+@keyframes stir{0%,20%,100%{rotate:0deg;translate:0}4%{rotate:-4.5deg;translate:0 -2.5%}9%{rotate:3.6deg;translate:0 -1%}14%{rotate:-1.6deg;translate:0}}
 @media(min-width:900px){.invitation[data-scene=cake] .details-section .detail-grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(0,1fr);gap:28px;max-width:1080px}.sweet{width:min(24vw,290px)}}
 .invitation[data-scene=cake] .logistics-section{padding-top:3svh;background:var(--invite-background)}
 .invitation[data-scene=cake] .scene-reply{overflow:clip;padding-block:8svh 12svh;background:var(--invite-details-background)}

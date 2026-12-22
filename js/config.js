@@ -19,7 +19,24 @@ function appLocation() {
 
 window.LumaConfig = {
   apiBase: resolveApiBase(),
+  // The photo an invitation shows until its owner picks one. The couple suits weddings and the like.
   defaultCover: '/assets/images/wedding-hero.webp',
+  defaultCovers: {
+    corporate: '/assets/images/covers/corporate.webp',
+    birthday: '/assets/images/covers/birthday.webp',
+  },
+  coverFor(eventType) {
+    return this.defaultCovers[eventType] || this.defaultCover;
+  },
+  isDefaultCover(src) {
+    return /\/assets\/images\/(?:wedding-hero|covers\/[a-z]+)\.webp/.test(src || '');
+  },
+  coverAlt(src) {
+    if (!this.isDefaultCover(src)) return '';
+    if (src.includes('/corporate.')) return 'Dolu bir salona bakan kürsü mikrofonu';
+    if (src.includes('/birthday.')) return 'Balonların önünde puanlı mumlu doğum günü pastası';
+    return 'Akdeniz bahçesinde yürüyen gelin ve damat';
+  },
 
   /** @type {() => string} */
   getEventToken: () => '',

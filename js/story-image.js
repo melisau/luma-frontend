@@ -129,7 +129,7 @@ window.LumaStoryImage = {
     modal.classList.remove('hidden');
     const holder = document.getElementById('storyPreview');
     try {
-      const canvas = await this.render({ ...inv, cover_url: inv?.cover_url || window.LumaConfig?.defaultCover || '' });
+      const canvas = await this.render({ ...inv, cover_url: inv?.cover_url || window.LumaConfig?.coverFor(inv?.presentation?.event_type) || '' });
       const blob = await new Promise((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('Görsel oluşturulamadı.')), 'image/png'));
       const url = URL.createObjectURL(blob), name = this.fileName(inv?.name);
       const img = new Image(); img.src = url; img.alt = 'Instagram hikâyesi önizlemesi'; holder.replaceChildren(img);
