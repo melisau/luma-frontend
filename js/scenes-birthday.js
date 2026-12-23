@@ -162,12 +162,13 @@
         ]);
       // The theme's own part reads positions too, so it goes before anything is written.
       drive?.call(this, root, screen, origin);
-      for (const [section, box] of boxes)
-        section.style.setProperty(
-          '--pass',
-          between(origin + screen - box.top, 0, screen + box.height).toFixed(4),
-        );
-      for (const [section, value] of pins) section.style.setProperty('--pin', value.toFixed(4));
+      for (const [section, box] of boxes) {
+        const value = between(origin + screen - box.top, 0, screen + box.height).toFixed(4);
+        // A theme that names the parts that use it (passing) spares the rest of the section.
+        for (const part of theme.passing ? section.querySelectorAll(theme.passing) : [section])
+          scenes.put(part, '--pass', value);
+      }
+      for (const [section, value] of pins) scenes.put(section, '--pin', value.toFixed(4));
     };
     theme.still = function (root, screen) {
       for (const section of root.querySelectorAll(PASSING))
@@ -1574,6 +1575,7 @@
     return image;
   };
   join('forest_party', 'forest', {
+    covers: '#inviteHero, .meadow',
     duration: 2900,
     markup:
       '<i class="forest-light"></i><div class="leaves leaves-back"><i></i><i></i></div><div class="leaves"><i></i><i></i></div><button type="button" class="forest-front scene-open"><span class="forest-tag"><b class="party-names"></b></span></button><canvas class="party-air" aria-hidden="true"></canvas>',

@@ -215,6 +215,7 @@
     );
   const mist = () => make('mist', document.createElement('i'), document.createElement('i'));
   join('halloween_night', 'halloween', {
+    covers: '#inviteHero, .bat',
     duration: 3000,
     markup:
       '<div class="night-stars"></div><div class="big-moon"></div><p class="party-names"></p><button type="button" class="halloween-front scene-open"></button>',
@@ -1223,6 +1224,9 @@
   };
   join('greeting_card', 'card', {
     duration: 3300,
+    // What moves as the cover scrolls away; the falling petals next to them are left alone.
+    covers: '#inviteCoverImage, .hero-copy',
+    passing: '.note-top, .photo-print',
     markup: '<button type="button" class="card-front scene-open"></button><button type="button" class="card-turn"></button>',
     editor: {
       fields: ['paper_color'],
@@ -1296,6 +1300,22 @@
         root.querySelector('#story')?.append(print);
       }
       scenes.lightWords(root.querySelector('#inviteStoryText'));
+    },
+    // While the page is being scrolled, and once the card is out of sight, the petals and the sway wait where
+    // they are. Each of them would be styled again in every frame, which a phone cannot keep up with.
+    drive(root, screen) {
+      const stand = root.querySelector('.card-stage'),
+        top = root.scrollTop;
+      if (!stand) return;
+      // The card turns away as it leaves. --card-turn is not inherited, so its many parts are not styled again.
+      const gone = Math.min(1, Math.max(0, top / screen));
+      scenes.put(stand.querySelector('.pop-card'), '--card-turn', `${(gone * -16).toFixed(2)}deg`);
+      const moved = stand.seen !== undefined && stand.seen !== top;
+      stand.seen = top;
+      if (!moved) return;
+      stand.classList.add('is-resting');
+      clearTimeout(stand.rest);
+      if (top < screen) stand.rest = setTimeout(() => stand.classList.remove('is-resting'), 160);
     },
     // A card asks for no answer.
     reply(root, reply) {
