@@ -42,14 +42,12 @@ test('landing text is never smaller than 12px', () => {
   assert.doesNotMatch(read('css/landing.css'), /font-size:(?:[0-9]|1[01])px/);
 });
 
-test('the hero doors open once per visit and never for reduced motion', () => {
+test('nothing covers the home page on entry: no opening animation before the first tap', () => {
   const css = read('css/landing.css');
   const html = read('index.html');
-  assert.match(css, /\.doors-seen \.hero-doors\{display:none\}/);
-  assert.match(css, /@media\(prefers-reduced-motion:reduce\)\{[^@]*\.hero-doors\{display:none\}/);
-  assert.match(css, /\.hero-doors\{[^}]*pointer-events:none/);
-  // Not deferred: it has to run before the first paint.
-  assert.match(html, /<script src="js\/landing-doors\.js\?v=\d+"><\/script>/);
+  assert.doesNotMatch(html + css, /hero-doors|doors-seen/);
+  assert.doesNotMatch(css, /@keyframes|animation:/);
+  assert.doesNotMatch(html, /<video[^>]*autoplay/);
 });
 
 test('login copy no longer calls the couple an admin', () => {
@@ -59,8 +57,10 @@ test('login copy no longer calls the couple an admin', () => {
   assert.match(main, /'Hesabına giriş yap'/);
 });
 
-test('login shows the invitation photo on wide screens only', () => {
-  assert.match(read('app.html'), /<figure class="auth-visual" aria-hidden="true"><img src="\/assets\/images\/landing\/hero-stationery\.webp"/);
+test('login shows invitations beside the form on wide screens only', () => {
+  const shown = read('app.html').match(/<figure class="auth-visual" aria-hidden="true">(.*?)<\/figure>/)[1];
+  for (const [, src] of shown.matchAll(/src="\/([^"]+)"/g)) assert.ok(fs.existsSync(path.join(__dirname, '..', src)), src);
+  assert.equal((shown.match(/<img /g) || []).length, 3);
   const css = read('css/ui.css');
   assert.match(css, /\.auth-visual\{display:none\}/);
   assert.match(css, /@media\(min-width:1050px\)\{[\s\S]*\.auth-visual\{display:block/);
@@ -68,7 +68,7 @@ test('login shows the invitation photo on wide screens only', () => {
 
 test('panel helper grays use one readable muted tone, photo overlays excluded', () => {
   const css = read('css/ui.css');
-  const block = css.slice(css.indexOf(':root{--muted-readable:#5f625b}'));
+  const block = css.slice(css.indexOf(':root{--muted-readable:#56635b}'));
   assert.ok(block.length > 40, 'muted tone block exists');
   for (const selector of ['.editor-field>span', '.invitation-progress-note', '.look-option small', '.date-preview small', '.visual-empty']) {
     assert.ok(block.includes(selector), selector);
@@ -104,5 +104,14 @@ test('panel uses the landing wordmark, no round L badge', () => {
 });
 
 test('draft editor logo has no inherited sidebar height or padding', () => {
-  assert.match(read('css/ui.css'), /body\.guest-draft \.guest-draft-home\{[^}]*height:auto;padding:0;margin:0 0 22px\}/);
+  assert.match(read('css/ui.css'), /body\.guest-draft \.guest-draft-home\{[^}]*height:auto;padding:0;margin:0\}/);
+});
+
+test('form labels are written in sentence case, and deleting an account still asks for SİL', () => {
+  const app = read('app.html');
+  const labels = [...app.slice(0, app.indexOf('id="invitation"')).matchAll(/<label[^>]*><span>([^<]+)<\/span>/g)].map(match => match[1]);
+  assert.ok(labels.length > 20);
+  for (const label of labels) assert.notEqual(label, label.toLocaleUpperCase('tr-TR'), label);
+  assert.match(app, /Onaylamak için [^<]*SİL[^<]* yazın/);
+  assert.match(read('js/app/04-account.js'), /toLocaleUpperCase\('tr-TR'\) !== 'SİL'/);
 });

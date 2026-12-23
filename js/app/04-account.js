@@ -17,7 +17,7 @@ function openModal(type) {
     const email = form.querySelector('input[type="email"]');
     email.required = true;
     email.value = LumaRsvpAccess.email();
-    email.previousElementSibling.textContent = 'E-POSTA';
+    email.previousElementSibling.textContent = 'E-posta';
     const linkGuest = LumaGuestAccess.guest;
     if (linkGuest) {
       form.elements.guestName.value = linkGuest.name || '';
@@ -34,7 +34,7 @@ function openModal(type) {
   if (type === 'upload') {
     form.insertAdjacentHTML(
       'afterbegin',
-      '<div class="field full"><label>AD SOYAD</label><input name="uploaderName" required placeholder="Adınız ve soyadınız"></div>',
+      '<div class="field full"><label>Ad soyad</label><input name="uploaderName" required placeholder="Adınız ve soyadınız"></div>',
     );
     LumaUpload.bindUploadForm(form, async (result, uploaderName) => {
       if (sessionStorage.getItem('lumaAdminJwt')) {
@@ -378,7 +378,7 @@ async function handleAccountLinks() {
   if (reset) {
     document.querySelector('.modal-card').classList.remove('media-viewer-card');
     content.innerHTML =
-      '<h2>Yeni parola belirle</h2><form id="resetPasswordForm" class="form-grid"><div class="field full"><label>YENİ PAROLA</label><input name="password" type="password" minlength="8" required></div><button class="submit-btn">Parolayı güncelle</button></form>';
+      '<h2>Yeni parola belirle</h2><form id="resetPasswordForm" class="form-grid"><div class="field full"><label>Yeni parola</label><input name="password" type="password" minlength="8" required></div><button class="submit-btn">Parolayı güncelle</button></form>';
     modal.classList.remove('hidden');
     document.getElementById('resetPasswordForm').onsubmit = async e => {
       e.preventDefault();

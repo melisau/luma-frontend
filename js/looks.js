@@ -133,16 +133,16 @@ window.LumaLooks = {
     panel.className = 'editor-panel looks-panel';
     const typeOptions = Object.entries(this.EVENT_TYPES).map(([value, label]) => `<option value="${value}">${label}</option>`).join('');
     panel.innerHTML = `<div class="editor-panel-head"><span>✧</span><div><h2>Hazır görünümler</h2><p>Ne kutladığınızı seçin; yalnızca ona uygun görünümler listelenir. Bir görünüm zarfı, davetiye renklerini ve yazı tipini birlikte ayarlar, sonra her birini ayrıca değiştirebilirsiniz.</p></div></div>
-      <label class="editor-field"><span>NE KUTLUYORSUNUZ?</span><select id="eventTypeSelect" data-presentation="event_type">${typeOptions}</select></label>
+      <label class="editor-field"><span>Ne kutluyorsunuz?</span><select id="eventTypeSelect" data-presentation="event_type">${typeOptions}</select></label>
       <input type="hidden" data-presentation="look" id="lookInput">
       <div id="lookGrid" class="look-grid" role="list"></div>
-      <label class="editor-field look-stickers-field" hidden><span>HAZIR ÇIKARTMALAR</span><select data-presentation="stickers"><option value="look">Göster · Kaydırdıkça gelir, büyür, gider</option><option value="none">Gösterme</option></select></label>
+      <label class="editor-field look-stickers-field" hidden><span>Hazır çıkartmalar</span><select data-presentation="stickers"><option value="look">Göster · Kaydırdıkça gelir, büyür, gider</option><option value="none">Gösterme</option></select></label>
       <p id="lookStatus" class="look-status" role="status"></p>`;
     document.querySelector('.opening-style-panel').before(panel);
     document.getElementById('eventTypeSelect').addEventListener('change', () => this.render());
     // The font choice belongs to the invitation (stage 2), next to its colours.
     const fontField = document.createElement('label'); fontField.className = 'editor-field font-field';
-    fontField.innerHTML = `<span>YAZI TİPİ</span><select id="fontSelect" data-presentation="font">${Object.entries(this.FONTS).map(([value, label]) => `<option value="${value}">${label}</option>`).join('')}</select>`;
+    fontField.innerHTML = `<span>Yazı tipi</span><select id="fontSelect" data-presentation="font">${Object.entries(this.FONTS).map(([value, label]) => `<option value="${value}">${label}</option>`).join('')}</select>`;
     document.querySelector('.invitation-colors-panel .editor-more').before(fontField);
     document.getElementById('fontSelect').addEventListener('change', () => { LumaPresentation.apply(LumaPresentation.readEditor()); window.LumaEditorPreview?.schedule(); });
     this.render();

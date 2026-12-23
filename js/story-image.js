@@ -125,7 +125,7 @@ window.LumaStoryImage = {
   async open(inv) {
     const modal = document.getElementById('modal'), content = document.getElementById('modalContent');
     document.querySelector('.modal-card').classList.remove('media-viewer-card');
-    content.innerHTML = '<p class="invite-kicker">PAYLAŞIM GÖRSELİ</p><h2>Instagram hikâyesi</h2><p class="story-help">Davetiyenizin isimleri, tarihi, yeri, renkleri ve kapak fotoğrafıyla hazırlanır. Hikâyeye ekledikten sonra Instagram\'ın “Bağlantı” çıkartmasıyla davet bağlantınızı ekleyebilirsiniz; kişiye özel davetiyelerde misafirler kendi bağlantılarıyla açar.</p><div class="story-preview" id="storyPreview" role="status">Görsel hazırlanıyor...</div><div class="story-actions"><button type="button" class="create-btn hidden" id="shareStory">Paylaş</button><a class="ghost-btn" id="downloadStory" download>Görseli indir</a></div>';
+    content.innerHTML = '<p class="invite-kicker">Paylaşım görseli</p><h2>Instagram hikâyesi</h2><p class="story-help">Davetiyenizin isimleri, tarihi, yeri, renkleri ve kapak fotoğrafıyla hazırlanır. Hikâyeye ekledikten sonra Instagram\'ın “Bağlantı” çıkartmasıyla davet bağlantınızı ekleyebilirsiniz; kişiye özel davetiyelerde misafirler kendi bağlantılarıyla açar.</p><div class="story-preview" id="storyPreview" role="status">Görsel hazırlanıyor...</div><div class="story-actions"><button type="button" class="create-btn hidden" id="shareStory">Paylaş</button><a class="ghost-btn" id="downloadStory" download>Görseli indir</a></div>';
     modal.classList.remove('hidden');
     const holder = document.getElementById('storyPreview');
     try {

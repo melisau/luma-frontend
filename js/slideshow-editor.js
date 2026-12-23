@@ -42,7 +42,7 @@ window.LumaSlideshowEditor = {
     const modal = document.getElementById('modal'), content = document.getElementById('modalContent');
     document.querySelector('.modal-card').classList.remove('media-viewer-card');
     document.querySelector('.modal-card').classList.add('slideshow-editor-card');
-    content.innerHTML = '<div class="slideshow-editor"><p class="invite-kicker">SLAYT GÖSTERİSİ</p><h2>Anılarınızdan bir gösteri</h2><p class="slideshow-help">Fotoğraflar seçtiğiniz sırayla, geçişlerle tam ekranda oynar. Salon ekranında açabilir, isterseniz misafirlerinizin de davetiyeden izlemesine izin verebilirsiniz. Misafirlerin yüklediği fotoğraflar ancak Galeri\'de onayladıktan sonra eklenebilir.</p><div id="slideshowEditorBody" role="status">Yükleniyor...</div></div>';
+    content.innerHTML = '<div class="slideshow-editor"><p class="invite-kicker">Slayt gösterisi</p><h2>Anılarınızdan bir gösteri</h2><p class="slideshow-help">Fotoğraflar seçtiğiniz sırayla, geçişlerle tam ekranda oynar. Salon ekranında açabilir, isterseniz misafirlerinizin de davetiyeden izlemesine izin verebilirsiniz. Misafirlerin yüklediği fotoğraflar ancak Galeri\'de onayladıktan sonra eklenebilir.</p><div id="slideshowEditorBody" role="status">Yükleniyor...</div></div>';
     modal.classList.remove('hidden');
     try { this.state = await this.load(token); this.render(); } catch (error) { document.getElementById('slideshowEditorBody').textContent = error.message; }
   },
@@ -59,9 +59,9 @@ window.LumaSlideshowEditor = {
     const s = this.state, body = document.getElementById('slideshowEditorBody');
     body.innerHTML = `
       <div class="slideshow-settings">
-        <label><span>BAŞLIK</span><input id="ssTitle" maxlength="120" placeholder="Boş bırakırsanız etkinlik adı"></label>
-        <label><span>GEÇİŞ</span><select id="ssTransition"><option value="fade">Yumuşak geçiş</option><option value="zoom">Yavaş yakınlaşma</option><option value="slide">Kayarak</option><option value="mix">Karışık</option></select></label>
-        <label><span>HER FOTOĞRAF</span><select id="ssSeconds">${[4, 5, 6, 8, 10, 12].map(n => `<option value="${n}">${n} saniye</option>`).join('')}</select></label>
+        <label><span>Başlık</span><input id="ssTitle" maxlength="120" placeholder="Boş bırakırsanız etkinlik adı"></label>
+        <label><span>Geçiş</span><select id="ssTransition"><option value="fade">Yumuşak geçiş</option><option value="zoom">Yavaş yakınlaşma</option><option value="slide">Kayarak</option><option value="mix">Karışık</option></select></label>
+        <label><span>Her fotoğraf</span><select id="ssSeconds">${[4, 5, 6, 8, 10, 12].map(n => `<option value="${n}">${n} saniye</option>`).join('')}</select></label>
         <label class="slideshow-check"><input type="checkbox" id="ssAuto"><span>Onayladığım yeni fotoğrafları sona kendiliğinden ekle</span></label>
         <label class="slideshow-check"><input type="checkbox" id="ssCaptions"><span>Fotoğrafı ekleyenin adını ve notunu göster</span></label>
         <label class="slideshow-check"><input type="checkbox" id="ssGuests"><span>Misafirlerim davetiyeden izleyebilsin</span></label>
