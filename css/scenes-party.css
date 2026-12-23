@@ -59,6 +59,7 @@
 .invitation[data-scene=newyear][data-kind=gece] .invite-hero{background:radial-gradient(90vmax 70vmax at 50% 80%,color-mix(in srgb,var(--invite-background),#4a66c4 46%),#0000 72%),var(--invite-background)}
 .invitation[data-scene=newyear] .hero-copy{padding-top:max(21svh,158px)}
 .newyear-stage .garland{top:-8.5svh}
+@media(min-aspect-ratio:1/1){.newyear-stage .garland{top:-10.5svh}}
 .newyear-stage .garland{transform:translateY(calc(var(--cover,0)*-9svh))}
 .bauble-row{--n:min(calc(82cqw/max(2,var(--count,2))),62cqh)}
 .bauble-row .bauble{position:relative;width:var(--n);container-type:inline-size;margin-inline:.6cqw;transform-origin:50% -70%;rotate:calc((.5 - var(--pin,.5))*(14deg - var(--i)*6deg));top:calc((var(--i) - .5)*3cqh)}
