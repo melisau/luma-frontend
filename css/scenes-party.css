@@ -262,7 +262,7 @@
 .column-left{left:-7.5svh;transform:translateX(calc(var(--cover,0)*-16vw))}
 .column-right{right:-5svh;height:34svh;transform:translateX(calc(var(--cover,0)*16vw))}
 .trip-winter{--u:min(6vw,5.4svh);background:linear-gradient(#7db2e2,#bcd9ef 48%,#e9f2f9 72%)}
-.peaks{position:absolute;left:50%;bottom:24svh;width:max(190vw,120svh);translate:-50% 0;transform:translateX(calc(var(--cover,0)*-5vw))}
+.peaks{position:absolute;left:50%;bottom:20svh;width:max(190vw,120svh);translate:-50% 0;transform:translateX(calc(var(--cover,0)*-5vw))}
 .peaks img{display:block;width:100%;-webkit-mask:linear-gradient(#000 80%,#0000);mask:linear-gradient(#000 80%,#0000)}
 .roll-firs{--tile:calc(var(--u)*27);--high:.253;--low:0px;--time:0s;background-image:url('../assets/images/opening/party/firs.webp')}
 .trip-winter::after{content:"";position:absolute;inset:auto 0 0;height:0}
@@ -442,7 +442,7 @@
 .invitation[data-scene=card] :is(.hero-rsvp,.hero-date,.hero-place){display:none}
 .invitation[data-scene=card] .invite-hero{background:radial-gradient(90vmax 80vmax at 40% 20%,#fff,color-mix(in srgb,var(--invite-background),var(--invite-details-background) 50%) 60%,var(--invite-details-background))}
 .invitation[data-scene=card] .hero-copy h1{font-family:'Great Vibes',cursive;font-weight:400;letter-spacing:0;line-height:1.08;font-size:clamp(46px,min(17vw,calc(560vw/var(--letters,20)),11svh),116px)}
-.card-stage .pop-table{--card:min(86vw,46svh);top:62svh;--turn:calc(var(--lean,0)*1deg + var(--cover,0)*-16deg)}
+.card-stage .pop-table{--card:min(78vw,46svh);top:62svh;--turn:calc(var(--lean,0)*1deg + var(--cover,0)*-16deg)}
 .invitation[data-scene=card] .story-section{padding:18svh 28px 12svh}
 .invitation[data-scene=card] .story-section>#inviteStoryText{max-width:30ch;font:500 clamp(25px,6.9vw,36px)/1.42 'Cormorant Garamond',Georgia,serif}
 .photo-print{width:min(74vw,400px);margin:12svh auto 0;padding:14px 14px 54px;background:#fff;box-shadow:0 30px 50px -24px #4a2f2c80,0 2px 6px #4a2f2c1f;transform:rotate(calc((var(--pass,.5) - .5)*-9deg - 2deg))}
