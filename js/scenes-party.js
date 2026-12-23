@@ -557,7 +557,7 @@
     winter: 'kis',
   };
   // The names stay while the browser keeps pictures for a month, so a new cut raises the number.
-  const CUT = '?v=2';
+  const CUT = '?v=3';
   const cut = name =>
     `${IMAGES}trip/${name}${matchMedia('(min-aspect-ratio:1/1)').matches ? '-genis' : ''}`;
   const film = mode => {
