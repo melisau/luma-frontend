@@ -890,7 +890,7 @@ function leaveSampleInvitation() {
   let fromHome = false;
   try {
     const from = new URL(document.referrer);
-    fromHome = from.origin === location.origin && /index\.html$|\/$/.test(from.pathname);
+    fromHome = from.origin === location.origin && /(index|ana-[12])\.html$|\/$/.test(from.pathname);
   } catch {}
   const home = () => location.replace('index.html#invitations');
   if (!fromHome || sampleDepth < 2) {

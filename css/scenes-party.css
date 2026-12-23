@@ -231,6 +231,8 @@
 
 /* ---- Tur ---- */
 .trip{position:absolute;inset:0;overflow:hidden;background:#101c2e}
+/* The editor preview runs no scripts, and browsers then draw their own play buttons over a film. */
+.trip>video::-webkit-media-controls{display:none!important}
 .trip>:is(video,.trip-photo){display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%)}
 .trip::after{content:"";position:absolute;inset:0;background:var(--shade)}
 .trip-ship{--at:50% 10%;--shade:linear-gradient(#0000 46%,#0b1226c7 82%)}
