@@ -45,7 +45,7 @@
 .garland-part>img{display:block;width:100%}
 .garland-part+.garland-part{display:none;position:absolute;top:0;left:-96%;width:100%}
 .garland-part+.garland-right{left:96%}
-@media(min-aspect-ratio:1/1){.garland{width:max(37vw,52svh);top:-7svh}.newyear-opening .party-names{top:19svh}.newyear-opening .clock{--clock:46svh}.invitation[data-scene=newyear] .hero-copy{padding-top:24svh}.newyear-stage .clock{bottom:-22svh}.garland-part+.garland-part{display:block}}
+@media(min-aspect-ratio:1/1){.garland{width:max(37vw,52svh);top:-10.5svh}.newyear-opening .party-names{top:19svh}.newyear-opening .clock{--clock:46svh}.invitation[data-scene=newyear] .hero-copy{padding-top:24svh}.newyear-stage .clock{bottom:-22svh}.garland-part+.garland-part{display:block}}
 .garland .bauble{position:absolute;width:var(--s);translate:-50% 0;transform-origin:50% -10%}
 .bauble>img{display:block;width:100%}
 .clock{position:absolute;left:50%;aspect-ratio:1;width:var(--clock);translate:-50% 0}
