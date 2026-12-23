@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><body style="margin:0;background:#ddd"><div id=f style="display:flex;flex-wrap:wrap;gap:0" ></div><p style="font-size:11px">sahne</p><script>
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#ddd;overflow:hidden"><div id=f style="display:flex;flex-wrap:wrap;gap:0" ></div><p style="font-size:11px">sahne</p><script>
 // ?s=samples&g=states : a state is ac900 (900 ms after the tap, frozen) or a place in the invitation
 const q=new URLSearchParams(location.search),w=+q.get('w')||360,h=+q.get('h')||800,z=+q.get('z')||1,gap=q.has('z')?0:6,S=q.get('s').split(','),G=(q.get('g')||'kapali').split(','),n=Math.max(S.length,G.length);
 const P={kapak:['#inviteHero',0],yarim:['#inviteHero',.45],hikaye:['#story',-.1],hikaye2:['#story',.5],sayac:['#inviteCountdown',.4],bilgi:['#details',0],bilgi2:['#details',.7],program:['.logistics-section',-.1],yanit0:['.scene-reply',.12],yanit:['.scene-reply',.4],yanit2:['.scene-reply',.78],ani:['#memories',0],foto:['.photo-print',-.2]};
