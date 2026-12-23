@@ -56,7 +56,11 @@
     });
     tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
     updateRail();
+    // Coming back from a sample invitation shows the same kind of event again.
+    try { history.replaceState({ ...history.state, tab: tab.id }, ''); } catch {}
   }
+  const last = tabs.find(tab => tab.id === history.state?.tab);
+  if (last && last !== tabs[0]) pick(last);
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => pick(tab));
     tab.addEventListener('keydown', event => {

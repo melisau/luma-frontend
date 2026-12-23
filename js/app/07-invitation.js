@@ -103,7 +103,7 @@ function countdownValues(date) {
 }
 LumaGallery.bindFavoriteFilter();
 LumaGallery.bindStatusFilters();
-if (sessionStorage.getItem('lumaAdminJwt')) document.documentElement.classList.add('luma-booting');
+if (hasAdminSession()) document.documentElement.classList.add('luma-booting');
 initializeAccess();
 (async () => {
   try {
@@ -119,7 +119,7 @@ initializeAccess();
         return;
       }
       hydrateEventUI();
-    } else if (sessionStorage.getItem('lumaAdminJwt')) {
+    } else if (hasAdminSession()) {
       await syncBackendEvents();
       await refreshAdminProfile();
       await loadContacts();

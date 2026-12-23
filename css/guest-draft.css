@@ -14,3 +14,13 @@ body.guest-draft .guest-draft-auth-actions{display:flex}
 body.guest-draft #invitation [data-modal="rsvp"],body.guest-draft #invitation #calendarBtn{display:none!important}
 body.guest-draft #memories [data-modal]:disabled{opacity:.65;cursor:not-allowed}
 body.guest-draft #invitation::before{content:'ÖN İZLEME · Paylaşmak için davetiyeni kaydet';position:sticky;top:0;z-index:100;display:block;padding:9px 16px;text-align:center;background:#fff7e8;color:#614c2e;font:600 11px Manrope,sans-serif;letter-spacing:.05em}
+/* A sample opened from the home page: the way back and the way on stay on top, over the closed invitation too. */
+.sample-bar{position:fixed;z-index:5100;top:max(14px,env(safe-area-inset-top));right:14px;display:flex;align-items:center;gap:8px}
+.sample-bar[hidden]{display:none}
+.sample-bar button{height:44px;border:0;border-radius:22px;background:#fffffff2;color:#1c2b25;font:600 14px/1 Manrope,Arial,sans-serif;box-shadow:0 2px 14px #0000002e;cursor:pointer}
+.sample-bar button:hover{background:#fff}
+.sample-bar button:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #1c2b25}
+#sampleUse{padding:0 18px}#sampleClose{width:44px;font-size:24px;font-weight:400}
+body.sample-open #invitation::before,body.sample-open #closeInvite{display:none!important}
+html.sample-loading #dashboard{visibility:hidden}
+body:has(#modal:not(.hidden)) .sample-bar{display:none}

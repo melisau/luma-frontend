@@ -39,8 +39,14 @@ let guestDraftSnapshot = null,
   guestDraftPending = false;
 let reviewedEditorSignature = null,
   activeEditorPreviewSignature = null;
+// A sample invitation opened from the home page (/app.html?ornek=kapi). Someone who is signed in sees it too, and
+// their own event stays out of it.
+let sampleOpen = !LumaConfig.publicEventToken() && isSampleRequest();
+function hasAdminSession() {
+  return !sampleOpen && Boolean(sessionStorage.getItem('lumaAdminJwt'));
+}
 function isGuestDraft() {
-  return !LumaConfig.publicEventToken() && !sessionStorage.getItem('lumaAdminJwt');
+  return !LumaConfig.publicEventToken() && !hasAdminSession();
 }
 function captureGuestDraft() {
   const form = document.getElementById('inviteEditorForm');
@@ -166,6 +172,10 @@ function openInvitation() {
   }
 }
 function closeInvitation() {
+  if (sampleOpen) {
+    leaveSampleInvitation();
+    return;
+  }
   if (activeEditorPreviewSignature && !invitation.classList.contains('hidden'))
     reviewedEditorSignature = activeEditorPreviewSignature;
   activeEditorPreviewSignature = null;

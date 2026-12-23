@@ -399,7 +399,7 @@ async function handleAccountLinks() {
 handleAccountLinks();
 function initializeAccess() {
   const publicToken = LumaConfig.publicEventToken();
-  const loggedIn = Boolean(sessionStorage.getItem('lumaAdminJwt'));
+  const loggedIn = hasAdminSession();
   if (publicToken) {
     document.getElementById('authScreen').classList.add('hidden');
     dashboard.classList.add('hidden');
