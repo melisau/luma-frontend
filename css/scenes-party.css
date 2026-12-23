@@ -234,10 +234,10 @@
 .trip>:is(video,.trip-photo){display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%)}
 .trip::after{content:"";position:absolute;inset:0;background:var(--shade)}
 .trip-ship{--at:46% 50%;--shade:linear-gradient(#0000 46%,#0b1226c7 82%)}
-.trip-bus{--shade:linear-gradient(#0d1a2699,#0d1a2659 34%,#0000 56%)}
+.trip-bus{--shade:linear-gradient(#0d1a2673,#0d1a2633 34%,#0000 50%)}
 .trip-seaside{--shade:linear-gradient(#04384a59,#04384a26 40%,#0000 55%)}
-.trip-history{--shade:linear-gradient(#0f264a8c,#0f264a4d 34%,#0000 52%)}
-.trip-winter{--shade:linear-gradient(#10254a80,#10254a40 38%,#0000 60%)}
+.trip-history{--shade:linear-gradient(#0f264a66,#0f264a26 34%,#0000 48%)}
+.trip-winter{--shade:linear-gradient(#10254a59,#10254a1f 36%,#0000 50%)}
 .trip:has(.trip-photo){--shade:linear-gradient(#0d1a2640,#0000 40%)}
 .ticket{position:absolute;left:50%;top:46%;width:min(80vw,42svh,380px);translate:-50% -50%;filter:drop-shadow(0 26px 26px #0a1a2a59);container-type:inline-size;rotate:-2deg}
 .ticket>div{position:relative;background:url('../assets/images/paper/cotton-paper.webp') center/420px,#fbf6ea;background-blend-mode:multiply;color:#22303c}
@@ -250,8 +250,8 @@
 .ticket-wish{opacity:.72;white-space:nowrap}
 .ticket-code{grid-area:1/2/3/3;width:min(96px,27cqw);height:46px;background:repeating-linear-gradient(90deg,#22303c 0 2px,#0000 2px 5px,#22303c 5px 6px,#0000 6px 10px,#22303c 10px 13px,#0000 13px 15px)}
 .invitation[data-scene=tour]{--serif:'Playfair Display',Georgia,serif}
-.invitation[data-scene=tour] .hero-copy,.invitation[data-scene=tour] .hero-copy>*{color:#fff}
-.invitation[data-scene=tour] .hero-copy>*{text-shadow:0 1px 3px #0006,0 2px 26px #0007}
+.invitation[data-scene=tour][data-trip] .hero-copy,.invitation[data-scene=tour][data-trip] .hero-copy>*{color:#fff}
+.invitation[data-scene=tour][data-trip] .hero-copy>*{text-shadow:0 1px 3px #0006,0 2px 26px #0007}
 .invitation[data-scene=tour] .hero-copy .hero-rsvp{text-shadow:none!important}
 .invitation[data-scene=tour] .hero-copy{padding-top:max(8svh,54px)}
 .tour-opening:is([data-trip=ship],[data-trip=bus]) .ticket{top:63%}
@@ -263,7 +263,7 @@
 .invitation[data-scene=tour] .detail-grid article{margin:0 0 18px;padding:34px 24px;border-radius:16px;background:var(--invite-background)}
 .invitation[data-scene=tour] .party-pin{padding-top:12svh}
 .invitation[data-scene=tour] .party-pin h2{max-width:14ch}
-.invitation[data-scene=tour] .party-pin h2{color:#fff;text-shadow:0 1px 3px #0006,0 2px 26px #0007}
+.invitation[data-scene=tour][data-trip] .party-pin h2{color:#fff;text-shadow:0 1px 3px #0006,0 2px 26px #0007}
 @media(min-aspect-ratio:5/4){.invitation[data-scene=baby] .party-pin .air-balloon{left:72%}}
 @media(prefers-reduced-motion:no-preference){
 .trip-photo{animation:arrive 16s ease-out both;transform-origin:62% 46%}
