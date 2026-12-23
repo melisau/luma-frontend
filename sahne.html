@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;font:14px sans-serif;background:#ddd"><div id=b style="height:34px"></div><div id=f style="display:flex;gap:6px"></div><script>
+const q=new URLSearchParams(location.search),w=q.get('w')||360,h=q.get('h')||900,F=q.get('s').split(',').map(s=>{const i=document.createElement('iframe');i.src='app.html?ornek='+s;i.style.cssText=`width:${w}px;height:${h}px;border:0;flex:none`;f.append(i);return i});
+const btn=(t,g)=>{const x=document.createElement('button');x.textContent=t;x.onclick=g;b.append(x)};
+const each=g=>F.forEach(i=>{const d=i.contentDocument,r=d.getElementById('invitation');g(d,r,i.contentWindow)});
+btn('Ac',()=>each(d=>d.querySelector('.scene-open')?.click()));
+for(const [t,sel,k] of [['Kapak','#inviteHero',0],['Kapak yarim','#inviteHero',.45],['Hikaye','#story',.2],['Sayac','#inviteCountdown',.45],['Bilgi','#details',.1],['Bilgi alt','#details',.9],['Program','.logistics-section',0],['Yanit bas','.scene-reply',.15],['Yanit','.scene-reply',.5],['Yanit son','.scene-reply',.8],['Ani','#memories',0]])btn(t,()=>each((d,r)=>{const e=r.querySelector(sel);if(e)r.scrollTo({top:r.scrollTop+e.getBoundingClientRect().top+k*r.clientHeight*(sel=='#inviteCountdown'||sel=='.scene-reply'?.82:1),behavior:'instant'})}));
+</script>

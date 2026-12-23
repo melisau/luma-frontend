@@ -24,6 +24,25 @@ window.LumaConfig = {
   defaultCovers: {
     corporate: 'assets/images/covers/corporate.webp',
     birthday: 'assets/images/covers/birthday.webp',
+    baby_shower: 'assets/images/covers/baby.webp',
+    new_year: 'assets/images/covers/newyear.webp',
+    halloween: 'assets/images/covers/halloween.webp',
+    party: 'assets/images/covers/party.webp',
+    concert: 'assets/images/covers/concert.webp',
+    travel: 'assets/images/covers/travel.webp',
+    greeting: 'assets/images/covers/greeting.webp',
+  },
+  // What each of those pictures shows.
+  coverAlts: {
+    corporate: 'Dolu bir salona bakan kürsü mikrofonu',
+    birthday: 'Balonların önünde puanlı mumlu doğum günü pastası',
+    baby: 'Bulutların arasında balonla yükselen oyuncak ayı',
+    newyear: 'Çam dallarının altında gece yarısını gösteren saat',
+    halloween: 'Ay ışığında yanan balkabakları',
+    party: 'Işık saçan aynalı küre',
+    concert: 'Işıkları yanan konser sahnesi ve seyirciler',
+    travel: 'Açık denizde ilerleyen gemi',
+    greeting: 'Güllerden bir buket',
   },
   coverFor(eventType) {
     return this.defaultCovers[eventType] || this.defaultCover;
@@ -33,8 +52,8 @@ window.LumaConfig = {
   },
   coverAlt(src) {
     if (!this.isDefaultCover(src)) return '';
-    if (src.includes('/corporate.')) return 'Dolu bir salona bakan kürsü mikrofonu';
-    if (src.includes('/birthday.')) return 'Balonların önünde puanlı mumlu doğum günü pastası';
+    const name = src.match(/\/covers\/([a-z]+)\.webp/)?.[1];
+    if (Object.hasOwn(this.coverAlts, name || '')) return this.coverAlts[name];
     return 'Akdeniz bahçesinde yürüyen gelin ve damat';
   },
 

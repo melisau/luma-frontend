@@ -37,6 +37,31 @@ window.LumaWording = {
       { tagline: 'Kalplerimiz şimdiden onunla dolu', title: 'Bebeğimizi bekliyoruz', story: 'Minik ayak sesleri çok yakında evimizi dolduracak. Bu güzel bekleyişi birlikte kutlamaya ne dersiniz?' },
       { tagline: 'Hoş geldin bebek', title: 'Tatlı bir kutlama', story: 'Hayatımıza girecek bu küçük mucize için dualarınızı ve sevginizi bekliyoruz. Baby shower partimizde buluşalım.' }
     ],
+    new_year: [
+      { tagline: 'Yeni yıla birlikte girelim', title: 'Gece yarısına az kaldı', story: 'Bir yılı güzel bir sofrayla uğurluyoruz. Müzik, sıcak içecekler ve gece yarısı için geri sayım hazır; eksik olan bir tek sizsiniz.' },
+      { tagline: 'Eski yıla veda, yenisine merhaba', title: 'Yılbaşı partimize bekliyoruz', story: 'Yılın son akşamını sevdiklerimizle geçirmek istiyoruz. Dileklerinizi yanınıza alın, yeni yılı aynı masada karşılayalım.' }
+    ],
+    halloween: [
+      { tagline: 'Bu gece ışıklar sönüyor', title: 'Cadılar gecesine davetlisiniz', story: 'Balkabakları oyuldu, mumlar yakıldı. En ürkütücü kostümünüzü giyin; kapıyı çaldığınızda sizi bir şeker ya da bir şaka bekliyor.' },
+      { tagline: 'Cesareti olan gelsin', title: 'Karanlık çökünce buluşuyoruz', story: 'Perili bir akşam, tuhaf içecekler ve en iyi kostüme ödül var. Yalnız gelmeyin, yolda sizi izleyen biri olabilir.' }
+    ],
+    party: [
+      { tagline: 'Müziği açıyoruz, siz de gelin', title: 'Bu gece dans var', story: 'Işıklar kısık, ses yüksek. Sevdiğimiz şarkıları bir listede topladık; pistte yeriniz hazır.' },
+      { tagline: 'Bahaneye gerek yok', title: 'Parti veriyoruz', story: 'Uzun zamandır bir araya gelmedik. Güzel müzik, atıştırmalıklar ve bolca sohbet için sizi bekliyoruz.' }
+    ],
+    concert: [
+      { tagline: 'Sahne ışıkları yanıyor', title: 'Canlı müzik gecesi', story: 'Aylardır üzerinde çalıştığımız şarkıları ilk kez sizin önünüzde çalacağız. Kapılar bir saat önce açılıyor, ön sıralar erken gelenlerin.' },
+      { tagline: 'Bu şarkılar sizinle güzel', title: 'Konserimize davetlisiniz', story: 'Bir akşam boyunca telefonları cebimize koyup birlikte söyleyelim. Sizi seyircilerin arasında görmek istiyoruz.' }
+    ],
+    travel: [
+      { tagline: 'Çantanızı hazırlayın', title: 'Birlikte yola çıkıyoruz', story: 'Rota belli, yerler ayrıldı. Yol boyunca güzel manzaralar, iyi yemekler ve bolca fotoğraf molası var. Bu geziyi sizinle yapmak istiyoruz.' },
+      { tagline: 'Bir yolculuğa davetlisiniz', title: 'Yol arkadaşımız olun', story: 'Birkaç günlüğüne her şeyi geride bırakıp yeni yerler görmeye gidiyoruz. Programı aşağıda bulabilirsiniz; gerisi yolda belli olur.' }
+    ],
+    greeting: [
+      { tagline: 'Seni düşünüyorum', title: 'İyi ki varsın', story: 'Bazı şeyleri her gün söylemiyoruz ama bilmeni isterim: hayatımda olduğun için çok şanslıyım. Bugün senin günün, yüzünden gülümseme eksik olmasın.' },
+      { tagline: 'Küçük bir kart, kocaman bir sevgi', title: 'Kutlu olsun', story: 'Bu güzel günde yanında olamasam da kalbim seninle. Yeni yaşın, yeni başlangıçların ve bütün hayallerin için en güzel dileklerimle.' },
+      { tagline: 'Kalpten bir teşekkür', title: 'Teşekkür ederim', story: 'Yaptıkların için ne kadar minnettar olduğumu anlatmaya kelimeler yetmez. Desteğin, sabrın ve o güzel gülüşün için teşekkür ederim.' }
+    ],
     corporate: [
       { tagline: 'Sizi aramızda görmekten memnuniyet duyarız', title: 'Davetimiz', story: 'Kurumumuzun bu önemli etkinliğinde iş ortaklarımızı, dostlarımızı ve meslektaşlarımızı ağırlamaktan onur duyacağız. Katılımınızı rica ederiz.' },
       { tagline: 'Birlikte daha ileriye', title: 'Lansman davetiyesi', story: 'Yeni projemizi ilk kez sizlerle paylaşacağımız bu buluşmada yerinizi ayırdık. Programa ilişkin ayrıntıları aşağıda bulabilirsiniz.' },
