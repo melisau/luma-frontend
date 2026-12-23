@@ -29,6 +29,7 @@ const SAMPLE_LOOKS = {
   tebrik: 'tebrik-cicek',
   kalp: 'tebrik-kalp',
   kutlama: 'tebrik-kutlama',
+  resmi: 'tebrik-resmi',
 };
 function sampleLook() {
   const name = new URLSearchParams(location.search).get('ornek') || '';

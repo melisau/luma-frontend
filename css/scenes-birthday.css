@@ -182,7 +182,9 @@
 .castle-opening[data-kind=buz]{--wall:#DCE8F7;--ink:#33489B}
 .castle-opening .party-names,.invitation[data-scene=castle] .hero-copy h1{font-family:'Great Vibes','Cormorant Garamond',cursive;font-weight:400;letter-spacing:0;line-height:1.08}
 .castle-opening .party-names{font-size:clamp(32px,min(14vw,calc(350vw/var(--letters,20))),88px)}
-.castle-front.scene-open :is(canvas,img){position:absolute;left:50%;top:55%;width:min(100vw,54svh);aspect-ratio:600/1068;translate:-50% -50%}
+.castle-front.scene-open :is(canvas,.castle-cover){position:absolute;left:50%;top:55%;width:min(100vw,54svh);aspect-ratio:600/1068;translate:-50% -50%}
+.castle-cover svg{display:block;width:100%;height:100%}
+.castle-opening.is-open .castle-cover{opacity:0;transition:opacity .16s .1s}
 .castle-opening .scene-hint{color:#fff;background:var(--ink)}
 .invitation[data-scene=castle]{--sky:#D3B6E2;--glow:#FFE2A8;--night:#2B2358;--shut:calc(min(100vw,(100svh - 178px)*.6))}
 .invitation[data-scene=castle][data-kind=buz]{--sky:#A9C0EE;--night:#1B2A5C}
@@ -211,8 +213,7 @@
 .invitation[data-scene=castle] .hero-copy .hero-rsvp{position:absolute;left:50%;top:calc(100svh - 74px);translate:-50% 0;margin:0;white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){
 .castle-opening.is-open canvas{transform:var(--land,none);transition:transform 1.9s cubic-bezier(.5,0,.2,1) .25s}
-.castle-opening{transition:background-color .5s 1.9s}
-.castle-opening.is-open{animation:castle-off .5s 2.45s both}
+.castle-opening.is-open{animation:castle-off .4s 2.15s both}
 .invitation[data-scene=castle]{--late:2.1s}
 }
 @keyframes castle-off{to{opacity:0}}
@@ -226,7 +227,7 @@
 .invitation[data-scene=castle] .party-photo i{border-radius:50% 50% 14px 14px/40% 40% 14px 14px;box-shadow:0 0 0 7px #fff,0 0 0 9px #D9A84F,0 30px 50px -26px #0009}
 .invitation[data-scene=castle] .invite-countdown{background:linear-gradient(var(--invite-background),var(--invite-countdown-background) 24%)}
 .drop-crown{z-index:2;display:grid;place-items:start center;pointer-events:none}
-.drop-crown img{width:min(48vw,300px);--on:min(1,calc(var(--pin,1)*1.7));transform:translateY(calc((1 - var(--on))*-46svh + var(--on)*2svh)) rotate(calc((1 - var(--on))*-38deg - 5deg));filter:drop-shadow(0 12px 10px #54265f45)}
+.drop-crown img{width:min(48vw,300px);--on:min(1,calc(var(--pin,1)*1.7));/* It comes down inside its own place: higher up the edge of the section would cut it in two. */opacity:clamp(0,calc(var(--on)*3),1);transform:translateY(calc((1 - var(--on))*-3svh + 2svh)) scale(calc(.5 + var(--on)*.5)) rotate(calc((1 - var(--on))*-38deg - 5deg));filter:drop-shadow(0 12px 10px #54265f45)}
 .invitation[data-scene=castle] #publicCountdown span:first-child b{position:static;width:auto;height:auto;clip-path:none;overflow:visible;display:block;font:500 clamp(130px,43vw,270px)/.9 'Playfair Display',Georgia,serif;letter-spacing:-.04em;font-variant-numeric:lining-nums!important}
 .invitation[data-scene=castle] .invite-countdown{--row:min(23svh,190px)}
 .invitation[data-scene=castle] #publicCountdown{height:330px;margin:calc(-1*(96px + 23svh)) 0 calc(23svh - 234px)}

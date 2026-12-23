@@ -761,7 +761,11 @@ window.LumaScenes = {
   drive(root) {
     const screen = root.clientHeight;
     if (!screen) return;
+    // Every position is read first and written afterwards: reading after writing makes the browser work
+    // the whole page out again in the middle of a frame, and scrolling stutters on a phone.
+    const moveStickers = root.readStickers?.();
     if (this.calm()) {
+      moveStickers?.();
       root.querySelectorAll(this.TIMED).forEach(el => el.style.setProperty('--p', 1));
       root.querySelectorAll('[data-reveal]').forEach(el => el.style.setProperty('--q', 1));
       if (root.dataset.scene === 'stamp') root.style.setProperty('--cover', 1);
@@ -771,24 +775,29 @@ window.LumaScenes = {
       return;
     }
     const origin = root.getBoundingClientRect().top;
-    root.style.setProperty('--cover', Math.min(1, Math.max(0, root.scrollTop / screen)).toFixed(4));
+    const scrolled = root.scrollTop,
+      cover = () =>
+        root.style.setProperty('--cover', Math.min(1, Math.max(0, scrolled / screen)).toFixed(4));
     if (root.dataset.scene === 'stamp') {
+      moveStickers?.();
+      cover();
       this.driveStamp(root, screen, origin);
       return;
     }
-    if (root.dataset.scene === 'letter') this.driveLetter(root, screen, origin);
-    if (root.dataset.scene === 'badge') this.driveBadge(root, screen, origin);
-    this.THEMES[root.dataset.scene]?.drive?.(root, screen, origin);
-    // Read every position first, then write, so scrolling never forces layout twice.
     const measure = (selector, name) =>
       [...root.querySelectorAll(selector)].map(el => {
         const box = el.getBoundingClientRect();
         return [el, name, this.progress(box.top - origin, box.height, screen)];
       });
     const values = [...measure(this.TIMED, '--p'), ...measure('[data-reveal]', '--q')];
+    this.THEMES[root.dataset.scene]?.drive?.(root, screen, origin);
+    cover();
+    if (root.dataset.scene === 'letter') this.driveLetter(root, screen, origin);
+    if (root.dataset.scene === 'badge') this.driveBadge(root, screen, origin);
+    moveStickers?.();
     for (const [el, name, value] of values) el.style.setProperty(name, value.toFixed(4));
     if (root.dataset.scene === 'curtain')
-      root.style.setProperty('--swing', this.swing(root.scrollTop / screen).toFixed(4));
+      root.style.setProperty('--swing', this.swing(scrolled / screen).toFixed(4));
   },
   // The stage lights turn from one side (-1) to the other (1) and back every two and a half screens.
   swing(screens) {

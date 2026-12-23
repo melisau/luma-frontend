@@ -125,6 +125,9 @@ window.LumaLooks = {
     { id: 'tebrik-kutlama', name: 'Tebrik Kartı · Kutlama', note: 'Balonlar ve hediye kutusu; doğum günü, mezuniyet, yeni iş', types: ['greeting'], solo: true, font: 'script', opening: 'greeting_card',
       envelope: { envelope_color: '#25463B', paper_color: '#24467A', ribbon_color: '#718CA2' },
       palette: { background: '#F8FBFF', text: '#22344D', heading: '#24467A', hero_text: '#FFFFFF', details_background: '#E0EAF5', memory_background: '#F8FBFF', memory_text: '#22344D', badge_background: '#24467A', badge_text: '#FFFFFF', button_background: '#24467A', button_text: '#FFFFFF', countdown_background: '#F8FBFF', countdown_text: '#22344D' } },
+    { id: 'tebrik-resmi', name: 'Tebrik Kartı · Resmi', note: 'Grafit ve altın; yeni iş, terfi, iş arkadaşları', types: ['greeting'], solo: true, font: 'classic', opening: 'greeting_card',
+      envelope: { envelope_color: '#25463B', paper_color: '#23262B', ribbon_color: '#718CA2' },
+      palette: { background: '#FAF8F3', text: '#2F333A', heading: '#23262B', hero_text: '#FFFFFF', details_background: '#E6E2D8', memory_background: '#FAF8F3', memory_text: '#2F333A', badge_background: '#23262B', badge_text: '#FFFFFF', button_background: '#23262B', button_text: '#FFFFFF', countdown_background: '#FAF8F3', countdown_text: '#2F333A' } },
     { id: 'perde-gece', name: 'Saten Perde · Gece', note: 'Gece mavisi saten; gala ve akşam davetleri', types: ['corporate', 'wedding', 'birthday', 'henna', 'circumcision', 'other'], font: 'classic', opening: 'satin_curtain',
       envelope: { envelope_color: '#25463B', paper_color: '#1E3058', ribbon_color: '#718CA2' },
       palette: { background: '#080E20', text: '#EEF0F6', heading: '#EBD3A0', hero_text: '#FFFFFF', details_background: '#080E20', memory_background: '#080E20', memory_text: '#EEF0F6', badge_background: '#3B5384', badge_text: '#FFFFFF', button_background: '#EBD3A0', button_text: '#10182C', countdown_background: '#080E20', countdown_text: '#EEF0F6' } },
@@ -230,7 +233,7 @@ window.LumaLooks = {
     return own ? `${look.id}-${eventType}` : look.id;
   },
   swatch(look, eventType) {
-    return `<span class="look-swatch" style="background:${look.backdrop?.background || look.envelope.paper_color}"><img src="/assets/images/looks/${this.pictureOf(look, eventType)}.webp?v=2" width="288" height="380" alt="" loading="lazy" decoding="async"></span>`;
+    return `<span class="look-swatch" style="background:${look.backdrop?.background || look.envelope.paper_color}"><img src="/assets/images/looks/${this.pictureOf(look, eventType)}.webp?v=3" width="288" height="380" alt="" loading="lazy" decoding="async"></span>`;
   },
 
   // The opening menu offers what suits the event type, plus the opening the invitation already has.
