@@ -425,8 +425,7 @@
 .pop-cover>*{position:absolute;inset:0;backface-visibility:hidden}
 .pop-cover-inside{transform:rotateX(180deg)}
 .pop-cover-front{display:grid;place-items:center;align-content:center;gap:4%;box-shadow:inset 0 0 0 calc(var(--card)*.03) var(--paper),inset 0 0 0 calc(var(--card)*.034) color-mix(in srgb,var(--ink),#fff 40%)}
-.pop-cover-front img{width:44%;max-height:52%;object-fit:contain;filter:drop-shadow(0 8px 8px #4a2f2c40)}
-.pop-card[data-card=kutlama] .pop-cover-front img{max-height:42%}
+.pop-cover-front img{width:44%;height:calc(var(--card)*.28);object-fit:contain;filter:drop-shadow(0 8px 8px #4a2f2c40)}
 .pop-cover-front p{margin:0;padding:0 9%;font:400 clamp(26px,min(calc(var(--card)*.15),calc(var(--card)*2.1/var(--letters,14))),64px)/1.05 'Great Vibes',cursive;color:var(--ink)}
 /* Closed: the cover lies on the card, seen from above. It turns up and becomes the back. */
 .card-opening .pop-table{top:46%}
