@@ -139,7 +139,7 @@ button:disabled,.create-btn:disabled,.submit-btn:disabled{opacity:.55;cursor:not
 .nav-item{border-radius:10px;font-size:14px}
 .auth-card{border:0;box-shadow:none;border-radius:0;background:none}
 .auth-card small,.auth-card .legal-links{color:var(--color-text-muted)}
-.auth-card :is(.auth-switch,small),.auth-card>.app-language-switch{text-align:left;margin-left:0}
+.auth-switch{justify-content:flex-start;font-size:14px}.auth-card>small{text-align:left;font-size:13px}.auth-card>.app-language-switch{align-self:start;margin-left:-8px}
 .app-language-switch{gap:0;padding:0;border:0;background:none}
 .app-language-switch button{min-width:36px;min-height:40px;border-radius:8px;background:none;color:var(--color-text-muted);font-size:14px;font-weight:600}
 .app-language-switch button[aria-pressed=true]{background:none;color:var(--color-text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
