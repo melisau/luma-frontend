@@ -9,7 +9,7 @@ body{--berry:#7d1035;--sun:#ffbe2e;--sky:#1d4fc4;--leaf:#1f3a16;--ink:#2a1119;--
 .hero{display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr);gap:0;align-items:stretch;padding:0;background:var(--berry);color:#fff;min-height:min(700px,calc(100svh - 176px))}
 .hero .split-photo img{object-position:100% 50%}
 .hero .split-copy{justify-content:flex-end;gap:20px;padding-left:clamp(28px,3.4vw,52px)}
-.hero-actions .button{padding:0 19px}
+.hero-actions .button{padding:0 17px;font-size:15px}
 .hero h1{font-size:clamp(38px,4vw,60px);line-height:1.04;letter-spacing:-.045em}
 .hero-copy>p{color:#f8d5de}
 .hero .button{background:var(--sun);color:#3a1400}.hero .button:hover{background:#ffd062}
