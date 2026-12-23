@@ -119,6 +119,7 @@ window.LumaScenes = {
 
   // Themes that live in files of their own (js/scenes-birthday.js) join in here. Each one may bring:
   // decorate, drive (called on every scroll), still (reduced motion), reply, front, ready, open and close.
+  // covers names the parts that move with --cover when those are not all inside the cover section.
   THEMES: {},
   add(style, scene, theme) {
     this.STYLES[style] = scene;
@@ -718,12 +719,15 @@ window.LumaScenes = {
     const queue = () => {
       if (!queued) queued = view.requestAnimationFrame(update);
     };
-    root.addEventListener('scroll', queue, { passive: true });
+    // Straight from the event, which comes once per frame and before the animations move on: the positions
+    // are then still known and the frame is styled once. A frame callback would have it styled twice.
+    const follow = () => this.drive(root);
+    root.addEventListener('scroll', follow, { passive: true });
     view.addEventListener('resize', queue);
     const focus = event => this.showCard(root, event.target);
     root.addEventListener('focusin', focus);
     root.sceneCleanup = () => {
-      root.removeEventListener('scroll', queue);
+      root.removeEventListener('scroll', follow);
       root.removeEventListener('focusin', focus);
       view.removeEventListener('resize', queue);
       view.cancelAnimationFrame(queued);
@@ -758,6 +762,11 @@ window.LumaScenes = {
   // Parts whose own progress moves something inside them.
   TIMED:
     '#inviteCountdown, #details, #inviteStoryText, #detail_schedule, .memory-collage, .scene-reply, #detailVenueArticle',
+  // Writes a scroll value only when it changed. Everything inside the element is styled again on each write,
+  // so a value goes to the smallest part that uses it and never to the whole invitation.
+  put(element, name, value) {
+    if (element && element.style.getPropertyValue(name) !== value) element.style.setProperty(name, value);
+  },
   drive(root) {
     const screen = root.clientHeight;
     if (!screen) return;
@@ -768,7 +777,7 @@ window.LumaScenes = {
       moveStickers?.();
       root.querySelectorAll(this.TIMED).forEach(el => el.style.setProperty('--p', 1));
       root.querySelectorAll('[data-reveal]').forEach(el => el.style.setProperty('--q', 1));
-      if (root.dataset.scene === 'stamp') root.style.setProperty('--cover', 1);
+      if (root.dataset.scene === 'stamp') this.put(root.querySelector('#inviteHero'), '--cover', '1');
       if (root.dataset.scene === 'letter' && root.querySelector('#details'))
         this.fitSuite(root, root.querySelector('#details'), screen);
       this.THEMES[root.dataset.scene]?.still?.(root, screen);
@@ -776,8 +785,11 @@ window.LumaScenes = {
     }
     const origin = root.getBoundingClientRect().top;
     const scrolled = root.scrollTop,
-      cover = () =>
-        root.style.setProperty('--cover', Math.min(1, Math.max(0, scrolled / screen)).toFixed(4));
+      cover = () => {
+        const value = Math.min(1, Math.max(0, scrolled / screen)).toFixed(4),
+          parts = this.THEMES[root.dataset.scene]?.covers || '#inviteHero';
+        for (const part of root.querySelectorAll(parts)) this.put(part, '--cover', value);
+      };
     if (root.dataset.scene === 'stamp') {
       moveStickers?.();
       cover();
@@ -795,9 +807,9 @@ window.LumaScenes = {
     if (root.dataset.scene === 'letter') this.driveLetter(root, screen, origin);
     if (root.dataset.scene === 'badge') this.driveBadge(root, screen, origin);
     moveStickers?.();
-    for (const [el, name, value] of values) el.style.setProperty(name, value.toFixed(4));
+    for (const [el, name, value] of values) this.put(el, name, value.toFixed(4));
     if (root.dataset.scene === 'curtain')
-      root.style.setProperty('--swing', this.swing(scrolled / screen).toFixed(4));
+      this.put(root.querySelector('.scene-beams'), '--swing', this.swing(scrolled / screen).toFixed(4));
   },
   // The stage lights turn from one side (-1) to the other (1) and back every two and a half screens.
   swing(screens) {

@@ -496,7 +496,7 @@
 .invitation[data-scene=card] .invite-hero{background:radial-gradient(90vmax 80vmax at 40% 20%,#fff,color-mix(in srgb,var(--invite-background),var(--invite-details-background) 50%) 60%,var(--invite-details-background))}
 .invitation[data-scene=card] .hero-copy h1{font-family:'Great Vibes',cursive;font-weight:400;letter-spacing:0;line-height:1.08;font-size:clamp(46px,min(17vw,calc(560vw/var(--letters,20)),11svh),116px)}
 .card-stage .pop-table{pointer-events:auto;touch-action:pan-y;cursor:grab}
-.card-stage .pop-card{--card-turn:calc(var(--cover,0)*-16deg);transition:--card-spin .9s cubic-bezier(.2,1.2,.4,1)}
+.card-stage .pop-card{transition:--card-spin .9s cubic-bezier(.2,1.2,.4,1)}
 .invitation[data-scene=card][data-kind=resmi] .hero-copy h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(34px,min(11vw,calc(400vw/var(--letters,20)),9svh),84px)}
 .card-stage .pop-table{--card:min(71vw,46svh);top:62svh}
 .invitation[data-scene=card] .story-section{padding:26svh 44px 24svh;overflow:clip;background:linear-gradient(var(--invite-details-background),var(--invite-background))}
@@ -520,6 +520,7 @@
 .card-opening.is-open .pop-table{translate:-50% calc(var(--card)*.36);transition:translate 1.5s cubic-bezier(.5,0,.2,1)}
 .card-opening.is-open .pop-things{--up:1;opacity:1;transition:transform 1.1s cubic-bezier(.3,1.35,.5,1) .95s,opacity .2s .95s}
 .card-stage .pop-card{animation:card-sway 7s ease-in-out infinite alternate}
+.card-stage.is-resting :is(.pop-card,.card-air i){animation-play-state:paused}
 .invitation[data-scene=card]{--late:2.6s}
 }
 @media(prefers-reduced-motion:no-preference){
