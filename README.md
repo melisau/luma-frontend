@@ -2,9 +2,9 @@
 
 Digital invitations, RSVPs and shared memories for weddings, engagements, birthdays and other celebrations.
 
-**Live site:** [liora.melisauyar.com](https://liora.melisauyar.com) · **API:** [luma-backend](https://github.com/melisau/luma-backend)
+**Live site:** [liora.melisauyar.com](https://liora.melisauyar.com) · **API:** [liora-backend-repo](https://github.com/melisau/liora-backend-repo)
 
-[![CI](https://github.com/melisau/luma-frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/melisau/luma-frontend/actions/workflows/ci.yml)
+[![CI](https://github.com/melisau/liora-frontend-repo/actions/workflows/ci.yml/badge.svg)](https://github.com/melisau/liora-frontend-repo/actions/workflows/ci.yml)
 
 ![Liora landing page](docs/images/landing.webp)
 
@@ -29,7 +29,7 @@ A host designs an invitation, shares it with their guests, and keeps every reply
 |------|--------|
 | Frontend | Vanilla JavaScript, HTML and CSS, with no framework and no build step |
 | Animation | GSAP and ScrollTrigger, served from the repository |
-| Backend | FastAPI, SQLAlchemy, Alembic, PostgreSQL, S3-compatible private storage ([luma-backend](https://github.com/melisau/luma-backend)) |
+| Backend | FastAPI, SQLAlchemy, Alembic, PostgreSQL, S3-compatible private storage ([liora-backend-repo](https://github.com/melisau/liora-backend-repo)) |
 | Hosting | One server with Docker Compose: Caddy for HTTPS, the API (which also serves this frontend), PostgreSQL 16 and SeaweedFS for photos |
 | Operations | Nightly database backups with an off-site copy, Sentry error tracking, and an uptime check every five minutes |
 | Quality | 170+ tests with Node's built-in test runner, run in GitHub Actions on every push and pull request |
@@ -59,17 +59,19 @@ Browser ──HTTPS──> Caddy ──> FastAPI ──> PostgreSQL
 
 ## Run it locally
 
-The frontend needs the [backend](https://github.com/melisau/luma-backend) running. The simplest setup clones both repositories side by side and serves them from one port:
+The frontend needs the [backend](https://github.com/melisau/liora-backend-repo) running. The simplest setup clones both repositories side by side and serves them from one port:
 
 ```bash
-git clone https://github.com/melisau/luma-backend
-git clone https://github.com/melisau/luma-frontend
+git clone https://github.com/melisau/liora-backend-repo luma-backend
+git clone https://github.com/melisau/liora-frontend-repo luma-frontend
 cd luma-backend
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 cp .env.example .env
 uvicorn app.main:app --reload --port 5500
 ```
+
+Keep the `luma-backend` and `luma-frontend` folder names at the end of the clone commands: the backend looks for the frontend in a sibling folder called `luma-frontend`.
 
 Then open http://localhost:5500 for the landing page or http://localhost:5500/app.html for the editor. Other setups, such as a separate static server, are in the [developer guide](docs/DEVELOPMENT.md#local-development).
 
@@ -99,11 +101,11 @@ docs/             Developer guide and README images
 ## More documentation
 
 - [Developer guide](docs/DEVELOPMENT.md): configuration, deployment, admin panel, troubleshooting and detailed feature notes
-- [Backend README](https://github.com/melisau/luma-backend#readme): API, database, storage and production setup
+- [Backend README](https://github.com/melisau/liora-backend-repo#readme): API, database, storage and production setup
 
 ## Name
 
-Liora was called Luma during development. The repository names and some code identifiers still use the old name.
+Liora was called Luma during development. The repositories now carry the new name, but the local folder names and some code identifiers still use the old one.
 
 ## Author
 
