@@ -34,15 +34,15 @@
 .env-box>:is(canvas,img){max-width:none;position:absolute;inset:0;width:100%;height:100%}
 .s1-stage .env-box::before{content:"";position:absolute;left:7%;width:86%;bottom:4.6%;height:50%;box-shadow:0 24px 40px #0008}
 .env-pattern{position:absolute;left:5.9%;width:88.2%;bottom:4.3%;height:53.8%;background-image:var(--pattern);opacity:.8}
-.luxury-opening[data-pattern=embossed] .env-pattern{background:url('/assets/images/opening/embossed-paper.webp') center/cover;mix-blend-mode:soft-light;opacity:.7}
+.luxury-opening[data-pattern=embossed] .env-pattern{background:url('../assets/images/opening/embossed-paper.webp') center/cover;mix-blend-mode:soft-light;opacity:.7}
 
 /* The supplied photograph is the seal. It rides on the flap: ceremony-opening.js moves .seal-ride. */
 .seal-ride{position:absolute;left:40.75%;top:75.5%;width:18.5%;aspect-ratio:1;margin-top:-9.25%;pointer-events:none;will-change:transform}
-.luxury-opening .ceremonial-seal{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;transform:none;border:0;border-radius:50%;background:url('/assets/images/opening/stamp.png') center/165% auto no-repeat;box-shadow:none;animation:none;cursor:pointer;display:grid;place-items:center;filter:drop-shadow(0 5px 4px #0006);will-change:transform}
+.luxury-opening .ceremonial-seal{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;transform:none;border:0;border-radius:50%;background:url('../assets/images/opening/stamp.png') center/165% auto no-repeat;box-shadow:none;animation:none;cursor:pointer;display:grid;place-items:center;filter:drop-shadow(0 5px 4px #0006);will-change:transform}
 .luxury-opening .ceremonial-seal>span{width:auto;height:auto;border:0;background:none;box-shadow:none;color:var(--wax,#C9AA78);font:500 clamp(19px,2.6svh,28px)/1 var(--serif);letter-spacing:.02em;text-shadow:0 1px 2px #18090b;pointer-events:none}
 .luxury-opening .ceremonial-seal:focus-visible{outline:none;filter:drop-shadow(0 5px 4px #0006) brightness(1.12)}
 .luxury-opening .s1-glow{position:absolute;inset:-48%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--opening-text,#E0C998),transparent 50%),color-mix(in srgb,var(--opening-text,#E0C998),transparent 84%) 42%,transparent 68%);animation:seal-glow 2.1s ease-in-out infinite}
-.envelope-intro .wax-seal{border:0;border-radius:0;padding:0;background:transparent url('/assets/images/opening/stamp.png') center/165% auto no-repeat;box-shadow:none;filter:drop-shadow(0 5px 4px #0005)}
+.envelope-intro .wax-seal{border:0;border-radius:0;padding:0;background:transparent url('../assets/images/opening/stamp.png') center/165% auto no-repeat;box-shadow:none;filter:drop-shadow(0 5px 4px #0005)}
 .envelope-intro .wax-seal>span{width:100%;height:100%;border:0;border-radius:0;box-shadow:none;background:none;color:var(--wax,#C9AA78);font-family:var(--serif,Georgia,serif);font-size:clamp(18px,3vw,26px);letter-spacing:.02em;text-shadow:0 1px 2px #18090b;line-height:1;pointer-events:none}
 
 /* ---- The card. All sizes inside it are parts of its own width (cqw). ---- */
@@ -50,7 +50,7 @@
 .gatefold-inside{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:25px;text-align:center;color:var(--card-ink);background:var(--card) 50% 38%/cover;box-shadow:0 24px 50px -10px #0009}
 .gatefold-inside>span{font-size:13px;letter-spacing:.08em}.gatefold-inside>strong{font:500 clamp(26px,4vw,45px)/1.1 var(--serif)}.gatefold-inside>p{font-size:14px;margin:0}
 .gatefold-inside.has-photo>*{display:none}
-.gatefold-door{position:absolute;top:0;bottom:0;width:50.05%;background:url('/assets/images/opening/embossed-paper.webp') 0 50%/200% 100%,var(--card);background-blend-mode:multiply;will-change:transform}
+.gatefold-door{position:absolute;top:0;bottom:0;width:50.05%;background:url('../assets/images/opening/embossed-paper.webp') 0 50%/200% 100%,var(--card);background-blend-mode:multiply;will-change:transform}
 .gatefold-left{left:0;transform-origin:0 50%;box-shadow:inset -1px 0 #7c684455}
 .gatefold-right{right:0;transform-origin:100% 50%;background-position:100% 50%;box-shadow:inset 1px 0 #fffb}
 .gatefold-door::after{content:"";position:absolute;inset:3.4cqw;border:1px solid color-mix(in srgb,var(--wax),#6b4f1c 25%);opacity:.55;pointer-events:none}
@@ -62,13 +62,13 @@
 .s2-bow{position:absolute;left:15%;width:70%;top:calc(var(--knot) - 22cqw);height:60cqw;z-index:5;padding:0;border:0;background:none;cursor:pointer}.s2-bow:focus-visible{outline:none}
 .bow-art{max-width:none;position:absolute;left:-30cqw;top:calc(var(--knot) - 31cqw);width:160cqw;height:112cqw;z-index:6;pointer-events:none;filter:drop-shadow(0 1.6cqw 1.5cqw #0006)}
 .ribbon-pull{position:absolute;inset:0;z-index:7;pointer-events:none}
-.opening-hand{--size:78cqw;position:absolute;left:50%;top:var(--knot);width:var(--size);height:var(--size);margin-top:calc(var(--size)*-.27);background:url('/assets/images/opening/gloved-hands.webp') 0 0/200% auto no-repeat;filter:drop-shadow(0 1.4cqw 1.6cqw #0005)}
+.opening-hand{--size:78cqw;position:absolute;left:50%;top:var(--knot);width:var(--size);height:var(--size);margin-top:calc(var(--size)*-.27);background:url('../assets/images/opening/gloved-hands.webp') 0 0/200% auto no-repeat;filter:drop-shadow(0 1.4cqw 1.6cqw #0005)}
 .opening-hand-left{margin-left:calc(var(--size)*-.45);transform-origin:45% 27%;transform:translate(calc(var(--hx)*100cqw - var(--away)*62cqw),calc(var(--hy)*100cqw + var(--away)*70cqw)) rotate(calc(var(--hy)*24deg - 12deg))}
 .opening-hand-right{margin-left:calc(var(--size)*-.55);background-position:100% 0;transform-origin:55% 27%;transform:translate(calc(var(--hx)*-100cqw + var(--away)*62cqw),calc(var(--hy)*100cqw + var(--away)*70cqw)) rotate(calc(12deg - var(--hy)*24deg))}
 /* The photographed sleeves stop at the picture's edge; this continues them out of the screen. */
 .opening-hand::before{content:"";position:absolute;top:88%;left:3%;width:37.5%;height:170vmax;z-index:-1;transform-origin:50% 0;rotate:27deg;background:linear-gradient(90deg,#040505,#151718 28%,#0e1011 66%,#020303)}
 .opening-hand-right::before{left:auto;right:3%;rotate:-27deg}
-.luxury-opening[data-hand=witch] .opening-hand{background-image:url('/assets/images/opening/witch-hands.webp')}
+.luxury-opening[data-hand=witch] .opening-hand{background-image:url('../assets/images/opening/witch-hands.webp')}
 .luxury-opening[data-hand=witch] .opening-hand::before{background:linear-gradient(90deg,#0a0d0c,#1c2320 30%,#141a18 68%,#070908)}
 .opening-instruction{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));left:20px;right:20px;z-index:10;margin:0;text-align:center;color:var(--opening-text,#E0C998);font:500 14px/1.4 var(--sans);pointer-events:none}
 @media(min-aspect-ratio:1/1){.env-box{bottom:7svh}.s1-heading{top:6svh}}

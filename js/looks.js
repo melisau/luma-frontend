@@ -155,7 +155,7 @@ window.LumaLooks = {
     return own ? `${look.id}-${eventType}` : look.id;
   },
   swatch(look, eventType) {
-    return `<span class="look-swatch" style="background:${look.backdrop?.background || look.envelope.paper_color}"><img src="/assets/images/looks/${this.pictureOf(look, eventType)}.webp" width="288" height="380" alt="" loading="lazy" decoding="async"></span>`;
+    return `<span class="look-swatch" style="background:${look.backdrop?.background || look.envelope.paper_color}"><img src="assets/images/looks/${this.pictureOf(look, eventType)}.webp" width="288" height="380" alt="" loading="lazy" decoding="async"></span>`;
   },
 
   // The opening menu offers what suits the event type, plus the opening the invitation already has.

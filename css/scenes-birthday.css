@@ -195,10 +195,10 @@
 @media(min-aspect-ratio:47/100){
 .castle-layer:is(.castle-sky,.castle-hills)::before{content:'';position:absolute;inset:0 calc(var(--shut)*-4);background:repeat-x var(--shut) 0/calc(var(--shut)*2) 100%}
 .castle-sky::before{-webkit-mask:linear-gradient(#0000,#000 14%);mask:linear-gradient(#0000,#000 14%)}
-[data-kind=pembe] .castle-sky::before{background-image:url(/assets/images/opening/birthday/castle/pembe-sky-wide.webp)}
-[data-kind=pembe] .castle-hills::before{background-image:url(/assets/images/opening/birthday/castle/pembe-hills-wide.webp)}
-[data-kind=buz] .castle-sky::before{background-image:url(/assets/images/opening/birthday/castle/buz-sky-wide.webp)}
-[data-kind=buz] .castle-hills::before{background-image:url(/assets/images/opening/birthday/castle/buz-hills-wide.webp)}
+[data-kind=pembe] .castle-sky::before{background-image:url(../assets/images/opening/birthday/castle/pembe-sky-wide.webp)}
+[data-kind=pembe] .castle-hills::before{background-image:url(../assets/images/opening/birthday/castle/pembe-hills-wide.webp)}
+[data-kind=buz] .castle-sky::before{background-image:url(../assets/images/opening/birthday/castle/buz-sky-wide.webp)}
+[data-kind=buz] .castle-hills::before{background-image:url(../assets/images/opening/birthday/castle/buz-hills-wide.webp)}
 .castle-hills img{-webkit-mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}
 .castle-sky img{-webkit-mask:linear-gradient(#0000,#000 14%),linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#0000,#000 14%) intersect,linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}
 }
@@ -248,7 +248,7 @@
 .castle-keep:has(.gate-photo){width:max(100vw,min(150vw,72svh))}
 .castle-keep>img{display:block;width:100%;height:100%}
 /* As the gate comes nearer the light in it clears and the photo is there. */
-.gate-photo{position:absolute;left:39.767%;top:72.68%;width:20.465%;height:19.739%;opacity:clamp(0,calc((var(--p,1) - .5)*3.4),1);-webkit-mask:url('/assets/images/opening/birthday/castle/gate.webp') 0 0/100% 100%;mask:url('/assets/images/opening/birthday/castle/gate.webp') 0 0/100% 100%}
+.gate-photo{position:absolute;left:39.767%;top:72.68%;width:20.465%;height:19.739%;opacity:clamp(0,calc((var(--p,1) - .5)*3.4),1);-webkit-mask:url('../assets/images/opening/birthday/castle/gate.webp') 0 0/100% 100%;mask:url('../assets/images/opening/birthday/castle/gate.webp') 0 0/100% 100%}
 .gate-photo img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.14 - clamp(0,calc((var(--p,1) - .5)*2),1)*.14))}
 .gate-photo::after{content:'';position:absolute;inset:0;border-radius:50% 50% 0 0/28% 28% 0 0;box-shadow:inset 0 0 18px 4px #ffdca6b3,inset 0 0 60px 6px #ffcf8f59;background:linear-gradient(#ffd9a014 60%,#5b35503d)}
 .invitation[data-scene=castle] .details-section article>:is(i,svg){display:none}
@@ -262,12 +262,12 @@
 .car[data-car=city]{--plate:27.3%}.car[data-car=sport]{--plate:30.6%}.car[data-car=jeep]{--plate:26.9%}
 .race-opening{color:#fff;background:#E4DED0}
 .race-opening .party-names,.invitation[data-scene=race] :is(h1,h2){font-family:'Manrope',Arial,sans-serif;font-weight:800;letter-spacing:-.055em}
-.race-road{position:absolute;left:50%;width:min(100vw,720px);translate:-50% 0;bottom:0;height:230svh;background:url('/assets/images/opening/birthday/asphalt.webp') 50% 100%/256px}
+.race-road{position:absolute;left:50%;width:min(100vw,720px);translate:-50% 0;bottom:0;height:230svh;background:url('../assets/images/opening/birthday/asphalt.webp') 50% 100%/256px}
 .race-road::before,.race-road::after{content:"";position:absolute;top:0;bottom:0;width:20px;background:repeating-linear-gradient(#f4f1ea 0 46px,#c8102a 46px 92px);box-shadow:0 0 0 5px #f4f1ea,0 0 12px 5px #0006}
 .race-road::before{left:0}.race-road::after{right:0}
 .race-grid{position:absolute;left:50%;bottom:7svh;width:min(64vw,320px);height:min(61svh,520px);margin-left:calc(min(64vw,320px)/-2);border:7px solid #f4f1eacc;border-bottom:0;-webkit-mask:linear-gradient(#000 22%,#0000 26%);mask:linear-gradient(#000 22%,#0000 26%)}
 .race-road .party-names{top:auto;bottom:calc(8.5svh + min(61svh,520px));padding-inline:38px;font-size:clamp(38px,min(12.5vw,8svh),84px);line-height:.98;color:#f7f5ee;mix-blend-mode:soft-light;opacity:1}
-.race-road .party-names{mix-blend-mode:normal;opacity:.93;-webkit-mask:url('/assets/images/opening/birthday/worn.webp') 0 0/420px;mask:url('/assets/images/opening/birthday/worn.webp') 0 0/420px}
+.race-road .party-names{mix-blend-mode:normal;opacity:.93;-webkit-mask:url('../assets/images/opening/birthday/worn.webp') 0 0/420px;mask:url('../assets/images/opening/birthday/worn.webp') 0 0/420px}
 .race-front .car{--car-w:min(56vw,29svh,270px);left:50%;top:auto;bottom:9svh;margin-left:calc(var(--car-w)/-2)}
 .race-lights{position:absolute;left:50%;top:max(16px,env(safe-area-inset-top));z-index:3;display:flex;gap:8px;padding:9px 11px;translate:-50% 0;border-radius:12px;background:#101114;box-shadow:0 10px 20px -6px #000a,inset 0 1px 0 #fff2}
 .race-lights i{width:clamp(22px,min(8.6vw,4.6svh),42px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 30%,#4a1a1c,#1d0b0c 70%);box-shadow:inset 0 2px 5px #000}
@@ -346,13 +346,13 @@
 .forest-opening{color:#2B4425;background:#0c2413}
 .forest-light{position:absolute;inset:0;background:radial-gradient(90vmax 70vmax at 50% 20%,#fff8d8,#f5f0c8 34%,#cfe0a8 70%,#9dbf7c);opacity:0}
 .leaves{position:absolute;inset:0;overflow:clip;pointer-events:none}
-.leaves>*{position:absolute;top:50%;left:0;height:118svh;aspect-ratio:700/1188;background:url('/assets/images/opening/birthday/leaf-a.webp') 0 0/100% 100%;filter:drop-shadow(6px 10px 9px #03130755);transform-origin:0 50%}
-.leaves>:nth-child(2){left:100%;background-image:url('/assets/images/opening/birthday/leaf-b.webp');scale:-1 1}
+.leaves>*{position:absolute;top:50%;left:0;height:118svh;aspect-ratio:700/1188;background:url('../assets/images/opening/birthday/leaf-a.webp') 0 0/100% 100%;filter:drop-shadow(6px 10px 9px #03130755);transform-origin:0 50%}
+.leaves>:nth-child(2){left:100%;background-image:url('../assets/images/opening/birthday/leaf-b.webp');scale:-1 1}
 .forest-opening .leaves>*{height:max(118svh,100vw);margin-top:calc(max(118svh,100vw)/-2);transform:translateX(max(-14vmin,calc(50vw - 100% + 12vmin)))}
 .leaves-back>*{filter:brightness(.42) saturate(.85)!important;top:46%!important}
-.leaves-back>:nth-child(1){background-image:url('/assets/images/opening/birthday/leaf-b.webp')!important}
-.leaves-back>:nth-child(2){background-image:url('/assets/images/opening/birthday/leaf-a.webp')!important}
-.forest-tag{position:absolute;left:50%;top:47%;display:block;width:min(74vw,400px);box-sizing:border-box;padding:46px 26px 40px;translate:-50% -50%;transform:rotate(-2.5deg);color:#2B4425;background:url('/assets/images/paper/cotton-paper.webp') center/420px,#FBF6E6;background-blend-mode:multiply;border-radius:8px;box-shadow:0 1px 0 #fff inset,0 24px 40px -12px #021006bf,0 4px 8px #02100659}
+.leaves-back>:nth-child(1){background-image:url('../assets/images/opening/birthday/leaf-b.webp')!important}
+.leaves-back>:nth-child(2){background-image:url('../assets/images/opening/birthday/leaf-a.webp')!important}
+.forest-tag{position:absolute;left:50%;top:47%;display:block;width:min(74vw,400px);box-sizing:border-box;padding:46px 26px 40px;translate:-50% -50%;transform:rotate(-2.5deg);color:#2B4425;background:url('../assets/images/paper/cotton-paper.webp') center/420px,#FBF6E6;background-blend-mode:multiply;border-radius:8px;box-shadow:0 1px 0 #fff inset,0 24px 40px -12px #021006bf,0 4px 8px #02100659}
 .forest-tag::before{content:"";position:absolute;left:50%;top:16px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:#1b2c18;box-shadow:0 0 0 3px #c9a565,inset 0 2px 3px #000}
 .forest-tag .party-names{position:static;display:block;padding:0;font:500 clamp(36px,10.4vw,62px)/1.04 'Cormorant Garamond',Georgia,serif;font-style:italic}
 .forest-opening .scene-hint{color:#F8F6E9;background:#0c2413d9}
@@ -393,7 +393,7 @@
 .invitation[data-scene=forest] .detail-grid h3{font-size:30px;font-style:italic}
 .invitation[data-scene=forest] .logistics-section{background:var(--invite-details-background)}
 .butterfly{--x:calc(var(--pass,.5)*128vw - 14vw);position:absolute;left:0;top:18%;z-index:2;width:62px;height:57px;margin:0!important;transform:translate(var(--x),calc(sin(var(--pass,.5)*11rad)*70px)) rotate(calc(18deg + cos(var(--pass,.5)*11rad)*22deg));perspective:200px;pointer-events:none}
-.butterfly i{position:absolute;left:0;top:0;width:50%;height:100%;background:url('/assets/images/opening/birthday/wing.webp') 0 0/100% 100%;transform-origin:100% 50%;animation:flap .32s ease-in-out infinite alternate}
+.butterfly i{position:absolute;left:0;top:0;width:50%;height:100%;background:url('../assets/images/opening/birthday/wing.webp') 0 0/100% 100%;transform-origin:100% 50%;animation:flap .32s ease-in-out infinite alternate}
 .butterfly i:last-child{animation-name:flap-right}
 .butterfly-small{top:72%;width:38px;height:35px;--x:calc(112vw - var(--pass,.5)*128vw)}
 @keyframes flap-right{from{transform:rotateY(170deg)}to{transform:rotateY(112deg)}}

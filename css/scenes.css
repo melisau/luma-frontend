@@ -13,7 +13,7 @@
 /* ---- Kemerli Kapı: the opening ---- */
 .arch-opening{--line:color-mix(in srgb,var(--card,#FFFDF7),#6b4f1c 48%)}
 .arch-doors{position:absolute;inset:0;perspective:max(150vw,150vh);transition:transform 2.1s cubic-bezier(.5,0,.2,1) .2s}
-.arch-door{position:absolute;top:0;bottom:0;width:50%;background-color:var(--card,#FFFDF7);background-image:url('/assets/images/opening/embossed-paper.webp');background-size:200% 100%;background-blend-mode:multiply;transition:transform 1.75s cubic-bezier(.6,.02,.2,1) .3s,opacity .3s 1.75s;will-change:transform}
+.arch-door{position:absolute;top:0;bottom:0;width:50%;background-color:var(--card,#FFFDF7);background-image:url('../assets/images/opening/embossed-paper.webp');background-size:200% 100%;background-blend-mode:multiply;transition:transform 1.75s cubic-bezier(.6,.02,.2,1) .3s,opacity .3s 1.75s;will-change:transform}
 .arch-door-left{left:0;transform-origin:0 50%;background-position:0 50%;box-shadow:inset -1px 0 #7c684466}
 .arch-door-right{right:0;transform-origin:100% 50%;background-position:100% 50%;box-shadow:inset 1px 0 #fffc}
 @media(min-aspect-ratio:3/4){.arch-door{background-size:180% auto}}
@@ -23,7 +23,7 @@
 .arch-door i::after{content:"";inset:10px;opacity:.6}
 .arch-door-left i,.arch-door-left i::after{right:0;border-right:0;border-radius:min(43vw,46vh) 0 0 0}
 .arch-door-right i,.arch-door-right i::after{left:0;border-left:0;border-radius:0 min(43vw,46vh) 0 0}
-.arch-opening .arch-seal{position:absolute;left:50%;top:50%;width:clamp(104px,29vw,148px);height:auto;aspect-ratio:1;translate:-50% -50%;transform:none;padding:0;border:0;border-radius:0;box-shadow:none;animation:none;background:url('/assets/images/opening/stamp.png') center/165% auto no-repeat;filter:drop-shadow(0 6px 5px #0006);cursor:pointer;transition:transform .22s cubic-bezier(.3,0,.3,1),opacity .35s .3s}
+.arch-opening .arch-seal{position:absolute;left:50%;top:50%;width:clamp(104px,29vw,148px);height:auto;aspect-ratio:1;translate:-50% -50%;transform:none;padding:0;border:0;border-radius:0;box-shadow:none;animation:none;background:url('../assets/images/opening/stamp.png') center/165% auto no-repeat;filter:drop-shadow(0 6px 5px #0006);cursor:pointer;transition:transform .22s cubic-bezier(.3,0,.3,1),opacity .35s .3s}
 .arch-opening .arch-seal>span{width:auto;height:auto;letter-spacing:.02em;font:500 clamp(28px,8vw,42px)/1 var(--serif);color:var(--wax,#C9AA78);text-shadow:0 1px 2px #18090b}
 .arch-opening .arch-seal:hover{transform:scale(1.04)}.arch-opening .arch-seal:active,.arch-opening.is-open .arch-seal{transform:scale(.93)}
 .arch-opening .arch-seal:focus-visible{outline:2px solid var(--card-ink,#403c35);outline-offset:4px;border-radius:50%}
@@ -34,16 +34,16 @@
 
 /* ---- Kemerli Kapı: the invitation stays inside the arch ---- */
 .invitation[data-scene]:where(:not([data-scene=letter])){--wall:0px;--sill:0px;--foot:0px;--gold:color-mix(in srgb,var(--invite-heading,#25463B),#a8781f 42%);text-align:center;scrollbar-width:none}
-.invitation[data-scene=arch]{--wall:max(5.5vw,calc((100vw - 780px)/2));--sill:max(3.6vh,env(safe-area-inset-top));--foot:3vh;--rise:min(calc(50vw - var(--wall)),50vh);--spring:calc(var(--sill) + var(--rise));--gold:color-mix(in srgb,var(--invite-heading,#25463B),#a8781f 42%);--grain:url('/assets/images/paper/cotton-paper.webp') center/420px;background:var(--invite-background,#F8F5EF) var(--grain);background-blend-mode:multiply}
+.invitation[data-scene=arch]{--wall:max(5.5vw,calc((100vw - 780px)/2));--sill:max(3.6vh,env(safe-area-inset-top));--foot:3vh;--rise:min(calc(50vw - var(--wall)),50vh);--spring:calc(var(--sill) + var(--rise));--gold:color-mix(in srgb,var(--invite-heading,#25463B),#a8781f 42%);--grain:url('../assets/images/paper/cotton-paper.webp') center/420px;background:var(--invite-background,#F8F5EF) var(--grain);background-blend-mode:multiply}
 .invitation[data-scene]:where(:not([data-scene=letter]))::-webkit-scrollbar{display:none}
 .scene-frame{position:fixed;inset:0;z-index:104;pointer-events:none}
-.scene-frame::before{content:"";position:absolute;inset:0;background:url('/assets/images/opening/embossed-paper.webp') center/cover,var(--scene-paper,#FFFDF7);background-blend-mode:multiply;--hole:radial-gradient(calc(50vw - var(--wall)) var(--rise) at 50% 100%,#0000 calc(100% - 1px),#000) 0 0/100% var(--spring) no-repeat,linear-gradient(#000 0 0) 0 var(--spring)/var(--wall) 100% no-repeat,linear-gradient(#000 0 0) 100% var(--spring)/var(--wall) 100% no-repeat,linear-gradient(#000 0 0) 0 100%/100% var(--foot) no-repeat;-webkit-mask:var(--hole);mask:var(--hole)}
+.scene-frame::before{content:"";position:absolute;inset:0;background:url('../assets/images/opening/embossed-paper.webp') center/cover,var(--scene-paper,#FFFDF7);background-blend-mode:multiply;--hole:radial-gradient(calc(50vw - var(--wall)) var(--rise) at 50% 100%,#0000 calc(100% - 1px),#000) 0 0/100% var(--spring) no-repeat,linear-gradient(#000 0 0) 0 var(--spring)/var(--wall) 100% no-repeat,linear-gradient(#000 0 0) 100% var(--spring)/var(--wall) 100% no-repeat,linear-gradient(#000 0 0) 0 100%/100% var(--foot) no-repeat;-webkit-mask:var(--hole);mask:var(--hole)}
 .scene-frame::after{content:"";position:absolute;left:var(--wall);right:var(--wall);top:var(--sill);bottom:var(--foot);border-radius:50% 50% 0 0/var(--rise) var(--rise) 0 0;box-shadow:inset 0 10px 20px #3c2c1259,inset 6px 0 12px #3c2c1230,inset 0 0 0 1px #6b542c59,0 0 0 5px #ffffff30,0 0 0 6px color-mix(in srgb,var(--scene-paper,#FFFDF7),#6b4f1c 42%)}
-@media(min-aspect-ratio:4/3){.scene-frame::before{background:url('/assets/images/opening/embossed-paper.webp') 0 50%/50% auto no-repeat,url('/assets/images/opening/embossed-paper.webp') 100% 50%/50% auto no-repeat,var(--scene-paper,#FFFDF7);background-blend-mode:multiply}}
+@media(min-aspect-ratio:4/3){.scene-frame::before{background:url('../assets/images/opening/embossed-paper.webp') 0 50%/50% auto no-repeat,url('../assets/images/opening/embossed-paper.webp') 100% 50%/50% auto no-repeat,var(--scene-paper,#FFFDF7);background-blend-mode:multiply}}
 .invitation[data-scene]:where(:not([data-scene=letter])) :is(.invite-nav,.scroll-note,.hero-shade){display:none}
 .invitation[data-scene=arch] .close-invite{color:#403c35;background:#fffdf7e6;border-color:#6b542c59;backdrop-filter:none}
 .invitation[data-scene]:where(:not([data-scene=letter])) :is(.invite-section,.invite-countdown,.invite-footer,.visual-slot){width:auto;max-width:none;margin:0;padding-inline:calc(var(--wall) + 22px)}
-.invitation[data-scene=arch] :is(.invite-section,.invite-countdown,.invite-footer,.visual-slot){background-image:url('/assets/images/paper/cotton-paper.webp');background-size:420px;background-blend-mode:multiply}
+.invitation[data-scene=arch] :is(.invite-section,.invite-countdown,.invite-footer,.visual-slot){background-image:url('../assets/images/paper/cotton-paper.webp');background-size:420px;background-blend-mode:multiply}
 .invitation[data-scene]:where(:not([data-scene=letter]))[data-full-background]>:is(.invite-section,.invite-countdown,.invite-footer,.visual-slot){background-image:none}
 @media(min-width:900px){.invitation[data-scene]:where(:not([data-scene=letter])) :is(.invite-section,.invite-countdown,.invite-footer,.visual-slot){padding-inline:calc(var(--wall) + 80px)}}
 .invitation[data-scene] [data-reveal]{opacity:var(--q,1);transform:translateY(calc((1 - var(--q,1))*26px))}
@@ -89,7 +89,7 @@
 .invitation[data-scene=arch] #detailVenueArticle{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(270px,74%);aspect-ratio:3/3.9;margin:34px auto;padding:38px 26px 12px;opacity:1;transform:none;perspective:700px;border-radius:135px 135px 0 0;background:color-mix(in srgb,var(--invite-background,#F8F5EF),#fff 40%);box-shadow:inset 0 8px 16px #3c2c1240,0 0 0 5px color-mix(in srgb,var(--scene-paper,#FFFDF7),#fff 30%),0 0 0 6px color-mix(in srgb,var(--scene-paper,#FFFDF7),#6b4f1c 42%)}
 .invitation[data-scene=arch] #detailVenueArticle::before{display:none}
 .scene-gate{position:absolute;inset:0;z-index:2;pointer-events:none}
-.scene-gate i{--o:clamp(0,calc(var(--p,1)*1.35 - .3),1);position:absolute;top:0;bottom:0;width:50%;background:url('/assets/images/opening/embossed-paper.webp') 0 50%/200% 100%,var(--scene-paper,#FFFDF7);background-blend-mode:multiply;opacity:clamp(0,calc((1 - var(--o))*5),1);will-change:transform}
+.scene-gate i{--o:clamp(0,calc(var(--p,1)*1.35 - .3),1);position:absolute;top:0;bottom:0;width:50%;background:url('../assets/images/opening/embossed-paper.webp') 0 50%/200% 100%,var(--scene-paper,#FFFDF7);background-blend-mode:multiply;opacity:clamp(0,calc((1 - var(--o))*5),1);will-change:transform}
 .scene-gate i:first-child{left:0;transform-origin:0 50%;border-radius:135px 0 0 0;box-shadow:inset -1px 0 #7c684466;transform:rotateY(calc(var(--o)*-112deg))}
 .scene-gate i:last-child{right:0;transform-origin:100% 50%;border-radius:0 135px 0 0;background-position:100% 50%;box-shadow:inset 1px 0 #fffc;transform:rotateY(calc(var(--o)*112deg))}
 .invitation[data-scene]:where(:not([data-scene=letter])) .logistics-section{padding-block:0 60px}
@@ -101,7 +101,7 @@
 /* Reply: the seal is pressed onto the paper. */
 .invitation:not([data-scene]) .scene-reply{display:none}
 .invitation[data-scene=arch] .scene-reply{padding-block:14svh}
-.scene-seal{--s:min(1,calc(var(--p,1)*1.4));display:grid;place-items:center;width:112px;aspect-ratio:1;margin:0 auto;background:url('/assets/images/opening/stamp.png') center/165% auto no-repeat;filter:drop-shadow(0 4px 4px #0005);opacity:clamp(0,calc(var(--p,1)*4),1);transform:scale(calc(1.7 - .7*var(--s))) rotate(calc((1 - var(--s))*-24deg))}
+.scene-seal{--s:min(1,calc(var(--p,1)*1.4));display:grid;place-items:center;width:112px;aspect-ratio:1;margin:0 auto;background:url('../assets/images/opening/stamp.png') center/165% auto no-repeat;filter:drop-shadow(0 4px 4px #0005);opacity:clamp(0,calc(var(--p,1)*4),1);transform:scale(calc(1.7 - .7*var(--s))) rotate(calc((1 - var(--s))*-24deg))}
 .scene-seal span{font:500 30px/1 var(--serif);color:#C9AA78;text-shadow:0 1px 2px #18090b}
 .scene-reply h2{font:500 clamp(36px,9vw,56px)/1.08 var(--serif);margin:26px 0 24px;color:var(--invite-heading,#25463B)}
 .scene-reply button{min-height:50px;padding:0 30px;border:0;border-radius:99px;background:var(--invite-button-background,#25463B);color:var(--invite-button-text,#fff);font-size:16px;font-weight:600;transition:transform .15s}
@@ -166,15 +166,15 @@
 .invitation[data-scene=curtain] .details-section{padding-block:20vh 10vh;background-image:none}
 .invitation[data-scene=curtain] .detail-grid article{--from:-1;opacity:clamp(0,calc(var(--q,1)*3),1);transform:translateX(calc((1 - var(--q,1))*var(--from)*70vw))}
 .invitation[data-scene=curtain] .detail-grid article:nth-of-type(even){--from:1}.invitation[data-scene=curtain] .logistics-section article{--from:0!important}
-.invitation[data-scene=curtain] #detailVenueArticle{--notch:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat;margin:22px 0;padding:30px 24px 24px;color:#2b1712;background:linear-gradient(120deg,#0000 calc(var(--q,1)*160% - 42%),#fff9 calc(var(--q,1)*160% - 30%),#0000 calc(var(--q,1)*160% - 18%)),url('/assets/images/paper/cotton-paper.webp') center/420px,color-mix(in srgb,var(--gold),#fff 18%);background-blend-mode:normal,multiply;border-radius:6px;-webkit-mask:var(--notch);mask:var(--notch);transform:translateX(calc((1 - var(--q,1))*70vw)) rotate(calc((1 - var(--q,1))*16deg - 2deg))}
+.invitation[data-scene=curtain] #detailVenueArticle{--notch:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat;margin:22px 0;padding:30px 24px 24px;color:#2b1712;background:linear-gradient(120deg,#0000 calc(var(--q,1)*160% - 42%),#fff9 calc(var(--q,1)*160% - 30%),#0000 calc(var(--q,1)*160% - 18%)),url('../assets/images/paper/cotton-paper.webp') center/420px,color-mix(in srgb,var(--gold),#fff 18%);background-blend-mode:normal,multiply;border-radius:6px;-webkit-mask:var(--notch);mask:var(--notch);transform:translateX(calc((1 - var(--q,1))*70vw)) rotate(calc((1 - var(--q,1))*16deg - 2deg))}
 .invitation[data-scene=curtain] #detailVenueArticle :is(h3,p,a,button,i){color:#2b1712}
 .invitation[data-scene=curtain] #detailVenueArticle::before{display:none}
 
 /* The cord from the opening comes down past the program; each line lights as the tassel reaches it. */
 .invitation[data-scene=curtain] #detail_schedule{position:relative;max-width:360px;margin:26px auto 70px;color:inherit;opacity:1}
 .scene-cord{position:absolute;left:78px;top:-8px;bottom:-60px;width:38px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#0000,#000 40px);mask:linear-gradient(#0000,#000 40px)}
-.scene-cord i{position:absolute;inset:0;background:url('/assets/images/opening/rope.webp') 0 100%/100% auto no-repeat;transform:translateY(calc((1 - min(1,var(--p,1)*1.1))*-100%))}
-.scene-cord i::before{content:"";position:absolute;left:0;right:0;bottom:236px;height:2400px;background:url('/assets/images/opening/rope-tile.webp') 0 100%/100% auto repeat-y}
+.scene-cord i{position:absolute;inset:0;background:url('../assets/images/opening/rope.webp') 0 100%/100% auto no-repeat;transform:translateY(calc((1 - min(1,var(--p,1)*1.1))*-100%))}
+.scene-cord i::before{content:"";position:absolute;left:0;right:0;bottom:236px;height:2400px;background:url('../assets/images/opening/rope-tile.webp') 0 100%/100% auto repeat-y}
 .invitation[data-scene=curtain] .scene-line{display:grid;grid-template-columns:70px 1fr;gap:56px;align-items:baseline;padding:14px 0;text-align:left;opacity:clamp(.18,calc(var(--q,1)*1.4),1);transform:none}
 .invitation[data-scene=curtain] .scene-line b{text-align:right}
 
@@ -193,12 +193,12 @@
 .scene-stamp-names span{display:block;font-size:min(17vw,calc(140vw/var(--letters,8)),15vh)}
 
 /* ---- Pul: the opening. An envelope lies on embossed paper, with the stamp and its postmark on it. ---- */
-.stamp-opening{--x:13vw;--y:3vh;--s:.42;--turn:3deg;--emboss:url('/assets/images/opening/embossed-paper.webp') center/cover;color:#fff;background:radial-gradient(120vmax 90vmax at 18% 0,#ffffff3d,#0000 60%),radial-gradient(120vmax 120vmax at 100% 100%,#0006,#0000 62%),var(--emboss),var(--card,#24476B);background-blend-mode:soft-light,normal,multiply,normal}
+.stamp-opening{--x:13vw;--y:3vh;--s:.42;--turn:3deg;--emboss:url('../assets/images/opening/embossed-paper.webp') center/cover;color:#fff;background:radial-gradient(120vmax 90vmax at 18% 0,#ffffff3d,#0000 60%),radial-gradient(120vmax 120vmax at 100% 100%,#0006,#0000 62%),var(--emboss),var(--card,#24476B);background-blend-mode:soft-light,normal,multiply,normal}
 .stamp-opening::before{content:"";position:absolute;inset:0;background:var(--emboss);mix-blend-mode:soft-light;opacity:.32}
 .mail{position:absolute;inset:0;transition:transform .95s cubic-bezier(.6,0,.75,.3),opacity .3s .6s}
 .mail-front,.mail-under{position:absolute;left:-8vw;top:27vh;width:114vw;height:66vh;border-radius:5px;transform:rotate(-4deg)}
-.mail-under{background:color-mix(in srgb,var(--card,#24476B),#e6d6b8 82%) url('/assets/images/paper/cotton-paper.webp') center/420px;background-blend-mode:multiply;transform:translate(2vw,-1.6vh) rotate(3.5deg);box-shadow:0 18px 40px -8px #0008}
-.mail-front{--line:color-mix(in srgb,var(--card,#24476B),#fff 12%);padding:12px;background:linear-gradient(160deg,#fff8,#0000 40%,#5b43201f),url('/assets/images/paper/cotton-paper.webp') center/420px,#fbf4e6;background-blend-mode:normal,multiply;box-shadow:0 1px 0 #fff inset,0 30px 60px -14px #000a,0 4px 10px #0004}
+.mail-under{background:color-mix(in srgb,var(--card,#24476B),#e6d6b8 82%) url('../assets/images/paper/cotton-paper.webp') center/420px;background-blend-mode:multiply;transform:translate(2vw,-1.6vh) rotate(3.5deg);box-shadow:0 18px 40px -8px #0008}
+.mail-front{--line:color-mix(in srgb,var(--card,#24476B),#fff 12%);padding:12px;background:linear-gradient(160deg,#fff8,#0000 40%,#5b43201f),url('../assets/images/paper/cotton-paper.webp') center/420px,#fbf4e6;background-blend-mode:normal,multiply;box-shadow:0 1px 0 #fff inset,0 30px 60px -14px #000a,0 4px 10px #0004}
 .mail-front::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:11px;background:repeating-linear-gradient(118deg,var(--line) 0 20px,#0000 20px 34px,#b5574b 34px 54px,#0000 54px 68px);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.86}
 .mail-to{position:absolute;left:16vw;right:12vw;bottom:9vh;margin:0;padding-bottom:4px;border-bottom:1px solid #22384d40;font:400 clamp(30px,8.6vw,46px)/1.1 'Great Vibes','Cormorant Garamond',cursive;color:#22384d;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stamp-front{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;transform:translate(var(--x),var(--y)) scale(var(--s)) rotate(var(--turn));filter:drop-shadow(0 1vmin 1vmin #0005);transition:transform 1.45s cubic-bezier(.62,.02,.14,1) .2s}
@@ -225,7 +225,7 @@
 .invitation[data-scene=letter] [data-reveal]{transform:translateY(calc((1 - var(--q,1))*18px))}
 /* The embossed flowers of the card's doors, in two corners of a sheet. */
 .scene-bloom{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;mix-blend-mode:multiply}
-.scene-bloom::before,.scene-bloom::after,#details[data-suite] article::before,#details[data-suite] article::after{content:"";position:absolute;width:min(78vw,520px);aspect-ratio:3/4;background:url('/assets/images/opening/embossed-paper.webp') 0 0/235% auto;mix-blend-mode:multiply;pointer-events:none}
+.scene-bloom::before,.scene-bloom::after,#details[data-suite] article::before,#details[data-suite] article::after{content:"";position:absolute;width:min(78vw,520px);aspect-ratio:3/4;background:url('../assets/images/opening/embossed-paper.webp') 0 0/235% auto;mix-blend-mode:multiply;pointer-events:none}
 .scene-bloom::before,#details[data-suite] article::before{left:0;top:0;-webkit-mask:radial-gradient(farthest-side at 0 0,#000 34%,#0000 82%);mask:radial-gradient(farthest-side at 0 0,#000 34%,#0000 82%)}
 .scene-bloom::after,#details[data-suite] article::after{right:0;bottom:0;background-position:100% 100%;-webkit-mask:radial-gradient(farthest-side at 100% 100%,#000 34%,#0000 82%);mask:radial-gradient(farthest-side at 100% 100%,#000 34%,#0000 82%)}
 .invitation[data-full-background] .scene-bloom,.invitation-paper>.scene-bloom{display:none}
@@ -317,20 +317,20 @@
 @media(min-aspect-ratio:1/1){.stamp-opening{--x:10vw;--y:0vh;--s:.36;--turn:2.5deg}.mail-front,.mail-under{left:calc(50vw - 62vh);top:23vh;width:124vh;height:64vh}.mail-to{left:9vh;right:62vh;bottom:9vh}.mail-mark{left:calc(50vw - 52vh);top:41vh;width:42vh}.stamp-opening .scene-welcome{font-size:clamp(30px,6vh,54px);top:5vh}}
 
 /* ---- Pul: the photo shrinks into the stamp on the first card, then cards pile up ---- */
-.invitation[data-scene=stamp]{--ground:var(--scene-paper,#24476B);--gold:var(--invite-heading,#24476B);--card-w:min(90vw,560px);background:url('/assets/images/opening/embossed-paper.webp') center/cover,var(--ground);background-blend-mode:multiply;overflow-x:clip}
+.invitation[data-scene=stamp]{--ground:var(--scene-paper,#24476B);--gold:var(--invite-heading,#24476B);--card-w:min(90vw,560px);background:url('../assets/images/opening/embossed-paper.webp') center/cover,var(--ground);background-blend-mode:multiply;overflow-x:clip}
 .invitation[data-scene=stamp] .invite-hero{display:block;height:200vh;height:200svh;min-height:0;overflow:visible;background:none;isolation:isolate;z-index:0}
 .invitation[data-scene=stamp] .invite-hero>:is(img,.scene-stamp-back,.scene-stamp-names){--to-x:21vw;--to-y:-24vh;--to-s:.3;transform:translate(calc(var(--cover,0)*var(--to-x)),calc(var(--cover,0)*var(--to-y))) scale(calc(1 - var(--cover,0)*(1 - var(--to-s)))) rotate(calc(var(--cover,0)*5deg));transform-origin:50vw 50vh}
 .invitation[data-scene=stamp] .invite-hero>img{position:sticky;top:0;z-index:3;display:block;width:100%;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;object-fit:cover;object-position:50% 38%;-webkit-mask:none;mask:none;inset:auto;top:0}
 .invitation[data-scene=stamp] .scene-stamp-back{z-index:2}.invitation[data-scene=stamp] .scene-stamp-names{z-index:4}
 .invitation[data-scene=stamp] :is(.scene-stamp-back,.scene-stamp-names){position:sticky;top:0;width:100%;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh}
-.invitation[data-scene=stamp] .hero-copy{position:sticky;inset:auto;top:13vh;z-index:1;box-sizing:border-box;width:var(--card-w);height:74vh;margin:0 auto -74vh;padding:0 clamp(24px,7vw,44px) 5vh;align-items:flex-start;justify-content:flex-end;text-align:left;border-radius:10px;background:#fdfbf6 url('/assets/images/paper/cotton-paper.webp') center/420px;background-blend-mode:multiply;box-shadow:0 24px 44px -20px #0009;opacity:1;transform:translateY(calc((1 - var(--cover,0))*10vh - var(--under,0)*4vh)) rotate(calc(var(--under,0)*-4deg))}
+.invitation[data-scene=stamp] .hero-copy{position:sticky;inset:auto;top:13vh;z-index:1;box-sizing:border-box;width:var(--card-w);height:74vh;margin:0 auto -74vh;padding:0 clamp(24px,7vw,44px) 5vh;align-items:flex-start;justify-content:flex-end;text-align:left;border-radius:10px;background:#fdfbf6 url('../assets/images/paper/cotton-paper.webp') center/420px;background-blend-mode:multiply;box-shadow:0 24px 44px -20px #0009;opacity:1;transform:translateY(calc((1 - var(--cover,0))*10vh - var(--under,0)*4vh)) rotate(calc(var(--under,0)*-4deg))}
 .invitation[data-scene=stamp] .hero-copy>:is(p,h1){width:100%;padding:0;text-align:left;text-indent:0}
 .invitation[data-scene=stamp] .hero-copy .script{font-size:19px;margin-bottom:8px}
 .invitation[data-scene=stamp] .hero-copy h1{padding:0;font-family:'Playfair Display',Georgia,serif;font-size:clamp(38px,min(11vw,8vh),60px);line-height:1.05}
 .invitation[data-scene=stamp] .hero-copy .hero-date{margin-top:16px;padding-top:14px;border-top:1px solid #0000001f;width:100%;text-align:left}
 .scene-postmark{position:absolute;left:18px;top:9vh;width:min(46%,210px);color:var(--invite-text,#22384D);rotate:-9deg;opacity:calc(var(--cover,0)*2.4 - 1.7);pointer-events:none}
 .scene-postmark svg{display:block;width:100%;height:auto;stroke:none;fill:none;opacity:.75}
-.invitation[data-scene=stamp]>:is(.invite-section,.invite-countdown){position:sticky;top:var(--rest,7vh);box-sizing:border-box;width:var(--card-w);min-height:78vh;margin:0 auto 34vh;padding:9vh clamp(24px,7vw,44px);border-radius:10px;background-image:url('/assets/images/paper/cotton-paper.webp');background-size:420px;background-blend-mode:multiply;box-shadow:0 24px 44px -20px #0009;text-align:left;transform:translateY(calc(var(--under,0)*-3vh)) rotate(calc(var(--tilt,0deg) + var(--under,0)*-3deg))}
+.invitation[data-scene=stamp]>:is(.invite-section,.invite-countdown){position:sticky;top:var(--rest,7vh);box-sizing:border-box;width:var(--card-w);min-height:78vh;margin:0 auto 34vh;padding:9vh clamp(24px,7vw,44px);border-radius:10px;background-image:url('../assets/images/paper/cotton-paper.webp');background-size:420px;background-blend-mode:multiply;box-shadow:0 24px 44px -20px #0009;text-align:left;transform:translateY(calc(var(--under,0)*-3vh)) rotate(calc(var(--tilt,0deg) + var(--under,0)*-3deg))}
 .invitation[data-scene=stamp]>:is(.invite-section,.invite-countdown):nth-of-type(even){--tilt:.7deg}.invitation[data-scene=stamp]>:is(.invite-section,.invite-countdown):nth-of-type(odd){--tilt:-.5deg}
 .invitation[data-scene=stamp]>.hidden{display:none}
 .invitation[data-scene=stamp] :is(h2,.scene-line b){font-family:'Playfair Display',Georgia,serif}
@@ -370,8 +370,8 @@ i.tile-lines::before{background:repeating-linear-gradient(90deg,var(--ink) 0 12.
 /* The card and its strap. All sizes follow the width of the card. */
 .badge-hanger{--w:min(66vw,37svh,330px);position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w)*1.66);margin:calc(var(--w)*-.74) 0 0 calc(var(--w)/-2);transform-origin:50% calc(var(--w)*-2.2);will-change:transform}
 .badge-strap,.badge-hook{position:absolute;left:50%;bottom:calc(100% - var(--w)*.185);width:calc(var(--w)*1.02);aspect-ratio:9/30;margin-left:calc(var(--w)*-.51);pointer-events:none}
-.badge-strap{background:url('/assets/images/opening/badge/strap.webp') 0 0/100% 100%,var(--strap-color,var(--scene-paper,#1F3FE0));background-blend-mode:multiply;-webkit-mask:url('/assets/images/opening/badge/strap.webp') 0 0/100% 100%;mask:url('/assets/images/opening/badge/strap.webp') 0 0/100% 100%}
-.badge-hook{background:url('/assets/images/opening/badge/hook.webp') 0 0/100% 100%;filter:drop-shadow(0 calc(var(--w)*.012) calc(var(--w)*.01) #0005)}
+.badge-strap{background:url('../assets/images/opening/badge/strap.webp') 0 0/100% 100%,var(--strap-color,var(--scene-paper,#1F3FE0));background-blend-mode:multiply;-webkit-mask:url('../assets/images/opening/badge/strap.webp') 0 0/100% 100%;mask:url('../assets/images/opening/badge/strap.webp') 0 0/100% 100%}
+.badge-hook{background:url('../assets/images/opening/badge/hook.webp') 0 0/100% 100%;filter:drop-shadow(0 calc(var(--w)*.012) calc(var(--w)*.01) #0005)}
 .badge-card{position:absolute;inset:0;overflow:hidden;text-align:left;color:var(--invite-heading,#101522);background:color-mix(in srgb,var(--invite-background,#F4F5F2),#fff 30%);border-radius:calc(var(--w)*.06);box-shadow:0 0 0 1px #0000000f,0 1px 0 #fff9 inset,calc(var(--w)*-.03) calc(var(--w)*.12) calc(var(--w)*.2) calc(var(--w)*-.05) #0007;transform-origin:50% calc(var(--w)*.1);transform:perspective(900px);will-change:transform}
 .badge-card>p{position:absolute;left:7%;right:7%;margin:0}
 .badge-slot{position:absolute;left:50%;top:calc(var(--w)*.062);width:calc(var(--w)*.25);height:calc(var(--w)*.062);margin-left:calc(var(--w)*-.125);border-radius:99px;background:color-mix(in srgb,var(--wall),#000 34%);box-shadow:inset 0 2px 3px #0008,0 1px 0 #fff6}

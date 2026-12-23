@@ -2,7 +2,7 @@
    guest's scroll position; css/look-stickers.css says what a move does with --pass (0 when the section enters
    the screen, 1 when it has left). The owner's own stickers (visual-layers.js) are a separate matter. */
 window.LumaLookStickers = {
-  IMAGES: '/assets/images/stickers/looks/',
+  IMAGES: 'assets/images/stickers/looks/',
   PLACES: {
     story: '#story',
     countdown: '#inviteCountdown',

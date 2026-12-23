@@ -78,7 +78,7 @@
     ['.photo-wall>img:nth-child(3)', 'Nişan yüzükleri ve çiçekler', 'alt'],
     ['.photo-wall>img:nth-child(4)', 'Parti masasında bir disko topu', 'alt'],
     ['#closing-title', 'İlk izlenim hep hatırlansın.'],
-    ['a[href="/app.html"]', 'Davetiyeni hazırla'],
+    ['a[href="app.html"]', 'Davetiyeni hazırla'],
     ['.faq-list details:nth-child(4) summary', 'Liora ücretli mi?', 'firstText'],
     ['.faq-list details:nth-child(4) p', 'Hayır, şu anda tüm özellikler ücretsiz.'],
     ['.closing-note', 'Şu anda ücretsiz. Kart bilgisi gerekmez.'],

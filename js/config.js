@@ -20,10 +20,10 @@ function appLocation() {
 window.LumaConfig = {
   apiBase: resolveApiBase(),
   // The photo an invitation shows until its owner picks one. The couple suits weddings and the like.
-  defaultCover: '/assets/images/wedding-hero.webp',
+  defaultCover: 'assets/images/wedding-hero.webp',
   defaultCovers: {
-    corporate: '/assets/images/covers/corporate.webp',
-    birthday: '/assets/images/covers/birthday.webp',
+    corporate: 'assets/images/covers/corporate.webp',
+    birthday: 'assets/images/covers/birthday.webp',
   },
   coverFor(eventType) {
     return this.defaultCovers[eventType] || this.defaultCover;

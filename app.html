@@ -9,26 +9,26 @@
   <meta name="googlebot" content="noindex, nofollow, noarchive, noimageindex, nosnippet" />
   <meta name="referrer" content="no-referrer" />
   <title>Liora — Dijital davetiye</title>
-  <link rel="icon" href="/assets/icons/favicon.ico" sizes="32x32">
-  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/fonts.css?v=2">
-  <link rel="stylesheet" href="/css/styles.css?v=i18n-1" />
-  <link rel="stylesheet" href="/css/visual-select.css?v=1" />
-  <link rel="stylesheet" href="/css/visual-editor.css?v=read-1" />
-  <link rel="stylesheet" href="/css/guest-draft.css?v=5" />
-  <link rel="stylesheet" href="/css/brand.css?v=read-1" />
-  <link rel="stylesheet" href="/css/invitation-colors.css?v=2" />
-  <link rel="stylesheet" href="/css/visual-layers.css?v=read-1" />
-  <link rel="stylesheet" href="/css/presentation.css?v=7" />
-  <link rel="stylesheet" href="/css/looks.css?v=steps-1" />
-  <link rel="stylesheet" href="/css/editor-steps.css?v=1" />
-  <link rel="stylesheet" href="/css/ceremony-opening.css?v=letter-2" />
-  <link rel="stylesheet" href="/css/scenes.css?v=badge-1" />
-  <link rel="stylesheet" href="/css/scenes-birthday.css?v=hover-1" />
-  <link rel="stylesheet" href="/css/look-stickers.css?v=1" />
-  <link rel="stylesheet" href="/css/gate-portrait.css?v=sweet-2" />
-  <link rel="stylesheet" href="/css/ui.css?v=7" />
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/fonts.css?v=2">
+  <link rel="stylesheet" href="css/styles.css?v=i18n-1" />
+  <link rel="stylesheet" href="css/visual-select.css?v=1" />
+  <link rel="stylesheet" href="css/visual-editor.css?v=read-1" />
+  <link rel="stylesheet" href="css/guest-draft.css?v=5" />
+  <link rel="stylesheet" href="css/brand.css?v=read-1" />
+  <link rel="stylesheet" href="css/invitation-colors.css?v=2" />
+  <link rel="stylesheet" href="css/visual-layers.css?v=read-1" />
+  <link rel="stylesheet" href="css/presentation.css?v=7" />
+  <link rel="stylesheet" href="css/looks.css?v=steps-1" />
+  <link rel="stylesheet" href="css/editor-steps.css?v=1" />
+  <link rel="stylesheet" href="css/ceremony-opening.css?v=letter-2" />
+  <link rel="stylesheet" href="css/scenes.css?v=badge-1" />
+  <link rel="stylesheet" href="css/scenes-birthday.css?v=hover-1" />
+  <link rel="stylesheet" href="css/look-stickers.css?v=1" />
+  <link rel="stylesheet" href="css/gate-portrait.css?v=sweet-2" />
+  <link rel="stylesheet" href="css/ui.css?v=7" />
   <style>@media(max-width:1050px){.editor-grid{grid-template-columns:1fr}.add-guest-form{grid-template-columns:1fr 1fr}}@media(max-width:700px){.editor-heading{align-items:flex-start}.editor-heading .ghost-btn{width:38px;padding:0;font-size:0}.editor-panel{padding:18px}.cover-dropzone{height:240px}.editor-actions{position:sticky;bottom:10px;z-index:2}.add-guest-form{grid-template-columns:1fr}.guest-toolbar{align-items:stretch;flex-direction:column}.guest-search{margin:0}.guest-search input{width:100%}}</style>
   <style>@media(max-width:700px){.content-fields{grid-template-columns:1fr}.content-fields .full{grid-column:1}}</style>
 </head>
@@ -36,14 +36,14 @@
   <div id="toast" class="toast" aria-live="polite"></div>
 
   <section id="authScreen" class="auth-screen hidden">
-    <figure class="auth-visual" aria-hidden="true"><img src="/assets/images/landing/hero-stationery.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><figcaption>Her kutlama kişisel bir<br><em>dokunuşla başlar.</em></figcaption></figure>
-    <div class="auth-card"><a class="brand auth-brand" href="/" aria-label="Liora ana sayfaya dön"><span>Liora</span></a><p class="eyebrow">DAVETİYENİ TAMAMLA</p><h1 id="authTitle">Giriş yap</h1><p id="authDescription">Davetiyeni kaydetmek ve paylaşmak için giriş yap.</p><form id="authForm"><div id="authFeedback" class="auth-feedback hidden" role="alert"></div><label id="authDisplayNameWrap" class="hidden"><span>GÖRÜNEN AD</span><input id="authDisplayName" type="text" autocomplete="name" placeholder="Adınız (isteğe bağlı)"></label><label><span>E-POSTA</span><input id="authEmail" type="email" required autocomplete="email" placeholder="ornek@email.com"></label><label><span>ŞİFRE</span><input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="En az 8 karakter"></label><label id="authTermsWrap" class="auth-terms hidden"><input id="authTerms" type="checkbox"><span><a href="/kosullar" target="_blank" rel="noopener">Kullanım Koşulları</a>'nı okudum ve kabul ediyorum. Kişisel verilerimin <a href="/aydinlatma" target="_blank" rel="noopener">Aydınlatma Metni</a> kapsamında işleneceğini biliyorum.</span></label><button id="authSubmitBtn" class="create-btn" type="submit">Giriş Yap</button></form><p class="auth-switch"><span id="authSwitchText">Hesabınız yok mu?</span> <button type="button" id="authSwitchBtn">Kayıt olun</button></p><button id="backToDraftBtn" class="text-btn hidden" type="button">← Taslağa dön</button><small>Yönetim bilgileri misafir davetiyesinde gösterilmez.</small><nav class="legal-links" aria-label="Yasal metinler"><a href="/gizlilik">Gizlilik</a> · <a href="/aydinlatma">Aydınlatma Metni</a> · <a href="/kosullar">Kullanım Koşulları</a> · İletişim: <a href="mailto:kvkk@melisauyar.com">kvkk@melisauyar.com</a></nav></div>
+    <figure class="auth-visual" aria-hidden="true"><img src="assets/images/landing/hero-stationery.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><figcaption>Her kutlama kişisel bir<br><em>dokunuşla başlar.</em></figcaption></figure>
+    <div class="auth-card"><a class="brand auth-brand" href="index.html" aria-label="Liora ana sayfaya dön"><span>Liora</span></a><p class="eyebrow">DAVETİYENİ TAMAMLA</p><h1 id="authTitle">Giriş yap</h1><p id="authDescription">Davetiyeni kaydetmek ve paylaşmak için giriş yap.</p><form id="authForm"><div id="authFeedback" class="auth-feedback hidden" role="alert"></div><label id="authDisplayNameWrap" class="hidden"><span>GÖRÜNEN AD</span><input id="authDisplayName" type="text" autocomplete="name" placeholder="Adınız (isteğe bağlı)"></label><label><span>E-POSTA</span><input id="authEmail" type="email" required autocomplete="email" placeholder="ornek@email.com"></label><label><span>ŞİFRE</span><input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="En az 8 karakter"></label><label id="authTermsWrap" class="auth-terms hidden"><input id="authTerms" type="checkbox"><span><a href="/kosullar" target="_blank" rel="noopener">Kullanım Koşulları</a>'nı okudum ve kabul ediyorum. Kişisel verilerimin <a href="/aydinlatma" target="_blank" rel="noopener">Aydınlatma Metni</a> kapsamında işleneceğini biliyorum.</span></label><button id="authSubmitBtn" class="create-btn" type="submit">Giriş Yap</button></form><p class="auth-switch"><span id="authSwitchText">Hesabınız yok mu?</span> <button type="button" id="authSwitchBtn">Kayıt olun</button></p><button id="backToDraftBtn" class="text-btn hidden" type="button">← Taslağa dön</button><small>Yönetim bilgileri misafir davetiyesinde gösterilmez.</small><nav class="legal-links" aria-label="Yasal metinler"><a href="/gizlilik">Gizlilik</a> · <a href="/aydinlatma">Aydınlatma Metni</a> · <a href="/kosullar">Kullanım Koşulları</a> · İletişim: <a href="mailto:kvkk@melisauyar.com">kvkk@melisauyar.com</a></nav></div>
   </section>
 
   <section id="dashboard" class="app-shell hidden">
     <button id="sidebarBackdrop" class="sidebar-backdrop" aria-label="Menüyü kapat" tabindex="-1" hidden></button>
     <aside class="sidebar" id="adminSidebar">
-      <a class="brand" href="/" aria-label="Liora ana sayfaya dön"><span>Liora</span></a>
+      <a class="brand" href="index.html" aria-label="Liora ana sayfaya dön"><span>Liora</span></a>
       <nav class="side-nav" aria-label="Ana menü">
         <p class="nav-label">MENÜ</p>
         <button class="nav-item sidebar-create-event" data-new-event><span aria-hidden="true">+</span>Yeni Etkinlik</button>
@@ -137,15 +137,15 @@
       </div>
 
       <div class="content hidden" id="inviteEditorView">
-        <a class="brand guest-draft-home" href="/" aria-label="Liora ana sayfaya dön"><span>Liora</span></a>
+        <a class="brand guest-draft-home" href="index.html" aria-label="Liora ana sayfaya dön"><span>Liora</span></a>
         <div class="editor-heading"><div><p class="eyebrow">DAVETİYE YÖNETİMİ</p><h1>Davetiyeni özelleştir</h1></div><div class="editor-heading-actions"><div class="guest-draft-auth-actions"><button id="guestDraftLoginBtn" type="button">Giriş yap</button><button id="guestDraftRegisterBtn" type="button">Kayıt ol</button></div><button id="editorPreviewBtn" class="ghost-btn" type="button"><i data-icon="eye"></i>Canlı önizleme</button></div></div>
         <form id="inviteEditorForm" class="editor-grid">
           <section class="editor-panel opening-style-panel"><div class="editor-panel-head"><span>1</span><div><h2>Zarf ve açılış</h2><p>Misafirlerinizi nasıl karşılamak istersiniz? Yandaki önizleme bu bölümde açılışı gösterir.</p></div></div><label class="editor-field"><span>AÇILIŞ DENEYİMİ</span><select id="openingStyle"><option value="classic">Klasik · Davetiyeyi doğrudan göster</option><option value="envelope" selected>Mühürlü Zarf · Tek dokunuşla aç</option><option value="arch_doors">Kemerli Kapı · Kâğıt kapılar, kaydırdıkça ilerler</option><option value="satin_curtain">Saten Perde · Kaydırdıkça sahne ışıkları</option><option value="postage_stamp">Pul · Fotoğraf pula dönüşür, kartlar üst üste gelir</option><option value="event_badge">Yaka Kartı · Kurumsal etkinlik, addan oluşan desen</option><option value="birthday_cake">Pasta · Mumlar üflenir</option><option value="fireworks">Havai Fişek · İsim kıvılcımlarla yazılır</option><option value="princess_castle">Prenses Şatosu · Açılan kâğıt şato</option><option value="race_track">Yarış Pisti · Araba davetiye boyunca gider</option><option value="forest_party">Orman · Yapraklar aralanır, çiçekler açar</option><option value="gold_balloons">Altın Balon · Hediye kutusundan yükselir</option></select></label><div class="envelope-customization"><label class="editor-field"><span>ZARF RENGİ</span><input type="color" id="envelope_color" value="#25463B"></label><label class="editor-field"><span>KURDELELİ KAPAK RENGİ</span><input type="color" id="paper_color" value="#fffdf7"></label><label class="editor-field"><span>FİYONK / KURDELE RENGİ</span><input type="color" id="ribbon_color" value="#718CA2"></label><label class="editor-field"><span>MÜHÜR ÜZERİNDEKİ YAZI</span><select id="seal_motif"><option value="original">Orijinal mühür · Yazısız</option><option value="monogram">Baş harfler</option></select></label><label class="editor-field seal-color-field"><span>MÜHÜR YAZISI RENGİ</span><input type="color" id="seal_color" value="#C9AA78"></label></div><p class="opening-description">Bu ayarlar yalnızca “Mühürlü Zarf” açılışında görünür. İlk zarfı ve kurdeleli kapağı mobil önizlemeden inceleyebilirsiniz.</p></section>
           <section class="editor-panel"><div class="editor-panel-head"><span>3</span><div><h2>Tarih ve saat</h2><p>Geri sayım ve davetiye detayları otomatik güncellenir.</p></div></div><label class="editor-field"><span>ETKİNLİK TARİHİ VE SAATİ</span><input id="eventDateInput" type="datetime-local" required></label><div class="date-preview"><i data-icon="calendar"></i><div><small>SEÇİLEN TARİH</small><strong id="selectedDatePreview">Tarih seçilmedi</strong></div></div></section>
-          <section class="editor-panel"><div class="editor-panel-head"><span>4</span><div><h2>Kapak görseli</h2><p>Yatay ve yüksek çözünürlüklü bir fotoğraf önerilir.</p></div></div><label id="coverDropzone" class="cover-dropzone"><input id="coverImageInput" type="file" accept="image/jpeg,image/png,image/webp" hidden><img id="coverPreview" src="/assets/images/wedding-hero.webp" alt="Seçilen kapak görseli önizlemesi"><span class="cover-overlay"><i data-icon="upload"></i><b>Görseli değiştir</b><small>JPG, PNG veya WebP · En fazla 3 MB</small></span></label><button id="resetCoverBtn" class="text-btn" type="button">Varsayılan görsele dön</button></section>
+          <section class="editor-panel"><div class="editor-panel-head"><span>4</span><div><h2>Kapak görseli</h2><p>Yatay ve yüksek çözünürlüklü bir fotoğraf önerilir.</p></div></div><label id="coverDropzone" class="cover-dropzone"><input id="coverImageInput" type="file" accept="image/jpeg,image/png,image/webp" hidden><img id="coverPreview" src="assets/images/wedding-hero.webp" alt="Seçilen kapak görseli önizlemesi"><span class="cover-overlay"><i data-icon="upload"></i><b>Görseli değiştir</b><small>JPG, PNG veya WebP · En fazla 3 MB</small></span></label><button id="resetCoverBtn" class="text-btn" type="button">Varsayılan görsele dön</button></section>
           <section class="editor-panel music-editor-panel"><div class="editor-panel-head"><span>5</span><div><h2>Arka plan müziği</h2><p>Misafirler davetiyeyi açtığında çalacak müziği seçin.</p></div></div><label id="musicDropzone" class="music-dropzone"><input id="musicFileInput" type="file" accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/ogg" hidden><i data-icon="upload"></i><div><b id="musicFileName">Müzik dosyası seç</b><small>MP3, M4A, WAV veya OGG · En fazla 15 MB</small></div></label><div id="musicAdminPreview" class="music-admin-preview hidden"><audio id="musicPreviewAudio" controls></audio><button id="removeMusicBtn" class="text-btn" type="button">Müziği kaldır</button></div></section>
           <section class="editor-panel content-editor-panel"><div class="editor-panel-head"><span>6</span><div><h2>Davetiye içeriği</h2><p>Düğün, doğum günü veya başka bir etkinliğe uygun serbest içerik girin.</p></div></div><div class="content-fields"><label class="editor-field"><span>ETKİNLİK / EV SAHİBİ ADI</span><input id="contentCoupleNames" placeholder="Örn. Ela'nın Doğum Günü"></label><label class="editor-field"><span>ÜST SLOGAN (İSTEĞE BAĞLI)</span><input id="contentTagline" placeholder="Örn. Birlikte kutlayalım"></label><label class="editor-field"><span>DİL</span><select id="contentLanguage"><option value="tr">Türkçe</option><option value="en">English</option></select></label><label class="editor-field"><span>TEMA</span><select id="contentTheme"><option value="romantic">Romantik</option><option value="minimal">Minimal</option><option value="celebration">Kutlama</option></select></label><label class="editor-field full"><span>HİKÂYE BAŞLIĞI (İSTEĞE BAĞLI)</span><input id="contentStoryTitle" placeholder="Kısa bir başlık"></label><label class="editor-field full"><span>HİKÂYE METNİ (İSTEĞE BAĞLI)</span><textarea id="contentStoryText" placeholder="Hikâyenizi paylaşın"></textarea></label><label class="editor-field full"><span>İMZA (İSTEĞE BAĞLI)</span><input id="contentSignature" maxlength="255" placeholder="Tek isim, iki isim veya dilediğiniz kısa metin"></label><label class="editor-field"><span>MEKÂN (İSTEĞE BAĞLI)</span><input id="contentVenue" placeholder="Örn. Esma Sultan Yalısı"></label><label class="editor-field"><span>ŞEHİR / KONUM (İSTEĞE BAĞLI)</span><input id="contentLocation" placeholder="Örn. İstanbul"></label><label class="editor-field full"><span>MİSAFİRLERE NOT (İSTEĞE BAĞLI)</span><textarea id="contentGuestNote" placeholder="Dress code, ulaşım veya özel bir not"></textarea></label></div></section>
-          <section class="editor-panel"><div class="editor-panel-head"><span>7</span><div><h2>Anı bölümü görseli</h2><p>Hazır bir tema seçin veya kendi görselinizi yükleyin.</p></div></div><div class="memory-preset-grid"><button type="button" data-memory-preset="/assets/images/memory-presets/birthday.webp"><img data-src="/assets/images/memory-presets/birthday.webp" loading="lazy" decoding="async" alt="Doğum günü"><span>Doğum günü</span></button><button type="button" data-memory-preset="/assets/images/memory-presets/concept-party.webp"><img data-src="/assets/images/memory-presets/concept-party.webp" loading="lazy" decoding="async" alt="Konsept parti"><span>Konsept parti</span></button><button type="button" data-memory-preset="/assets/images/memory-presets/engagement.webp"><img data-src="/assets/images/memory-presets/engagement.webp" loading="lazy" decoding="async" alt="Söz ve nişan"><span>Söz / nişan</span></button><button type="button" data-memory-preset="/assets/images/memory-presets/elegant.webp"><img data-src="/assets/images/memory-presets/elegant.webp" loading="lazy" decoding="async" alt="Zarif kutlama"><span>Zarif kutlama</span></button></div><label class="cover-dropzone"><input id="memoryCoverInput" type="file" accept="image/jpeg,image/png,image/webp" hidden><img id="memoryCoverPreview" src="/assets/images/wedding-hero.webp" alt="Anı bölümü görseli önizlemesi"><span class="cover-overlay"><i data-icon="upload"></i><b>Kendi görselini yükle</b><small>JPG, PNG veya WebP · En fazla 3 MB</small></span></label><button id="resetMemoryCoverBtn" class="text-btn" type="button">Varsayılan görsele dön</button></section>
+          <section class="editor-panel"><div class="editor-panel-head"><span>7</span><div><h2>Anı bölümü görseli</h2><p>Hazır bir tema seçin veya kendi görselinizi yükleyin.</p></div></div><div class="memory-preset-grid"><button type="button" data-memory-preset="assets/images/memory-presets/birthday.webp"><img data-src="assets/images/memory-presets/birthday.webp" loading="lazy" decoding="async" alt="Doğum günü"><span>Doğum günü</span></button><button type="button" data-memory-preset="assets/images/memory-presets/concept-party.webp"><img data-src="assets/images/memory-presets/concept-party.webp" loading="lazy" decoding="async" alt="Konsept parti"><span>Konsept parti</span></button><button type="button" data-memory-preset="assets/images/memory-presets/engagement.webp"><img data-src="assets/images/memory-presets/engagement.webp" loading="lazy" decoding="async" alt="Söz ve nişan"><span>Söz / nişan</span></button><button type="button" data-memory-preset="assets/images/memory-presets/elegant.webp"><img data-src="assets/images/memory-presets/elegant.webp" loading="lazy" decoding="async" alt="Zarif kutlama"><span>Zarif kutlama</span></button></div><label class="cover-dropzone"><input id="memoryCoverInput" type="file" accept="image/jpeg,image/png,image/webp" hidden><img id="memoryCoverPreview" src="assets/images/wedding-hero.webp" alt="Anı bölümü görseli önizlemesi"><span class="cover-overlay"><i data-icon="upload"></i><b>Kendi görselini yükle</b><small>JPG, PNG veya WebP · En fazla 3 MB</small></span></label><button id="resetMemoryCoverBtn" class="text-btn" type="button">Varsayılan görsele dön</button></section>
           <section class="editor-panel content-editor-panel"><div class="editor-panel-head"><span>8</span><div><h2>Konum ve program</h2><p>Bu bilgiler davet bağlantısına sahip misafirlerle paylaşılır.</p></div></div><div class="content-fields"><label class="editor-field full"><span>TAM ADRES</span><textarea id="content_address" maxlength="1000"></textarea></label><label class="editor-field full"><span>ULAŞIM VE OTOPARK</span><textarea id="content_transport_notes" maxlength="2000"></textarea></label><label class="editor-field full"><span>İLETİŞİM BİLGİLERİ</span><textarea id="content_contact_info" maxlength="1000"></textarea></label><label class="editor-field full"><span>ETKİNLİK PROGRAMI</span><textarea id="content_schedule" maxlength="3000"></textarea></label></div></section><div class="editor-actions"><span>Değişiklikler kaydedildiğinde misafir davetiyesine yansır.</span><button type="button" class="ghost-btn editor-fullscreen-preview" id="editorFullPreview">Tam ekran önizle</button><button class="create-btn" type="submit">Değişiklikleri Kaydet</button></div>
         </form>
       </div>
@@ -231,14 +231,14 @@
     </main>
   </section>
 
-  <section id="publicLoadError" class="public-load-error hidden" role="alert"><h1>Davetiye açılamadı</h1><p id="publicLoadErrorText"></p><form id="eventUnlockForm" class="hidden"><label for="eventUnlockCode">ETKİNLİK ERİŞİM KODU</label><input id="eventUnlockCode" type="password" required maxlength="64" autocomplete="off"><button type="submit">Davetiyeyi aç</button><p id="eventUnlockFeedback" role="status"></p></form><form id="guestCodeForm" class="hidden"><label for="guestCode">E-POSTADAKİ 6 HANELİ KOD</label><input id="guestCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required><button type="submit">Davetiyeyi aç</button><button type="button" id="guestCodeResend" class="text-btn">Kodu yeniden gönder</button><p id="guestCodeFeedback" role="status"></p></form><button id="retryPublicLoad" type="button">Yeniden dene</button><a class="public-load-home" href="/">Liora ana sayfasına git</a></section>
+  <section id="publicLoadError" class="public-load-error hidden" role="alert"><h1>Davetiye açılamadı</h1><p id="publicLoadErrorText"></p><form id="eventUnlockForm" class="hidden"><label for="eventUnlockCode">ETKİNLİK ERİŞİM KODU</label><input id="eventUnlockCode" type="password" required maxlength="64" autocomplete="off"><button type="submit">Davetiyeyi aç</button><p id="eventUnlockFeedback" role="status"></p></form><form id="guestCodeForm" class="hidden"><label for="guestCode">E-POSTADAKİ 6 HANELİ KOD</label><input id="guestCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required><button type="submit">Davetiyeyi aç</button><button type="button" id="guestCodeResend" class="text-btn">Kodu yeniden gönder</button><p id="guestCodeFeedback" role="status"></p></form><button id="retryPublicLoad" type="button">Yeniden dene</button><a class="public-load-home" href="index.html">Liora ana sayfasına git</a></section>
   <section id="invitation" class="invitation hidden" aria-hidden="true">
     <audio id="invitationAudio" loop preload="metadata"></audio>
     <button id="closeInvite" class="close-invite" aria-label="Davetiyeyi kapat">×</button>
     <button id="musicBtn" class="music-btn" aria-label="Müziği aç veya kapat"><span>♫</span><small>Müzik</small></button>
     <nav class="invite-nav"><a class="invite-brand" href="#inviteHero">Liora</a><div><a href="#story">Hikâyemiz</a><a href="#details">Detaylar</a><a href="#memories">Anılar</a></div><button class="rsvp-nav" data-modal="rsvp">Katılım Bildir</button></nav>
     <header id="inviteHero" class="invite-hero">
-      <img id="inviteCoverImage" src="/assets/images/wedding-hero.webp" alt="Akdeniz bahçesinde yürüyen gelin ve damat" />
+      <img id="inviteCoverImage" src="assets/images/wedding-hero.webp" alt="Akdeniz bahçesinde yürüyen gelin ve damat" />
       <div class="hero-shade"></div>
       <div class="hero-copy"><p id="inviteTagline" class="script hidden"></p><h1 id="inviteNames"></h1><div class="ornament"><span></span>✦<span></span></div><p id="heroDate" class="hero-date"></p><p id="inviteHeroPlace" class="hero-place hidden"></p><button class="hero-rsvp" data-modal="rsvp">Katılım Bildir <span>→</span></button></div>
       <div class="scroll-note">KEŞFET <span>↓</span></div>
@@ -255,7 +255,7 @@
     <section id="details" class="details-section invite-section"><p class="invite-kicker">DAVETLİSİNİZ</p><h2>Günün Detayları</h2><div class="detail-grid"><article><span>01</span><i data-icon="calendar"></i><h3>Tarih &amp; Saat</h3><p><span id="detailDate"></span><br><span id="detailTime"></span></p><button id="calendarBtn">Takvime Ekle ↗</button></article><article id="detailVenueArticle"><span>02</span><i data-icon="pin"></i><h3>Mekân</h3><p></p><a href="https://maps.google.com" target="_blank" rel="noreferrer">Yol Tarifi Al ↗</a></article><article id="detailGuestNoteArticle"><span>03</span><i data-icon="sparkle"></i><h3>Notumuz</h3><p></p><button data-modal="rsvp">Katılım Bildir ↗</button></article></div></section>
 
     <section class="invite-section logistics-section"><div class="detail-grid"><article class="hidden"><h3>Tam Adres</h3><p class="logistics-text" id="detail_address"></p></article><article class="hidden"><h3>Ulaşım ve Otopark</h3><p class="logistics-text" id="detail_transport_notes"></p></article><article class="hidden"><h3>İletişim Bilgileri</h3><p class="logistics-text" id="detail_contact_info"></p></article><article class="hidden"><h3>Etkinlik Programı</h3><p class="logistics-text" id="detail_schedule"></p></article></div></section>
-    <section id="memories" class="memory-section invite-section"><div><p class="invite-kicker">ANI BİRİKTİR</p><h2>Gözünden<br><i>bizim hikâyemiz.</i></h2><p>O gece yakaladığın en güzel anları bizimle paylaş. Her kare, yıllarca saklayacağımız bir hatıraya dönüşsün.</p><p id="memoryPolicyNotice" class="hidden" role="status"></p><div class="memory-actions"><button type="button" data-modal="upload" data-upload-action><i data-icon="upload"></i>Fotoğraf Yükle</button><button type="button" data-modal="message"><i data-icon="book"></i>Mesaj Bırak</button><a id="watchSlideshowBtn" class="watch-slideshow hidden" href="#">▶ Slayt gösterisini izle</a><p id="uploadDisabledNote" class="upload-disabled-note hidden">Bu etkinlik için fotoğraf yükleme geçici olarak kapalı.</p></div></div><div class="memory-collage" id="publicMemoryCollage"><img id="publicMemoryFallback" class="memory-collage-fallback" loading="lazy" decoding="async" src="/assets/images/wedding-hero.webp" alt="Anı bölümü görseli"><div id="publicPhotoGrid" class="public-photo-grid hidden" aria-live="polite"></div><div class="upload-badge"><strong id="publicMemoryCount">0</strong><small>ANI PAYLAŞILDI</small></div></div></section>
+    <section id="memories" class="memory-section invite-section"><div><p class="invite-kicker">ANI BİRİKTİR</p><h2>Gözünden<br><i>bizim hikâyemiz.</i></h2><p>O gece yakaladığın en güzel anları bizimle paylaş. Her kare, yıllarca saklayacağımız bir hatıraya dönüşsün.</p><p id="memoryPolicyNotice" class="hidden" role="status"></p><div class="memory-actions"><button type="button" data-modal="upload" data-upload-action><i data-icon="upload"></i>Fotoğraf Yükle</button><button type="button" data-modal="message"><i data-icon="book"></i>Mesaj Bırak</button><a id="watchSlideshowBtn" class="watch-slideshow hidden" href="#">▶ Slayt gösterisini izle</a><p id="uploadDisabledNote" class="upload-disabled-note hidden">Bu etkinlik için fotoğraf yükleme geçici olarak kapalı.</p></div></div><div class="memory-collage" id="publicMemoryCollage"><img id="publicMemoryFallback" class="memory-collage-fallback" loading="lazy" decoding="async" src="assets/images/wedding-hero.webp" alt="Anı bölümü görseli"><div id="publicPhotoGrid" class="public-photo-grid hidden" aria-live="polite"></div><div class="upload-badge"><strong id="publicMemoryCount">0</strong><small>ANI PAYLAŞILDI</small></div></div></section>
 
     <footer class="invite-footer"><span class="invite-brand">Liora</span><p><span id="footerEventName"></span><span id="footerDate"></span></p><small>Sevgiyle hazırlandı.</small><nav class="legal-links" aria-label="Yasal metinler"><a href="/gizlilik">Gizlilik</a> · <a href="/aydinlatma">Aydınlatma Metni</a> · <a href="/kosullar">Kullanım Koşulları</a> · İletişim: <a href="mailto:kvkk@melisauyar.com">kvkk@melisauyar.com</a></nav></footer>
   </section>
@@ -264,44 +264,44 @@
     <div class="modal-backdrop" data-close-modal></div>
     <div class="modal-card"><button class="modal-close" data-close-modal aria-label="Kapat">×</button><div id="modalContent"></div></div>
   </div>
-  <script src="/js/config.runtime.js?v=1"></script>
-  <script src="/js/config.js?v=9"></script>
-  <script src="/js/event-data.js?v=small-fixes-1"></script>
-  <script src="/js/upload.js?v=11"></script>
-  <script src="/js/gallery.js?v=7"></script>
-  <script src="/js/qr.js?v=5"></script>
-  <script src="/js/vendor/gsap.min.js"></script>
-  <script src="/js/vendor/ScrollTrigger.min.js"></script>
-  <script src="/js/ceremony-opening.js?v=letter-2"></script>
-  <script src="/js/envelope.js?v=curtain-2"></script>
-  <script src="/js/scenes.js?v=hover-1"></script>
-  <script src="/js/scenes-birthday.js?v=hover-1"></script>
-  <script src="/js/look-stickers.js?v=1"></script>
-  <script src="/js/date-utils.js?v=1"></script>
-  <script src="/js/rsvp-access.js?v=1"></script>
-  <script src="/js/guest-access.js?v=1"></script>
-  <script src="/js/slideshow-editor.js?v=3"></script>
-  <script src="/js/dietary-consent.js?v=2"></script>
-  <script src="/js/invitation-colors.js?v=steps-1"></script>
-  <script src="/js/visual-layers.js?v=cover-1"></script>
-  <script src="/js/gate-portrait.js?v=sweet-2"></script>
-  <script src="/js/visual-editor.js?v=lowrisk-2"></script>
-  <script src="/js/presentation.js?v=sweet-2"></script>
-  <script src="/js/invitation-progress.js?v=steps-1"></script>
-  <script src="/js/editor-preview.js?v=sweet-2"></script>
-  <script src="/js/editor-steps.js?v=sweet-2"></script>
-  <script src="/js/looks.js?v=types-1"></script>
-  <script src="/js/wording.js?v=1"></script>
-  <script src="/js/invite-sender.js?v=1"></script>
-  <script src="/js/story-image.js?v=3"></script>
-  <script src="/js/admin-session.js?v=1"></script>
-  <script src="/js/app/01-shell.js?v=stickers-1"></script>
-  <script src="/js/app/02-events.js?v=split-1"></script>
-  <script src="/js/app/03-guests.js?v=split-1"></script>
-  <script src="/js/app/04-account.js?v=split-1"></script>
-  <script src="/js/app/05-profile.js?v=cover-1"></script>
-  <script src="/js/app/06-editor.js?v=cover-1"></script>
-  <script src="/js/app/07-invitation.js?v=onetap-2"></script>
-  <script src="/js/modal-focus.js?v=1"></script>
-  <script src="/js/app-i18n.js?v=types-1"></script></body>
+  <script src="js/config.runtime.js?v=1"></script>
+  <script src="js/config.js?v=9"></script>
+  <script src="js/event-data.js?v=small-fixes-1"></script>
+  <script src="js/upload.js?v=11"></script>
+  <script src="js/gallery.js?v=7"></script>
+  <script src="js/qr.js?v=5"></script>
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/ceremony-opening.js?v=letter-2"></script>
+  <script src="js/envelope.js?v=curtain-2"></script>
+  <script src="js/scenes.js?v=hover-1"></script>
+  <script src="js/scenes-birthday.js?v=hover-1"></script>
+  <script src="js/look-stickers.js?v=1"></script>
+  <script src="js/date-utils.js?v=1"></script>
+  <script src="js/rsvp-access.js?v=1"></script>
+  <script src="js/guest-access.js?v=1"></script>
+  <script src="js/slideshow-editor.js?v=3"></script>
+  <script src="js/dietary-consent.js?v=2"></script>
+  <script src="js/invitation-colors.js?v=steps-1"></script>
+  <script src="js/visual-layers.js?v=cover-1"></script>
+  <script src="js/gate-portrait.js?v=sweet-2"></script>
+  <script src="js/visual-editor.js?v=lowrisk-2"></script>
+  <script src="js/presentation.js?v=sweet-2"></script>
+  <script src="js/invitation-progress.js?v=steps-1"></script>
+  <script src="js/editor-preview.js?v=sweet-2"></script>
+  <script src="js/editor-steps.js?v=sweet-2"></script>
+  <script src="js/looks.js?v=types-1"></script>
+  <script src="js/wording.js?v=1"></script>
+  <script src="js/invite-sender.js?v=1"></script>
+  <script src="js/story-image.js?v=3"></script>
+  <script src="js/admin-session.js?v=1"></script>
+  <script src="js/app/01-shell.js?v=stickers-1"></script>
+  <script src="js/app/02-events.js?v=split-1"></script>
+  <script src="js/app/03-guests.js?v=split-1"></script>
+  <script src="js/app/04-account.js?v=split-1"></script>
+  <script src="js/app/05-profile.js?v=cover-1"></script>
+  <script src="js/app/06-editor.js?v=cover-1"></script>
+  <script src="js/app/07-invitation.js?v=onetap-2"></script>
+  <script src="js/modal-focus.js?v=1"></script>
+  <script src="js/app-i18n.js?v=types-1"></script></body>
 </html>

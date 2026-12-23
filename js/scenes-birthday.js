@@ -2,7 +2,7 @@
    are (0 to 1) and paints what a style sheet cannot; css/scenes-birthday.css decides what moves. */
 (() => {
   const scenes = window.LumaScenes,
-    IMAGES = '/assets/images/opening/birthday/',
+    IMAGES = 'assets/images/opening/birthday/',
     clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value)),
     smooth = value => value * value * (3 - 2 * value),
     between = (value, from, to) => clamp((value - from) / (to - from)),

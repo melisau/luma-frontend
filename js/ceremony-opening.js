@@ -12,7 +12,7 @@ window.LumaCeremony={
     // Where the wax seal is on the flap in each rendered picture, until the flap turns its back to us.
     SEAL:[[0,1,1],[.2,.98,1.02],[.8,.97,1.03],[1.9,.96,1.04],[3.5,.94,1.05],[5.6,.91,1.06],[8.2,.87,1.08],[11.3,.82,1.09],[15.1,.76,1.1],[19.3,.68,1.11],[24,.58,1.11],[29.2,.46,1.12],[34.7,.31,1.12],[40.4,.15,1.12]],
     picture(name){
-      if(!this.pictures[name]){this.pictures[name]=new Image();this.pictures[name].src=`/assets/images/opening/letter/${name}.webp`}
+      if(!this.pictures[name]){this.pictures[name]=new Image();this.pictures[name].src=`assets/images/opening/letter/${name}.webp`}
       return this.pictures[name];
     },
     name(kind,i){return `${kind}-${String(i).padStart(2,'0')}`},

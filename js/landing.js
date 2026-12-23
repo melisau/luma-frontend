@@ -2,7 +2,7 @@
   'use strict';
   // E-mailed account links sent before they pointed at /app.html: pass them on.
   if (/[?&](verify|reset)_token=/.test(location.search)) {
-    location.replace('/app.html' + location.search);
+    location.replace('app.html' + location.search);
     return;
   }
   // The cards open in place; the link under each one leads to the whole invitation.

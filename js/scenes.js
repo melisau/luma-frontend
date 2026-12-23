@@ -806,7 +806,7 @@ window.LumaScenes = {
     frame(i) {
       if (!this.frames[i]) {
         this.frames[i] = new Image();
-        this.frames[i].src = `/assets/images/opening/curtain/${String(i).padStart(2, '0')}.webp`;
+        this.frames[i].src = `assets/images/opening/curtain/${String(i).padStart(2, '0')}.webp`;
       }
       return this.frames[i];
     },
@@ -892,7 +892,7 @@ window.LumaScenes = {
     badge: '<button type="button" class="badge-front scene-open"></button>',
     arch: '<div class="arch-doors"><div class="arch-door arch-door-left"><i></i></div><div class="arch-door arch-door-right"><i></i></div><button type="button" class="wax-seal arch-seal scene-open"><span></span></button></div>',
     curtain:
-      '<canvas class="scene-cloth" aria-hidden="true"></canvas><p class="curtain-names"></p><button type="button" class="curtain-cord scene-open"><img src="/assets/images/opening/rope.webp" width="192" height="1200" alt=""></button>',
+      '<canvas class="scene-cloth" aria-hidden="true"></canvas><p class="curtain-names"></p><button type="button" class="curtain-cord scene-open"><img src="assets/images/opening/rope.webp" width="192" height="1200" alt=""></button>',
     stamp:
       '<div class="mail" aria-hidden="true"><i class="mail-under"></i><div class="mail-front"><p class="mail-to"></p></div></div><button type="button" class="stamp-front scene-open"><span class="scene-stamp-edge"></span><img alt=""><span class="scene-stamp-names"></span></button><div class="mail-mark" aria-hidden="true"></div>',
   },
@@ -932,7 +932,7 @@ window.LumaScenes = {
       layer.querySelector('.mail-to').textContent = greeting || l.stamp.to;
       layer.querySelector('.mail-mark').innerHTML = this.postmark(name);
       layer.querySelector('.stamp-front img').src =
-        document.getElementById('inviteCoverImage')?.src || '/assets/images/wedding-hero.webp';
+        document.getElementById('inviteCoverImage')?.src || 'assets/images/wedding-hero.webp';
       layer.querySelector('.scene-stamp-names').replaceChildren(...this.stampNames(name));
     }
     return layer;
