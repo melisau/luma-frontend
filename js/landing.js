@@ -54,6 +54,7 @@
       other.setAttribute('aria-selected', String(on)); other.tabIndex = on ? 0 : -1;
       document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
     });
+    tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
     updateRail();
   }
   tabs.forEach((tab, index) => {

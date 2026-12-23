@@ -17,10 +17,12 @@ test('every look sets a full, valid palette, envelope and a known font',()=>{
   for(const type of look.types)assert.ok(Object.hasOwn(looks.EVENT_TYPES,type),`${look.id}:${type}`);
  }
 });
+const NEW_TYPES={new_year:2,halloween:2,party:4,concert:2,travel:5,greeting:3};
 test('every event type lists only the looks made for it, and enough of them',()=>{
  for(const type of Object.keys(looks.EVENT_TYPES)){
   const listed=looks.forType(type);
-  assert.ok(listed.length>=5,`${type}: ${listed.length}`);
+  // The party, trip and card kinds have looks drawn for them alone; every look they list belongs there.
+  assert.ok(listed.length>=(NEW_TYPES[type]||5),`${type}: ${listed.length}`);
   assert.ok(listed.every(look=>look.fits&&look.types.includes(type)),type);
  }
 });
@@ -37,8 +39,23 @@ test('company events and birthdays see pictures without a couple on them',()=>{
  for(const type of Object.keys(looks.EVENT_TYPES))for(const look of looks.forType(type)){
   const picture=looks.pictureOf(look,type);
   assert.ok(fs.existsSync(path.join(folder,`${picture}.webp`)),picture);
-  if(look.types.length>1)assert.equal(picture,['corporate','birthday'].includes(type)?`${look.id}-${type}`:look.id);
+  if(look.types.length>1&&!look.solo)assert.equal(picture,['corporate','birthday'].includes(type)?`${look.id}-${type}`:look.id);
  }
+});
+test('looks made for one kind of event come first, and each kind of trip has its own',()=>{
+ for(const [type,least] of Object.entries(NEW_TYPES)){
+  const own=looks.forType(type).slice(0,least);
+  assert.ok(own.every(look=>look.solo),`${type}: ${own.map(look=>look.id)}`);
+ }
+ assert.deepEqual([...looks.LOOKS.filter(look=>look.opening==='travel').map(look=>look.trip)].sort(),['bus','history','seaside','ship','winter']);
+ for(const look of looks.LOOKS)assert.equal(Boolean(look.trip),look.opening==='travel',look.id);
+});
+test('every kind of event with its own default cover has that picture and says what it shows',()=>{
+ const window={fetch(){}};
+ vm.runInNewContext(read('js/config.js'),{window,location:{port:'',pathname:'/',search:''},document:{},URLSearchParams});
+ const config=window.LumaConfig;
+ for(const name of Object.keys(config.coverAlts))assert.ok(fs.existsSync(path.join(__dirname,`../assets/images/covers/${name}.webp`)),name);
+ assert.ok(Object.keys(config.coverAlts).length>=9);
 });
 test('a look chosen earlier stays visible, last, after the event type changes',()=>{
  const listed=looks.forType('corporate','yaris-kirmizi');

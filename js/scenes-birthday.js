@@ -90,8 +90,9 @@
   };
   const nameOf = (root, data) =>
     data.names || root.querySelector('#inviteNames')?.textContent || '';
-  const party = (root, data) => {
-    const l = COMMON[data.language === 'en' ? 'en' : 'tr'],
+  const party = (root, data, words) => {
+    const lang = data.language === 'en' ? 'en' : 'tr',
+      l = { ...COMMON[lang], ...words?.[lang] },
       name = nameOf(root, data),
       set = (selector, text) => {
         const element = root.querySelector(selector);
@@ -1737,5 +1738,19 @@
     closest,
     CARS,
     carImage: (type, color) => `${IMAGES}${carPicture(type, carKind({ paper_color: color }))}.webp`,
+    // What js/scenes-party.js builds its own themes with.
+    kit: {
+      make,
+      fit,
+      animate,
+      join,
+      party,
+      stage,
+      digitRow,
+      confetti,
+      burst,
+      between,
+      pinned,
+    },
   };
 })();

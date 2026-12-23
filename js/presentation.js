@@ -1,7 +1,7 @@
 /* Optional paper stationery and event-owner photo exhibitions. */
 window.LumaPresentation={
   confirmations:{appearance:false,colors:false},
-  defaults:{event_type:'wedding',font:'classic',look:'',stickers:'none',age:null,car:'racer',opening_hand:'gloved',paper_style:'none',paper_texture:'cotton',paper_color:'#F5F0E6',paper_text:'#354634',paper_target:'details',photo_layout:'stacked',photo_columns:2,section_transition:'none',transition_target:'all',transition_color:'#F5F0E6',opening_background_color:'',opening_text_color:'',button_radius:null},
+  defaults:{event_type:'wedding',font:'classic',look:'',stickers:'none',age:null,car:'racer',trip:'ship',opening_hand:'gloved',paper_style:'none',paper_texture:'cotton',paper_color:'#F5F0E6',paper_text:'#354634',paper_target:'details',photo_layout:'stacked',photo_columns:2,section_transition:'none',transition_target:'all',transition_color:'#F5F0E6',opening_background_color:'',opening_text_color:'',button_radius:null},
   init(){
     const panel=document.createElement('section');panel.className='editor-panel presentation-panel';
     const options=values=>Object.entries(values).map(([value,label])=>`<option value="${value}">${label}</option>`).join('');
@@ -35,6 +35,11 @@ window.LumaPresentation={
     carField.innerHTML=`<span id="carFieldLabel">Araba çeşidi</span><input type="hidden" data-presentation="car"><div class="car-choices" role="group" aria-labelledby="carFieldLabel">${Object.entries(window.LumaBirthday?.CARS||{}).map(([key,label])=>`<button type="button" data-car="${key}" aria-pressed="false"><img alt="" width="60" height="120"><b>${label}</b></button>`).join('')}</div>`;
     document.querySelector('.envelope-customization').prepend(carField);
     carField.addEventListener('click',event=>{const button=event.target.closest('[data-car]');if(!button)return;carField.querySelector('input').value=button.dataset.car;this.preview()});
+    // One trip theme, five kinds of trip.
+    const tripField=document.createElement('label');tripField.className='editor-field trip-field hidden';
+    tripField.innerHTML=`<span>Gezi çeşidi</span><select data-presentation="trip">${options(Object.fromEntries(Object.entries(window.LumaParty?.TRIPS||{ship:['Gemi turu']}).map(([key,names])=>[key,names[0]])))}</select>`;
+    document.querySelector('.envelope-customization').prepend(tripField);
+    tripField.querySelector('select').oninput=()=>this.preview();
     document.getElementById('paper_color')?.addEventListener('input',()=>this.syncCars());
     document.getElementById('openingStyle').addEventListener('change',()=>this.preview());
     this.fillEditor({});
@@ -45,6 +50,7 @@ window.LumaPresentation={
   preview(){const data=this.readEditor();const preset=document.getElementById('buttonRadiusPreset');const radius=data.button_radius===null?'':String(data.button_radius);preset.value=['','0','8','16','999'].includes(radius)?radius:'custom';document.getElementById('openingBackgroundPicker').value=/^#[0-9a-f]{6}$/i.test(data.opening_background_color||'')?data.opening_background_color:'#17352B';document.getElementById('openingTextPicker').value=/^#[0-9a-f]{6}$/i.test(data.opening_text_color||'')?data.opening_text_color:'#E0C998';const sample=document.querySelector('.paper-sample');this.decorate(sample,data);sample.classList.toggle('hidden',data.paper_style==='none');
     const openingEnabled=document.getElementById('openingStyle').value==='envelope';
     this.syncOpeningFields();this.syncCars();
+    document.querySelector('.trip-field').classList.toggle('hidden',!window.LumaScenes?.EDITOR?.[document.getElementById('openingStyle').value]?.trips);
     document.querySelector('.age-field').classList.toggle('hidden',!window.LumaScenes?.EDITOR?.[document.getElementById('openingStyle').value]?.age);
     for(const key of ['opening_background_color','opening_text_color'])document.querySelector(`[data-presentation=${key}]`).closest('.editor-field').classList.toggle('hidden',!openingEnabled);
     for(const key of ['paper_texture','paper_target','paper_color','paper_text'])document.querySelector(`[data-presentation=${key}]`).closest('.editor-field').classList.toggle('hidden',data.paper_style==='none');

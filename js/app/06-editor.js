@@ -663,6 +663,180 @@ const SAMPLE_PARTIES = {
     schedule: '20:00 Karşılama\n21:00 Yemek\n22:30 Pasta\n23:00 Dans',
   },
 };
+// Samples of the other kinds of event: each one is complete, with its own type, words and hour.
+const SAMPLE_NIGHT = {
+  signature: '',
+  venue: 'Liman Sahnesi',
+  location: 'İzmir',
+};
+const SAMPLE_TRIP = {
+  type: 'travel',
+  signature: '',
+  storyTitle: 'Birlikte yola çıkıyoruz',
+  location: 'Muğla',
+};
+const SAMPLE_CARD = {
+  type: 'greeting',
+  venue: '',
+  location: '',
+  guestNote: '',
+  schedule: '',
+};
+const SAMPLE_OTHERS = {
+  'yilbasi-cam': {
+    ...SAMPLE_NIGHT,
+    type: 'new_year',
+    names: '2027’ye Merhaba',
+    tagline: 'Yeni yıla birlikte girelim',
+    storyTitle: 'Gece yarısına az kaldı',
+    storyText:
+      'Bir yılı güzel bir sofrayla uğurluyoruz. Müzik, sıcak içecekler ve gece yarısı için geri sayım hazır; eksik olan bir tek sizsiniz.',
+    venue: 'Çatı Katı',
+    guestNote: 'Küçük bir hediye getirin, çekilişle dağıtacağız.',
+    schedule: '20:00 Karşılama\n21:00 Yemek\n23:00 Çekiliş\n00:00 Geri sayım',
+    date: [11, 31],
+  },
+  'halloween-mor': {
+    ...SAMPLE_NIGHT,
+    type: 'halloween',
+    names: 'Cadılar Gecesi',
+    tagline: 'Bu gece ışıklar sönüyor',
+    storyTitle: 'Karanlık çökünce buluşuyoruz',
+    storyText:
+      'Balkabakları oyuldu, mumlar yakıldı. En ürkütücü kostümünüzü giyin; kapıyı çaldığınızda sizi bir şeker ya da bir şaka bekliyor.',
+    venue: 'Eski Konak',
+    guestNote: 'Kostümsüz gelen balkabağı oyar.',
+    schedule: '20:00 Kapılar açılır\n21:00 Hikâyeler\n22:30 Kostüm yarışması',
+    date: [9, 31],
+  },
+  'uzay-kirmizi': {
+    ...SAMPLE_NIGHT,
+    type: 'birthday',
+    names: 'Aras 6 Yaşında',
+    tagline: 'Geri sayım başladı',
+    storyTitle: 'Yeni bir gezegene gidiyoruz',
+    storyText:
+      'Roketimiz hazır, mürettebat aranıyor. Oyunlar, yıldız kurabiyeleri ve Ay kadar kocaman bir pasta sizi bekliyor.',
+    venue: 'Gökyüzü Bahçesi',
+    guestNote: 'Astronot kıyafetleri serbest.',
+    schedule: '14:00 Mürettebat toplanır\n14:30 Görevler\n16:00 Pasta',
+  },
+  'bebek-pembe': {
+    ...SAMPLE_NIGHT,
+    type: 'baby_shower',
+    names: 'Hoş Geldin Mina',
+    tagline: 'Minik bir mucize yolda',
+    storyTitle: 'Onu birlikte bekliyoruz',
+    storyText:
+      'Minik ayak sesleri çok yakında evimizi dolduracak. Bu güzel bekleyişi, tatlı bir öğleden sonrada sevdiklerimizle kutlamak istiyoruz.',
+    venue: 'Papatya Bahçesi',
+    guestNote: 'Mina’ya bir dilek yazmanız için defter hazırladık.',
+    schedule: '14:00 Karşılama\n15:00 Oyunlar\n16:00 Tatlı masası',
+  },
+  'tur-gemi': {
+    ...SAMPLE_TRIP,
+    names: 'Ege Adaları Turu',
+    tagline: 'Üç gün, dört ada, tek gemi',
+    storyText:
+      'Sabah denize, akşam başka bir limana uyanacağız. Güvertede kahvaltı, koylarda yüzme molası ve gün batımında uzun sofralar var.',
+    venue: 'Bodrum Yolcu Limanı',
+    guestNote: 'Hafif bir hırka ve kaymayan ayakkabı alın.',
+    schedule: '08:30 Limanda buluşma\n10:00 Hareket\n13:00 İlk koy',
+  },
+  'tur-otobus': {
+    ...SAMPLE_TRIP,
+    names: 'Karadeniz Yayla Turu',
+    tagline: 'Pencere kenarını kapan kapana',
+    storyText:
+      'Yol boyunca şarkılar, çay molaları ve her virajda başka bir manzara. Beş gün boyunca yaylaları birlikte gezeceğiz.',
+    venue: 'Meydan Durağı',
+    location: 'Trabzon',
+    guestNote: 'Yağmurluk şart, güneş kremi de.',
+    schedule: '07:30 Buluşma\n08:00 Hareket\n12:30 Öğle molası',
+  },
+  'tur-sahil': {
+    ...SAMPLE_TRIP,
+    names: 'Yaz Kaçamağı',
+    tagline: 'Havlunu al, gel',
+    storyText:
+      'Telefonları çantaya, ayakları kuma. Bir hafta sonu boyunca deniz, güneş ve uzun kahvaltılar dışında planımız yok.',
+    venue: 'Kumsal Evi',
+    guestNote: 'Şemsiye ve şezlong bizden.',
+    schedule: '10:00 Kahvaltı\n12:00 Deniz\n20:00 Kumsalda ateş',
+  },
+  'tur-tarih': {
+    ...SAMPLE_TRIP,
+    names: 'Antik Kentler Gezisi',
+    tagline: 'İki bin yıl geriye bir gün',
+    storyText:
+      'Taşların anlattığı hikâyeleri rehberimizle birlikte dinleyeceğiz. Gün batımını sütunların arasında karşılıyoruz.',
+    venue: 'Müze Kapısı',
+    guestNote: 'Rahat ayakkabı ve şapka alın.',
+    schedule: '09:00 Buluşma\n10:00 Antik kent\n19:30 Gün batımı',
+  },
+  'tur-kis': {
+    ...SAMPLE_TRIP,
+    names: 'Karda Üç Gün',
+    tagline: 'Dağ evi hazır, soba yanıyor',
+    storyText:
+      'Gündüz pistler, akşam şömine başında sıcak çikolata. Kar yağarken camdan bakmak bile bu tatile yeter.',
+    venue: 'Teleferik İstasyonu',
+    location: 'Uludağ, Bursa',
+    guestNote: 'Eldiven ve kar botu unutulmasın.',
+    schedule: '09:00 Buluşma\n10:00 Teleferik\n19:00 Şömine başı',
+    date: [0, 22],
+  },
+  'disko-renkli': {
+    ...SAMPLE_NIGHT,
+    type: 'party',
+    names: 'Disko Gecesi',
+    tagline: 'Müziği açıyoruz, siz de gelin',
+    storyTitle: 'Bu gece dans var',
+    storyText:
+      'Işıklar kısık, ses yüksek. Yetmişlerden bugüne sevdiğimiz şarkıları bir listede topladık; pistte yeriniz hazır.',
+    guestNote: 'Parlayan bir şey giyin.',
+    schedule: '21:00 Kapılar açılır\n22:00 Dans\n00:00 Sürpriz şarkı',
+  },
+  'konser-mor': {
+    ...SAMPLE_NIGHT,
+    type: 'concert',
+    names: 'Yaz Konseri',
+    tagline: 'Sahne ışıkları yanıyor',
+    storyTitle: 'Bu şarkılar sizinle güzel',
+    storyText:
+      'Aylardır üzerinde çalıştığımız şarkıları ilk kez sizin önünüzde çalacağız. Ön sıralar erken gelenlerin.',
+    venue: 'Açık Hava Sahnesi',
+    guestNote: 'Akşam serin olabilir, yanınıza bir hırka alın.',
+    schedule: '19:30 Kapılar açılır\n20:30 Ön grup\n21:30 Konser',
+  },
+  'tebrik-cicek': {
+    ...SAMPLE_CARD,
+    names: 'Canım Annem',
+    tagline: 'Bu kart sana',
+    storyTitle: 'İyi ki varsın',
+    storyText:
+      'Bazı şeyleri her gün söylemiyorum ama bilmeni isterim: öğrendiğim en güzel şeyleri senden öğrendim. Yüzünden gülümseme hiç eksik olmasın.',
+    signature: 'Kızın Zeynep',
+  },
+  'tebrik-kalp': {
+    ...SAMPLE_CARD,
+    names: 'Sevgilim',
+    tagline: 'Beşinci yılımıza',
+    storyTitle: 'Seninle her gün',
+    storyText:
+      'İlk kahvemizi hatırlıyorum, elimi nereye koyacağımı bilemiyordum. Beş yıl sonra hâlâ en sevdiğim yer yanın.',
+    signature: 'Mert',
+  },
+  'tebrik-kutlama': {
+    ...SAMPLE_CARD,
+    names: 'Tebrikler Ece',
+    tagline: 'Başardın',
+    storyTitle: 'Bu günü hak ettin',
+    storyText:
+      'Uykusuz gecelerin, vazgeçmediğin sabahların karşılığı bugün. Seninle ne kadar gurur duyduğumuzu bilmeni istiyoruz.',
+    signature: 'Ailen',
+  },
+};
 const SAMPLE_LOOKS = {
   1: 'orman',
   zarf: 'orman',
@@ -679,6 +853,20 @@ const SAMPLE_LOOKS = {
   yaris: 'yaris-kirmizi',
   orman: 'orman-gelincik',
   balon: 'altin-siyah',
+  yilbasi: 'yilbasi-cam',
+  halloween: 'halloween-mor',
+  uzay: 'uzay-kirmizi',
+  bebek: 'bebek-pembe',
+  gemi: 'tur-gemi',
+  otobus: 'tur-otobus',
+  sahil: 'tur-sahil',
+  tarih: 'tur-tarih',
+  kis: 'tur-kis',
+  disko: 'disko-renkli',
+  konser: 'konser-mor',
+  tebrik: 'tebrik-cicek',
+  kalp: 'tebrik-kalp',
+  kutlama: 'tebrik-kutlama',
 };
 function sampleLook() {
   const name = new URLSearchParams(location.search).get('ornek') || '';
@@ -697,11 +885,15 @@ function openSampleInvitation() {
   const look = sampleLook(),
     corporate = LumaLooks.find(look)?.types[0] === 'corporate',
     birthday = SAMPLE_PARTIES[look],
-    sample = birthday
-      ? { ...SAMPLE_BIRTHDAY, ...birthday }
-      : corporate
-        ? { ...SAMPLE_EVENT, ...SAMPLE_EVENTS[look] }
-        : SAMPLE_INVITATION;
+    sample =
+      SAMPLE_OTHERS[look] ||
+      (birthday
+        ? { ...SAMPLE_BIRTHDAY, ...birthday }
+        : corporate
+          ? { ...SAMPLE_EVENT, ...SAMPLE_EVENTS[look] }
+          : SAMPLE_INVITATION),
+    type = sample.type || (corporate ? 'corporate' : birthday ? 'birthday' : ''),
+    [month, day] = sample.date || [5, 20];
   set('contentCoupleNames', sample.names);
   set('contentTagline', sample.tagline);
   set('contentStoryTitle', sample.storyTitle);
@@ -713,14 +905,14 @@ function openSampleInvitation() {
   set('content_schedule', sample.schedule);
   const date = new Date(
     new Date().getFullYear() + 1,
-    5,
-    20,
-    corporate ? 9 : Number(sample.schedule.slice(0, 2)),
-    corporate ? 30 : 0,
+    month,
+    day,
+    corporate ? 9 : Number(sample.schedule.slice(0, 2)) || 12,
+    corporate ? 30 : Number(sample.schedule.slice(3, 5)) || 0,
   );
   eventDate = date;
   set('eventDateInput', LumaDates.toLocalInput(date));
-  if (corporate || birthday) set('eventTypeSelect', corporate ? 'corporate' : 'birthday');
+  if (type) set('eventTypeSelect', type);
   syncDefaultCovers();
   if (!LumaLooks.find(look)?.opening) LumaLooks.setOpening('envelope');
   LumaLooks.apply(look);
