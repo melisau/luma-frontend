@@ -2,7 +2,7 @@
 // ?s=samples&g=states : a state is ac900 (900 ms after the tap, frozen) or a place in the invitation
 const q=new URLSearchParams(location.search),w=q.get('w')||360,h=q.get('h')||800,S=q.get('s').split(','),G=(q.get('g')||'kapali').split(','),n=Math.max(S.length,G.length);
 const P={kapak:['#inviteHero',0],yarim:['#inviteHero',.45],hikaye:['#story',-.1],hikaye2:['#story',.5],sayac:['#inviteCountdown',.4],bilgi:['#details',0],bilgi2:['#details',.7],program:['.logistics-section',-.1],yanit0:['.scene-reply',.12],yanit:['.scene-reply',.4],yanit2:['.scene-reply',.78],ani:['#memories',0],foto:['.photo-print',-.2]};
-for(let k=0;k<n;k++){const i=document.createElement('iframe'),g=G[k%G.length],s=S[k%S.length];i.src='app.html?ornek='+s+(q.get('en')?'&lang=en':'');i.style.cssText=`width:${w}px;height:${h}px;border:0;flex:none`;f.append(i);
+setTimeout(()=>{for(let k=0;k<n;k++){const i=document.createElement('iframe'),g=G[k%G.length],s=S[k%S.length];i.src='app.html?ornek='+s+(q.get('en')?'&lang=en':'');i.style.cssText=`width:${w}px;height:${h}px;border:0;flex:none`;f.append(i);
 i.onload=()=>{const W=i.contentWindow,D=i.contentDocument;let t=0;const wait=setInterval(()=>{const o=D.querySelector('.scene-open');if(!o||t++<8)return;clearInterval(wait);if(g=='kapali')return;const m=/^ac(\d+)$/.exec(g);o.click();if(m){setTimeout(()=>{D.getAnimations().forEach(a=>a.pause());W.eval('clearTimeout(LumaScenes.timer)');D.querySelector('.scene-opening')?.halt?.()},+m[1]);return}
-setTimeout(()=>{const r=D.getElementById('invitation'),[sel,a]=P[g],e=r.querySelector(sel);if(!e)return;r.scrollTo({top:r.scrollTop+e.getBoundingClientRect().top+a*r.clientHeight,behavior:'instant'})},5200)},250)}}
+setTimeout(()=>{const r=D.getElementById('invitation'),[sel,a]=P[g],e=r.querySelector(sel);if(!e)return;r.scrollTo({top:r.scrollTop+e.getBoundingClientRect().top+a*r.clientHeight,behavior:'instant'})},5200)},250)}}},3000)
 </script>
