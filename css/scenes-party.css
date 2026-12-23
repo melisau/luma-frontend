@@ -231,15 +231,20 @@
 
 /* ---- Tur ---- */
 .trip{position:absolute;inset:0;overflow:hidden;background:#101c2e}
+/* The editor preview runs no scripts, and browsers then draw their own play buttons over a film. */
+.trip>video::-webkit-media-controls{display:none!important}
 .trip>:is(video,.trip-photo){display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%)}
 .trip::after{content:"";position:absolute;inset:0;background:var(--shade)}
 .trip-ship{--at:50% 10%;--shade:linear-gradient(#0000 46%,#0b1226c7 82%)}
 .trip-bus{--shade:linear-gradient(#0d1a2673,#0d1a2633 34%,#0000 50%)}
 .trip-seaside{--shade:linear-gradient(#04384a59,#04384a26 40%,#0000 55%)}
+@media(min-aspect-ratio:1/1){.trip-seaside{--shade:linear-gradient(90deg,#0000 42%,#04384a4d 64%)}.tour-opening[data-trip=seaside] .ticket{left:69%}.invitation[data-scene=tour][data-trip=seaside] :is(.hero-copy,.party-pin){padding-left:42%}}
 .trip-history{--shade:linear-gradient(#0f264a66,#0f264a26 34%,#0000 48%)}
 .trip-winter{--shade:linear-gradient(#10254a59,#10254a1f 36%,#0000 50%)}
 .trip:has(.trip-photo){--shade:linear-gradient(#0d1a2640,#0000 40%)}
-.ticket{position:absolute;left:50%;top:46%;width:min(80vw,42svh,380px);translate:-50% -50%;filter:drop-shadow(0 26px 26px #0a1a2a59);container-type:inline-size;rotate:-2deg}
+.ticket{position:absolute;left:50%;top:46%;width:min(80vw,42svh,380px);translate:-50% -50%;container-type:inline-size;rotate:-2deg}
+/* Its shadow is a layer of its own: a filter would be drawn again in every frame while the ticket flies off. */
+.ticket::before{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:0 26px 30px #0a1a2a59;transition:opacity .3s}.is-open .ticket::before{opacity:0}
 .ticket>div{position:relative;background:url('/assets/images/paper/cotton-paper.webp') center/420px,#fbf6ea;background-blend-mode:multiply;color:#22303c}
 .ticket-main{padding:0 26px 30px;border-radius:14px 14px 0 0;-webkit-mask:radial-gradient(circle 12px at 0 100%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 12px at 100% 100%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 12px at 0 100%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 12px at 100% 100%,#0000 98%,#000) 100% 0/51% 100% no-repeat}
 .ticket-kind{margin:0 -26px 30px;padding:15px 0 14px;font:700 16px/1.2 'Manrope',Arial,sans-serif;color:#fff;background:color-mix(in srgb,var(--ticket,#1c4c96),#0b1420 22%)}

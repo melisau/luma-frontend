@@ -67,7 +67,7 @@ test('the envelope shows the picked date, and no date on a draft without one',()
  assert.equal(make('',false)().getUTCFullYear(),2030);
 });
 test('the landing page opens sample invitations in the look the visitor picked',()=>{
- const index=read('index.html'),editor=read('js/app/06-editor.js');
+ const index=read('index.html'),editor=read('js/sample-invitation.js');
  const samples=[...index.matchAll(/href="\/app\.html\?ornek=(\w+)"/g)].map(match=>match[1]);
  assert.ok(samples.length>=3);
  assert.doesNotMatch(index,/gsap|ceremony-opening/);
@@ -78,6 +78,21 @@ test('the landing page opens sample invitations in the look the visitor picked',
  const main=readMainSource();
  assert.match(readMainSource.compact(),/if\(isGuestDraft\(\)&&isSampleRequest\(\)\)openSampleInvitation\(\)\}/);
  assert.match(extract(main,'openSampleInvitation'),/previewEditorInvitation\(\)/);
+});
+test('closing a sample leads back to the home page, and only the button for it leads to the editor',()=>{
+ const main=readMainSource(),leave=extract(main,'leaveSampleInvitation'),close=extract(main,'closeInvitation');
+ assert.match(close,/if \(sampleOpen\) \{\s+leaveSampleInvitation\(\);\s+return;/);
+ const visit=(referrer,depth,steps)=>{
+  const went=[],context={URL,document:{referrer},location:{origin:'https://liora.test',replace:url=>went.push(url)},
+   history:{length:depth+steps,go:by=>went.push(by)},sampleDepth:depth,invitationAudio:null,setTimeout:()=>1,clearTimeout(){},addEventListener(){}};
+  vm.runInNewContext(`(${leave})()`,context);return went[0];
+ };
+ assert.equal(visit('https://liora.test/',3,0),-1);
+ assert.equal(visit('https://liora.test/',3,2),-3,'links inside the invitation are skipped');
+ assert.equal(visit('',1,0),'/#invitations','a shared link goes to the home page');
+ assert.equal(visit('https://elsewhere.test/',4,0),'/#invitations');
+ const app=read('app.html');
+ assert.match(app,/id="sampleClose"/);assert.match(app,/id="sampleUse"/);
 });
 test('every picture of the envelope and the bow is there, and the hands start and end on the ribbon',()=>{
  const {art}=ceremony(),has=name=>assert.ok(fs.existsSync(path.join(__dirname,'..','assets/images/opening/letter',`${name}.webp`)),name);

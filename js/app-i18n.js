@@ -11,6 +11,9 @@
   const ATTRIBUTES = ['placeholder', 'aria-label', 'title', 'alt'];
 
   const DICTIONARY = {
+    "Örnek davetiye": "Sample invitation",
+    "Bu tasarımla başla": "Start with this design",
+    "Kapat ve ana sayfaya dön": "Close and go back to the home page",
     "Yılbaşı · Saat gece yarısını vurur": "New Year · The clock strikes midnight",
     "Halloween · Balkabağının mumu yanar": "Halloween · The pumpkin lights up",
     "Uzay · Roket Ay’dan kalkar": "Space · A rocket lifts off from the Moon",

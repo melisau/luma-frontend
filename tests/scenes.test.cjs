@@ -403,11 +403,14 @@ test('every trip has its film and first picture, upright and wide, and only play
   for (const [, , name] of shots)
     for (const cut of [name, `${name}-genis`]) {
       assert.ok(fs.existsSync(path.join(images, `${cut}.webp`)), cut);
-      // Guests are on their phones: a film stays light.
-      assert.ok(fs.statSync(path.join(images, `${cut}.mp4`)).size < 2.5e6, cut);
+      // Sharp enough for a full screen, light enough for a phone on the move.
+      const limit = cut === name ? 3e6 : 4.5e6;
+      assert.ok(fs.statSync(path.join(images, `${cut}.mp4`)).size < limit, cut);
     }
   for (const cut of ['yol', 'yol-genis']) assert.ok(fs.existsSync(path.join(images, `${cut}.webp`)), cut);
-  assert.match(source, /scenes\.calm\(\) \|\| navigator\.connection\?\.saveData/);
+  assert.match(source, /scenes\.calm\(\) \|\| line\?\.saveData/);
+  // Only one of them runs while the ticket is waiting.
+  assert.match(source, /querySelector\('\.trip'\)\.remove\(\)/);
 });
 
 test('the kinds of trip in the editor are the ones the theme can draw', () => {
