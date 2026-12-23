@@ -83,7 +83,7 @@
 /* ---- Halloween ---- */
 .halloween-opening{color:#ffd9a0;background:radial-gradient(80vmax 60vmax at 50% 34%,#3b2a5e,#0000 70%),linear-gradient(#0c0a18,#150f22 60%,#0a0710)}
 .halloween-opening .party-names{font-family:'Playfair Display',Georgia,serif;color:#ffd9a0;text-shadow:0 2px 22px #0a0710}
-.big-moon{position:absolute;left:50%;top:7svh;width:min(74vw,44svh);translate:-50% 0;filter:sepia(.55) saturate(1.5) brightness(1.02) drop-shadow(0 0 60px #ffd58a4d)}
+.big-moon{position:absolute;left:50%;top:18svh;width:min(66vw,34svh);translate:-50% 0;filter:sepia(.55) saturate(1.5) brightness(1.02) drop-shadow(0 0 60px #ffd58a4d)}
 .big-moon img{display:block;width:100%}
 .pumpkin{position:relative}
 .pumpkin>img{display:block;width:100%}
@@ -190,7 +190,7 @@
 .baby-opening .air-balloon{--balloon:min(70vw,41svh);bottom:13svh}
 .cloud-bank{position:absolute;inset:0;pointer-events:none}
 .cloud{position:absolute;width:calc(var(--s)*min(1vw,.8svh));translate:-50% -50%}
-.cloud img{display:block;width:100%}
+.cloud img{display:block;width:100%;filter:brightness(1.05)}
 @media(min-aspect-ratio:1/1){.cloud-front .cloud,.cloud-low .cloud{width:calc(var(--s)*.62vw)}}
 .invitation[data-scene=baby]{--serif:'Playfair Display',Georgia,serif}
 .invitation[data-scene=baby] .invite-hero{background:linear-gradient(var(--sky,#f6cfcb),var(--invite-background) 88%)}

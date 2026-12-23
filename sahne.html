@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><body style="margin:0;font:14px sans-serif;background:#ddd"><div id=b style="height:34px"></div><div id=f style="display:flex;gap:6px"></div><script>
+<!doctype html><meta charset=utf-8><body style="margin:0;font:14px sans-serif;background:#ddd"><div id=b style="height:34px"></div><div id=f aria-hidden=true style="display:flex;gap:6px"></div><script>
 const q=new URLSearchParams(location.search),w=q.get('w')||360,h=q.get('h')||900,F=q.get('s').split(',').map(s=>{const i=document.createElement('iframe');i.src='app.html?ornek='+s;i.style.cssText=`width:${w}px;height:${h}px;border:0;flex:none`;f.append(i);return i});
 const btn=(t,g)=>{const x=document.createElement('button');x.textContent=t;x.onclick=g;b.append(x)};
 const each=g=>F.forEach(i=>{const d=i.contentDocument,r=d.getElementById('invitation');g(d,r,i.contentWindow)});
