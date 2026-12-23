@@ -233,7 +233,7 @@
 .trip{position:absolute;inset:0;overflow:hidden;background:#101c2e}
 .trip>:is(video,.trip-photo){display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%)}
 .trip::after{content:"";position:absolute;inset:0;background:var(--shade)}
-.trip-ship{--at:46% 50%;--shade:linear-gradient(#0000 46%,#0b1226c7 82%)}
+.trip-ship{--at:50% 10%;--shade:linear-gradient(#0000 46%,#0b1226c7 82%)}
 .trip-bus{--shade:linear-gradient(#0d1a2673,#0d1a2633 34%,#0000 50%)}
 .trip-seaside{--shade:linear-gradient(#04384a59,#04384a26 40%,#0000 55%)}
 .trip-history{--shade:linear-gradient(#0f264a66,#0f264a26 34%,#0000 48%)}
@@ -266,6 +266,7 @@
 .invitation[data-scene=tour]:is([data-trip=ship],[data-trip=bus]) .party-pin{justify-content:flex-end;padding-bottom:max(9svh,54px)}
 .party-pin .trip:has(.trip-photo){--shade:linear-gradient(#0000 52%,#141c24b3 84%)}
 .invitation[data-scene=tour][data-trip] .party-pin h2{color:#fff;text-shadow:0 1px 3px #0006,0 2px 26px #0007}
+@media(min-aspect-ratio:5/4){.invitation[data-scene=tour][data-trip=ship] .hero-copy{padding-bottom:3svh}.invitation[data-scene=tour]:is([data-trip=ship],[data-trip=bus]) .party-pin h2{max-width:none}}
 @media(min-aspect-ratio:5/4){.invitation[data-scene=baby] .party-pin .air-balloon{left:72%}}
 @media(prefers-reduced-motion:no-preference){
 .trip-photo{animation:arrive 16s ease-out both;transform-origin:62% 46%}
