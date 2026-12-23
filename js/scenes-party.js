@@ -907,12 +907,12 @@
       ['card/front-kirmizi', 50, 88, -10, 84, 0],
     ],
     kutlama: () => [
-      ['../birthday/round-inci', 24, 23, 34, 0, -5],
-      ['../birthday/round-mavi', 77, 25, 30, 0, 5],
-      ['../birthday/round-altin', 50, 27, 46, 18, 0],
-      ['card/heart-altin', 34, 20, 20, 40, -10],
-      ['../birthday/round-mavi', 63, 18, 16, 46, 4],
-      ['../birthday/box-sampanya-closed', 50, 46, -7, 78, 0],
+      ['../birthday/round-inci', 21, 30, 32, 0, -6],
+      ['../birthday/round-mavi', 79, 31, 28, 0, 6],
+      ['../birthday/round-altin', 50, 33, 45, 18, 0],
+      ['card/heart-altin', 30, 26, 16, 40, -10],
+      ['../birthday/round-mavi', 70, 22, 14, 46, 5],
+      ['../birthday/box-sampanya-closed', 50, 56, -9, 78, 0],
     ],
   };
   const popUp = (kind, title, photo) => {
