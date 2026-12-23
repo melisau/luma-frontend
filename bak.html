@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><body style="margin:0;background:#ddd"><div id=f style="display:flex;flex-wrap:wrap;gap:8px"></div><script>
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#ddd;overflow:hidden"><div id=f style="display:flex;flex-wrap:wrap;gap:8px"></div><script>
 const q=new URLSearchParams(location.search),w=+q.get('w')||390,h=+q.get('h')||844,z=+q.get('z')||1,U=q.get('u').split(','),Y=(q.get('y')||'0').split(','),T=(q.get('t')||'').split(',');
 const n=Math.max(U.length,Y.length,T.length);
 for(let k=0;k<n;k++){const i=document.createElement('iframe'),b=document.createElement('div');b.style.cssText=`width:${w*z}px;height:${h*z}px;overflow:hidden;flex:none`;i.style.cssText=`width:${w}px;height:${h}px;border:0;transform:scale(${z});transform-origin:0 0`;i.src=U[k%U.length];b.append(i);f.append(b);
