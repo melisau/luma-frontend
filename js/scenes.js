@@ -15,22 +15,22 @@ window.LumaScenes = {
   EDITOR: {
     arch_doors: {
       fields: ['paper_color', 'seal_motif', 'seal_color'],
-      paper: 'KAPI VE ÇERÇEVE RENGİ',
+      paper: 'Kapı ve çerçeve rengi',
       note: 'Misafir mühre dokunur, kapılar açılır; sonra her sahne kaydırdıkça ilerler. Seçtiğiniz renk davetiyenin çerçevesinde de kullanılır.',
     },
     satin_curtain: {
       fields: ['paper_color'],
-      paper: 'PERDE RENGİ',
+      paper: 'Perde rengi',
       note: 'Misafir ipe dokunur, perde açılır ve kenarlarda toplu kalır; kaydırdıkça sahne ışıkları döner, bilgiler tek tek sahneye gelir. Koyu davetiye renkleriyle güzel durur.',
     },
     postage_stamp: {
       fields: ['paper_color'],
-      paper: 'ZEMİN RENGİ',
+      paper: 'Zemin rengi',
       note: 'Misafir pula dokunur, pul tam ekran fotoğrafa büyür; kaydırdıkça karta geri yapışır ve yeni kartlar üst üste gelir. Kapak fotoğrafınız pulun üzerinde görünür.',
     },
     event_badge: {
       fields: ['paper_color'],
-      paper: 'ASKI İPİ RENGİ',
+      paper: 'Askı ipi rengi',
       note: 'Kurumsal etkinlikler için: misafir askıdaki yaka kartına dokunur, kartın deseni kapağa büyür. Desen etkinliğin adından oluşur, yani her etkinliğinki farklıdır. Kapak fotoğrafı eklerseniz desenle birlikte görünür.',
     },
   },

@@ -173,7 +173,7 @@ async function openContactEventPicker(contact) {
     membership = await guestMembershipForEvents(email);
   document.querySelector('.modal-card').classList.remove('media-viewer-card');
   delete modal.dataset.viewer;
-  content.innerHTML = `<p class="invite-kicker">KİŞİNİN ETKİNLİKLERİ</p><h2>Etkinlik seç</h2><p><strong>${escapeHtml(contact.name)}</strong> kişisinin katılabileceği etkinlikleri işaretleyin. İşareti kaldırılan etkinliklerden kişi çıkarılır.</p><div class="event-picker-list">${events
+  content.innerHTML = `<p class="invite-kicker">Kişinin etkinlikleri</p><h2>Etkinlik seç</h2><p><strong>${escapeHtml(contact.name)}</strong> kişisinin katılabileceği etkinlikleri işaretleyin. İşareti kaldırılan etkinliklerden kişi çıkarılır.</p><div class="event-picker-list">${events
     .map(event => {
       const exists = membership[event.id];
       return `<label class="event-picker-option"><input type="checkbox" value="${event.id}" ${exists ? 'checked' : ''}><span><strong>${escapeHtml(event.name)}</strong><small>${exists ? 'Şu anda misafir listesinde' : trDate(eventDateFor(event), { day: 'numeric', month: 'long', year: 'numeric' })}</small></span></label>`;
@@ -323,7 +323,7 @@ function ensureMemoryCopyFields() {
   const fields = document.createElement('div');
   fields.className = 'content-fields';
   fields.innerHTML =
-    '<label class="editor-field full"><span>ANI BÖLÜMÜ BAŞLIĞI</span><input id="contentMemoryTitle" maxlength="255" placeholder="Örn. Gözünden bu güzel gece"></label><label class="editor-field full"><span>ANI BÖLÜMÜ AÇIKLAMASI</span><textarea id="contentMemoryText" maxlength="2000" placeholder="Fotoğraf paylaşım çağrınızı yazın"></textarea></label>';
+    '<label class="editor-field full"><span>Anı bölümü başlığı</span><input id="contentMemoryTitle" maxlength="255" placeholder="Örn. Gözünden bu güzel gece"></label><label class="editor-field full"><span>Anı bölümü açıklaması</span><textarea id="contentMemoryText" maxlength="2000" placeholder="Fotoğraf paylaşım çağrınızı yazın"></textarea></label>';
   grid.before(fields);
 }
 ensureMemoryCopyFields();

@@ -77,7 +77,7 @@ window.LumaWording = {
     document.querySelector('.modal-card').classList.remove('media-viewer-card');
     const type = document.getElementById('eventTypeSelect')?.value || 'wedding';
     const options = Object.entries(window.LumaLooks?.EVENT_TYPES || { wedding: 'Düğün' }).map(([value, label]) => `<option value="${value}"${value === type ? ' selected' : ''}>${label}</option>`).join('');
-    content.innerHTML = `<p class="invite-kicker">HAZIR SÖZLER</p><h2>Davetiye sözleri</h2><p class="wording-help">Birini seçin; slogan, hikâye başlığı ve metni doldurulur. Sonra dilediğiniz gibi değiştirebilirsiniz.</p><label class="editor-field"><span>ETKİNLİK TÜRÜ</span><select id="wordingType">${options}</select></label><div id="wordingList" class="wording-list"></div>`;
+    content.innerHTML = `<p class="invite-kicker">Hazır sözler</p><h2>Davetiye sözleri</h2><p class="wording-help">Birini seçin; slogan, hikâye başlığı ve metni doldurulur. Sonra dilediğiniz gibi değiştirebilirsiniz.</p><label class="editor-field"><span>Etkinlik türü</span><select id="wordingType">${options}</select></label><div id="wordingList" class="wording-list"></div>`;
     modal.classList.remove('hidden');
     const render = () => {
       const list = document.getElementById('wordingList');

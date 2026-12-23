@@ -31,7 +31,7 @@ test('invitation settings move the preview from the envelope to the invitation p
 test('the editor drops settings that change nothing',()=>{
  const app=read('app.html'),presentation=read('js/presentation.js');
  assert.doesNotMatch(app,/id="envelope_pattern"/);
- assert.match(app,/seal-color-field"><span>MÜHÜR YAZISI RENGİ/);
+ assert.match(app,/seal-color-field"><span>Mühür yazısı rengi/);
  assert.match(app,/id="inviteCountdown"/);
  assert.match(presentation,/invitation-colors-panel \.invitation-color-grid/);
 });
