@@ -29,6 +29,23 @@ test('landing images exist and carry their size, so the page does not jump', () 
   }
 });
 
+test('the photographs of the home page are described in both languages, with a smaller file for phones', () => {
+  const html = read('index.html');
+  const i18n = read('js/landing-i18n.js');
+  const photos = [...html.matchAll(/<img src="assets\/images\/landing\/moments\/[^>]*>/g)].map(match => match[0]);
+  assert.equal(photos.length, 4);
+  for (const photo of photos) assert.match(photo, /alt="[^"]{10,}"/);
+  for (const selector of ['.hero .split-photo img', '#guests .split-photo img', '#photos .split-photo img', '.closing img']) {
+    assert.ok(i18n.includes(`['${selector}', '`), selector);
+  }
+  for (const [, src] of html.matchAll(/srcset="([^"]+)"/g)) {
+    const small = fs.statSync(path.join(__dirname, '..', src)).size;
+    assert.ok(small < 200 * 1024, `${src} is light enough for a phone`);
+  }
+  // Only the first photo loads right away.
+  assert.equal(photos.filter(photo => !photo.includes('loading="lazy"')).length, 1);
+});
+
 test('landing says Liora is free right now, in both languages', () => {
   const html = read('index.html');
   const i18n = read('js/landing-i18n.js');
