@@ -33,12 +33,28 @@
   }), { threshold: 0.5 });
   document.querySelectorAll('.theme-film').forEach(film => near.observe(film));
   const tabs = [...document.querySelectorAll('.theme-tabs [role=tab]')];
+  // One row per event type. The arrows show only when the row is wider than the screen.
+  const railButtons = document.querySelector('.rail-buttons');
+  const rail = () => document.querySelector('.theme-list:not([hidden])');
+  function updateRail() {
+    const list = rail(), room = list.scrollWidth - list.clientWidth;
+    railButtons.hidden = room < 8;
+    railButtons.children[0].disabled = list.scrollLeft < 8;
+    railButtons.children[1].disabled = list.scrollLeft > room - 8;
+  }
+  railButtons.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button) rail().scrollBy({ left: button.dataset.rail * rail().clientWidth * 0.7, behavior: 'smooth' });
+  });
+  document.querySelectorAll('.theme-list').forEach(list => list.addEventListener('scroll', updateRail, { passive: true }));
+  addEventListener('resize', updateRail);
   function pick(tab) {
     tabs.forEach(other => {
       const on = other === tab;
       other.setAttribute('aria-selected', String(on)); other.tabIndex = on ? 0 : -1;
       document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
     });
+    updateRail();
   }
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => pick(tab));
@@ -55,8 +71,6 @@
   function updateMenuLabel() { menuButton.setAttribute('aria-expanded', String(!menu.hidden)); menuButton.setAttribute('aria-label', window.LumaLandingI18n.menuLabel(!menu.hidden)); }
   menuButton.addEventListener('click', () => { menu.hidden = !menu.hidden; updateMenuLabel(); });
   menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.hidden = true; updateMenuLabel(); }));
-  window.LumaLandingRefresh = () => {
-    updateMenuLabel();
-  };
+  window.LumaLandingRefresh = () => { updateMenuLabel(); updateRail(); };
   window.LumaLandingRefresh();
 })();

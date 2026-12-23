@@ -31,7 +31,7 @@ frontend/
 │   ├── config.production.example.js
 │   ├── scenes.js           # Scrolling invitation themes (Kemerli Kapı)
 │   ├── editor-steps.js     # The editor's five steps: which panel belongs where
-│   ├── landing.js, landing-i18n.js, landing-doors.js  # Home page
+│   ├── landing.js, landing-i18n.js  # Home page
 │   ├── event-data.js       # Backend API client
 │   ├── app/                # Panel, editor and invitation, split by area (loaded in file order)
 │   ├── gallery.js          # Photo gallery and moderation

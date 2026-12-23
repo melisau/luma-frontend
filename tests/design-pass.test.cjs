@@ -42,14 +42,12 @@ test('landing text is never smaller than 12px', () => {
   assert.doesNotMatch(read('css/landing.css'), /font-size:(?:[0-9]|1[01])px/);
 });
 
-test('the hero doors open once per visit and never for reduced motion', () => {
+test('nothing covers the home page on entry: no opening animation before the first tap', () => {
   const css = read('css/landing.css');
   const html = read('index.html');
-  assert.match(css, /\.doors-seen \.hero-doors\{display:none\}/);
-  assert.match(css, /@media\(prefers-reduced-motion:reduce\)\{[^@]*\.hero-doors\{display:none\}/);
-  assert.match(css, /\.hero-doors\{[^}]*pointer-events:none/);
-  // Not deferred: it has to run before the first paint.
-  assert.match(html, /<script src="js\/landing-doors\.js\?v=\d+"><\/script>/);
+  assert.doesNotMatch(html + css, /hero-doors|doors-seen/);
+  assert.doesNotMatch(css, /@keyframes|animation:/);
+  assert.doesNotMatch(html, /<video[^>]*autoplay/);
 });
 
 test('login copy no longer calls the couple an admin', () => {
