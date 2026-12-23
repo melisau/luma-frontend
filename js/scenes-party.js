@@ -547,55 +547,44 @@
     const chosen = window.LumaPresentation?.current?.trip;
     return Object.hasOwn(TRIPS, chosen || '') ? chosen : 'ship';
   };
-  const tripColor = (appearance, colors) => closest(appearance, colors);
-  const roll = name => make(`roll roll-${name}`);
-  const skyClouds = () =>
-    make(
-      'trip-clouds',
-      ...[
-        [10, 12, 58, 1],
-        [66, 5, 44, 2],
-        [44, 24, 40, 3],
-      ].map(([x, y, size, which], index) =>
-        styled(pic(`cloud-${which}`), `left:${x}%;top:${y}%;--s:${size};--i:${index}`),
-      ),
-    );
-  const TRIP_PARTS = {
-    ship: () => [skyClouds(), make('trip-sea'), make('ship', pic('ship'))],
-    bus: appearance => {
-      const color = tripColor(appearance, { mavi: '#1C4C96', kirmizi: '#A8201E', sari: '#D98A12' });
-      return [
-        skyClouds(),
-        roll('far'),
-        roll('near'),
-        roll('road'),
-        make('bus', pic(`bus-${color}`), ...list(3, () => pic('wheel', 'bus-wheel'))),
-      ];
-    },
-    seaside: appearance => {
-      const color = tripColor(appearance, { mercan: '#D9503C', mavi: '#1F4E8C', sari: '#E0962A' });
-      return [
-        make('beach', pic('sand'), pic('surf', 'surf')),
-        make('parasol', pic(`parasol-${color}`)),
-      ];
-    },
-    history: () => [
-      skyClouds(),
-      make('temple', pic('temple')),
-      pic('column', 'column column-left'),
-      pic('column-broken', 'column column-right'),
-    ],
-    winter: appearance => {
-      const color = tripColor(appearance, { kirmizi: '#B3201E', mavi: '#1F4E8C' });
-      return [
-        make('peaks', pic('peaks')),
-        make('cable', make('cabin', pic(`cabin-${color}`))),
-        roll('firs'),
-        snow(),
-      ];
-    },
+  // Real footage. Every shot has an upright and a wide cut and its first picture beside it (assets/images/
+  // opening/party/trip), so there is something to see before, or instead of, the film.
+  const SHOTS = {
+    ship: 'gemi',
+    bus: 'otobus',
+    seaside: 'sahil',
+    history: 'tarih',
+    winter: 'kis',
   };
-  const trip = (mode, appearance) => make(`trip trip-${mode}`, ...TRIP_PARTS[mode](appearance));
+  const cut = name =>
+    `${IMAGES}trip/${name}${matchMedia('(min-aspect-ratio:1/1)').matches ? '-genis' : ''}`;
+  const film = mode => {
+    const video = document.createElement('video'),
+      source = cut(SHOTS[mode]);
+    Object.assign(video, { muted: true, loop: true, playsInline: true, poster: `${source}.webp` });
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.tabIndex = -1;
+    // The first picture is enough for a guest who wants less motion or is saving data.
+    if (scenes.calm() || navigator.connection?.saveData) return video;
+    video.preload = 'auto';
+    video.src = `${source}.mp4`;
+    // It only runs while it can be seen.
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    }).observe(video);
+    return video;
+  };
+  const photo = name =>
+    Object.assign(new Image(), { src: `${cut(name)}.webp`, alt: '', className: 'trip-photo' });
+  // The coach is met on the road: its photograph is on the ticket's side and at the end, the drive in between.
+  const trip = (mode, parked = false) =>
+    make(
+      `trip trip-${mode}`,
+      parked && mode === 'bus' ? photo('yol') : film(mode),
+      ...(mode === 'winter' ? [snow()] : []),
+    );
   // A boarding ticket; the smaller end is torn off when it is opened.
   const ticket = (name, mode, lang) => {
     const en = lang === 'en',
@@ -620,7 +609,7 @@
     markup: '<button type="button" class="tour-front scene-open"></button>',
     editor: {
       fields: ['paper_color'],
-      paper: 'Bilet ve araç rengi',
+      paper: 'Bilet rengi',
       trips: true,
       note: 'Misafir bilete dokunur, biletin koçanı kopar ve yolculuk başlar. Beş gezi çeşidi vardır: gemi, tur otobüsü, deniz kenarı, tarihi gezi ve kış tatili. Kalan gün sayısı istasyon tabelası gibi döner.',
     },
@@ -640,12 +629,21 @@
       const mode = tripOf();
       layer.dataset.trip = mode;
       layer.style.setProperty('--letters', Math.max(12, name.length));
-      layer.prepend(trip(mode, appearance));
+      layer.prepend(trip(mode, true));
       layer.querySelector('.scene-open').append(ticket(name, mode, lang));
       if (/^#[0-9a-f]{6}$/i.test(appearance.paper_color || ''))
         layer.style.setProperty('--ticket', appearance.paper_color);
     },
-    decorate(root, data, appearance) {
+    // The invitation's film goes on from the picture the opening has reached, and starts on the guest's tap
+    // where a phone does not let it start by itself.
+    open(layer, invitation) {
+      const seen = layer.querySelector('video'),
+        next = invitation?.querySelector('.tour-stage video');
+      if (!next?.src) return;
+      if (seen?.src) next.currentTime = seen.currentTime;
+      for (const video of [seen, next]) video?.play().catch(() => {});
+    },
+    decorate(root, data) {
       const mode = tripOf();
       root.dataset.trip = mode;
       party(root, data, {
@@ -664,7 +662,7 @@
           'Let’s gather our travel memories.',
         ),
       });
-      stage(root, 'tour-stage', trip(mode, appearance));
+      stage(root, 'tour-stage', trip(mode));
       digitRow(root, 'flap-row', (digit, index) => {
         const flap = make('flap', ...list(2, () => document.createElement('b')));
         for (const half of flap.children) half.textContent = digit;
@@ -673,10 +671,9 @@
     },
     reply(root, reply, data) {
       writeReply(root, reply, data);
-      const appearance = window.LumaEnvelope?.readEditor?.() || {},
-        pin = make('party-pin', ...reply.children);
+      const pin = make('party-pin', ...reply.children);
       reply.append(pin);
-      pin.prepend(trip(root.dataset.trip, appearance));
+      pin.prepend(trip(root.dataset.trip, true));
     },
     drive(root) {
       root.querySelector('.flap-row')?.build?.();

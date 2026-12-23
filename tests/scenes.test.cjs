@@ -382,17 +382,32 @@ test('every picture the party, trip and card themes use is in the repository', (
   const images = path.join(__dirname, '../assets/images');
   const has = file => assert.ok(fs.existsSync(path.join(images, file)), file);
   const used = [...read('css/scenes-party.css').matchAll(/\/assets\/images\/([\w./-]+\.webp)/g)].map(match => match[1]);
-  assert.ok(used.length > 8);
+  assert.ok(used.length > 2);
   used.forEach(has);
   const digits = [...'0123456789'];
   const names = [
-    ...['dial', 'hour', 'minute', 'pine', 'moon', 'ground', 'satur', 'ship', 'temple', 'column', 'peaks', 'surf'],
+    ...['dial', 'hour', 'minute', 'pine', 'moon', 'ground', 'satur'],
     ...['pumpkin', 'moon', 'blocks/pembe', 'blocks/mavi', 'blocks/krem', 'neon/renkli', 'neon/altin'].flatMap(kind =>
       digits.map(digit => `${kind}-${digit}`),
     ),
     ...['back', 'mid', 'front'].flatMap(part => [`card/${part}-pembe`, `card/${part}-kirmizi`]),
   ];
   names.forEach(name => has(`opening/party/${name}.webp`));
+});
+
+test('every trip has its film and first picture, upright and wide, and only plays where it is wanted', () => {
+  const images = path.join(__dirname, '../assets/images/opening/party/trip');
+  const source = read('js/scenes-party.js');
+  const shots = [...source.match(/const SHOTS = \{([^}]+)\}/)[1].matchAll(/(\w+): '(\w+)'/g)];
+  assert.equal(shots.map(shot => shot[1]).sort().join(), 'bus,history,seaside,ship,winter');
+  for (const [, , name] of shots)
+    for (const cut of [name, `${name}-genis`]) {
+      assert.ok(fs.existsSync(path.join(images, `${cut}.webp`)), cut);
+      // Guests are on their phones: a film stays light.
+      assert.ok(fs.statSync(path.join(images, `${cut}.mp4`)).size < 2.5e6, cut);
+    }
+  for (const cut of ['yol', 'yol-genis']) assert.ok(fs.existsSync(path.join(images, `${cut}.webp`)), cut);
+  assert.match(source, /scenes\.calm\(\) \|\| navigator\.connection\?\.saveData/);
 });
 
 test('the kinds of trip in the editor are the ones the theme can draw', () => {
