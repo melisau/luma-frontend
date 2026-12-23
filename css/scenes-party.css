@@ -242,7 +242,7 @@
 .roll-far{--tile:calc(var(--u)*30);--high:.155;--low:calc(var(--u)*5 + 5svh);--time:150s;background-image:url('../assets/images/opening/party/far.webp');opacity:.9}
 .roll-near{--tile:calc(var(--u)*24);--high:.20;--low:calc(var(--u)*3.1 + 5svh);--time:62s;background-image:url('../assets/images/opening/party/near.webp')}
 .roll-road{--tile:calc(var(--u)*24);--high:.085;--low:calc(var(--u)*1.2 + 5svh);--time:15s;background-image:url('../assets/images/opening/party/road.webp')}
-.trip-bus::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--u)*1.25 + 5svh);background:linear-gradient(#87875a,#6d7044 60%,#5c6139)}
+.trip-bus::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--u)*1.25 + 5svh);background:url('../assets/images/opening/party/grass.webp') repeat-x 0 0/calc(var(--u)*24) 100%}
 .bus{position:absolute;left:50%;bottom:calc(var(--u)*1.62 + 5svh);width:calc(var(--u)*13.2);translate:-50% 0;transform:translateX(calc(var(--go,var(--cover,0))*10vw - 3vw))}
 .bus>img{display:block;width:100%}
 .bus>.bus-wheel{position:absolute;width:7.9%;top:74.2%;left:26.9%;translate:-50% -50%}
@@ -442,7 +442,7 @@
 .invitation[data-scene=card] :is(.hero-rsvp,.hero-date,.hero-place){display:none}
 .invitation[data-scene=card] .invite-hero{background:radial-gradient(90vmax 80vmax at 40% 20%,#fff,color-mix(in srgb,var(--invite-background),var(--invite-details-background) 50%) 60%,var(--invite-details-background))}
 .invitation[data-scene=card] .hero-copy h1{font-family:'Great Vibes',cursive;font-weight:400;letter-spacing:0;line-height:1.08;font-size:clamp(46px,min(17vw,calc(560vw/var(--letters,20)),11svh),116px)}
-.card-stage .pop-table{--card:min(78vw,46svh);top:62svh;--turn:calc(var(--lean,0)*1deg + var(--cover,0)*-16deg)}
+.card-stage .pop-table{--card:min(71vw,46svh);top:62svh;--turn:calc(var(--lean,0)*1deg + var(--cover,0)*-16deg)}
 .invitation[data-scene=card] .story-section{padding:18svh 28px 12svh}
 .invitation[data-scene=card] .story-section>#inviteStoryText{max-width:30ch;font:500 clamp(25px,6.9vw,36px)/1.42 'Cormorant Garamond',Georgia,serif}
 .photo-print{width:min(74vw,400px);margin:12svh auto 0;padding:14px 14px 54px;background:#fff;box-shadow:0 30px 50px -24px #4a2f2c80,0 2px 6px #4a2f2c1f;transform:rotate(calc((var(--pass,.5) - .5)*-9deg - 2deg))}
