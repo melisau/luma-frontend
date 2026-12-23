@@ -94,19 +94,19 @@ function openGuestEditor(guest) {
   if (!guest) return;
   document.querySelector('.modal-card').classList.remove('media-viewer-card');
   delete modal.dataset.viewer;
-  content.innerHTML = `<p class="invite-kicker">MİSAFİR DÜZENLE</p><h2 id="guestEditTitle">Misafir</h2><p>Katılım durumunu, kişi sayısını veya iletişim bilgilerini güncelleyin.</p><form id="guestEditForm" class="form-grid"><div class="field full"><label for="edit-guestName">AD SOYAD</label><input id="edit-guestName" name="guestName" required></div><div class="field full"><label for="edit-guestEmail">E-POSTA</label><input id="edit-guestEmail" name="guestEmail" type="email" required></div><div class="field"><label for="edit-guestStatus">DURUM</label><select id="edit-guestStatus" name="guestStatus"><option value="attending">Gelecek</option><option value="declined">Gelmeyecek</option><option value="pending">Cevap bekleniyor</option></select></div><div class="field"><label for="edit-guestPeople">KİŞİ SAYISI</label><input id="edit-guestPeople" name="guestPeople" type="number" min="1" max="20" required></div><div class="field full"><label for="guestDietary">BESLENME GEREKSİNİMLERİ</label><textarea id="guestDietary" name="dietary_requirements" maxlength="1000" aria-describedby="guestDietaryNote"></textarea><small class="field-hint" id="guestDietaryNote">${LumaDietaryConsent.plannerNote}</small></div><div class="field full"><label for="guestNotes">EK NOT</label><textarea id="guestNotes" name="notes" maxlength="2000"></textarea></div><button class="submit-btn" type="submit">Kaydet</button></form>`;
+  content.innerHTML = `<p class="invite-kicker">Misafir düzenle</p><h2 id="guestEditTitle">Misafir</h2><p>Katılım durumunu, kişi sayısını veya iletişim bilgilerini güncelleyin.</p><form id="guestEditForm" class="form-grid"><div class="field full"><label for="edit-guestName">Ad soyad</label><input id="edit-guestName" name="guestName" required></div><div class="field full"><label for="edit-guestEmail">E-posta</label><input id="edit-guestEmail" name="guestEmail" type="email" required></div><div class="field"><label for="edit-guestStatus">Durum</label><select id="edit-guestStatus" name="guestStatus"><option value="attending">Gelecek</option><option value="declined">Gelmeyecek</option><option value="pending">Cevap bekleniyor</option></select></div><div class="field"><label for="edit-guestPeople">Kişi sayısı</label><input id="edit-guestPeople" name="guestPeople" type="number" min="1" max="20" required></div><div class="field full"><label for="guestDietary">Beslenme gereksinimleri</label><textarea id="guestDietary" name="dietary_requirements" maxlength="1000" aria-describedby="guestDietaryNote"></textarea><small class="field-hint" id="guestDietaryNote">${LumaDietaryConsent.plannerNote}</small></div><div class="field full"><label for="guestNotes">Ek not</label><textarea id="guestNotes" name="notes" maxlength="2000"></textarea></div><button class="submit-btn" type="submit">Kaydet</button></form>`;
   document.getElementById('guestEditTitle').textContent = guest.name;
   const form = document.getElementById('guestEditForm');
   const dietary = form.elements.dietary_requirements.closest('.field');
   const seating = document.createElement('div');
   seating.className = 'field full';
   seating.innerHTML =
-    '<label>GRUP / MASA</label><div class="form-grid"><input name="group_name" maxlength="255" placeholder="Grup"><input name="table_name" maxlength="255" placeholder="Masa"></div>';
+    '<label>Grup / masa</label><div class="form-grid"><input name="group_name" maxlength="255" placeholder="Grup"><input name="table_name" maxlength="255" placeholder="Masa"></div>';
   dietary.before(seating);
   const phoneField = document.createElement('div');
   phoneField.className = 'field full';
   phoneField.innerHTML =
-    '<label for="edit-guestPhone">TELEFON (WHATSAPP İÇİN, İSTEĞE BAĞLI)</label><input id="edit-guestPhone" name="phone" type="tel" inputmode="tel" maxlength="32" placeholder="0532 123 45 67" autocomplete="tel">';
+    '<label for="edit-guestPhone">Telefon (WhatsApp için, isteğe bağlı)</label><input id="edit-guestPhone" name="phone" type="tel" inputmode="tel" maxlength="32" placeholder="0532 123 45 67" autocomplete="tel">';
   seating.before(phoneField);
   form.guestName.value = guest.name;
   form.guestEmail.value = guest.email;
@@ -195,13 +195,13 @@ function ensureAdvancedEventSettings() {
   const wrap = document.createElement('div');
   wrap.className = 'advanced-event-settings';
   wrap.innerHTML =
-    '<label><span>YAYIN TARİHİ (İSTEĞE BAĞLI)</span><input id="eventSettingsPublishAt" type="datetime-local"></label><p>Boşsa hemen yayınlanır.</p><label><span>RSVP HATIRLATMA TARİHİ (İSTEĞE BAĞLI)</span><input id="eventSettingsReminderAt" type="datetime-local"></label><p id="eventReminderStatus"></p>';
+    '<label><span>Yayın tarihi (isteğe bağlı)</span><input id="eventSettingsPublishAt" type="datetime-local"></label><p>Boşsa hemen yayınlanır.</p><label><span>RSVP hatırlatma tarihi (isteğe bağlı)</span><input id="eventSettingsReminderAt" type="datetime-local"></label><p id="eventReminderStatus"></p>';
   form.querySelector('button[type="submit"]').before(wrap);
   const card = document.createElement('section');
   card.className = 'settings-card';
   card.id = 'eventTeamCard';
   card.innerHTML =
-    '<h2>Etkinlik ekibi</h2><p>Sahip, düzenleyici ve yalnızca görüntüleyen rollerini yönetin.</p><form id="eventTeamForm" class="contact-form"><label><span>YÖNETİCİ E-POSTASI</span><input id="eventTeamEmail" type="email" required></label><label><span>ROL</span><select id="eventTeamRole"><option value="editor">Düzenleyici</option><option value="viewer">Görüntüleyen</option></select></label><button class="create-btn" type="submit">Ekibe Ekle</button></form><div id="eventTeamList" class="contact-list"></div>';
+    '<h2>Etkinlik ekibi</h2><p>Sahip, düzenleyici ve yalnızca görüntüleyen rollerini yönetin.</p><form id="eventTeamForm" class="contact-form"><label><span>Yönetici e-postası</span><input id="eventTeamEmail" type="email" required></label><label><span>ROL</span><select id="eventTeamRole"><option value="editor">Düzenleyici</option><option value="viewer">Görüntüleyen</option></select></label><button class="create-btn" type="submit">Ekibe Ekle</button></form><div id="eventTeamList" class="contact-list"></div>';
   {
     const grid = document.querySelector('#settingsView .settings-grid');
     grid.insertBefore(card, grid.querySelector('.account-export-card'));

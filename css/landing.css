@@ -1,6 +1,6 @@
 /* Home page: white and quiet, so the invitations carry the color.
    English is the source text; js/landing-i18n.js swaps in Turkish. */
-:root{--forest:#25463b;--ink:#1c2b24;--muted:#56635b;--panel:#f2f5f1;--sage:#e4ece2;--line:#e2e7e1;--radius:20px;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',Arial,sans-serif;--edge:clamp(20px,4.4vw,48px);--wide:1200px;--gap:24px;--side:max(var(--edge),calc((100vw - var(--wide))/2))}
+:root{--forest:#25463b;--ink:#1c2b24;--muted:#56635b;--panel:#f2f5f1;--sage:#e4ece2;--line:#e2e7e1;--radius:20px;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',Arial,sans-serif;--edge:clamp(20px,4.4vw,48px);--wide:1200px;--gap:24px;--side:max(var(--edge),calc((100% - var(--wide))/2))}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -35,8 +35,8 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .mobile-menu[hidden]{display:none}.mobile-menu a{padding:14px 0;border-top:1px solid var(--line)}.mobile-menu a:first-child{border:0}
 
 /* The first screen: one sentence, then the invitations themselves. */
-.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap) 64px;align-items:end;padding-block:clamp(28px,5vh,56px) clamp(28px,4.6vh,44px)}
-.hero h1{font-size:clamp(38px,4.7vw,62px);line-height:1.06}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:var(--gap) 40px;align-items:end;padding-block:clamp(28px,5vh,56px) clamp(28px,4.6vh,44px)}
+.hero h1{font-size:clamp(38px,4.1vw,58px);line-height:1.08}
 .hero-copy>p{max-width:40ch;color:var(--muted);font-size:18px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 
@@ -49,7 +49,7 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .rail-buttons{display:flex;gap:8px;margin-left:auto}.rail-buttons[hidden]{display:none}
 .rail-buttons button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:var(--panel);transition:background-color .15s,opacity .15s}
 .rail-buttons button:hover:enabled{background:var(--sage)}.rail-buttons button:disabled{opacity:.4;cursor:default}
-.theme-list{display:grid;grid-auto-flow:column;grid-auto-columns:calc((min(100vw - 2*var(--edge),var(--wide)) - 3*var(--gap))/4);grid-template-rows:auto auto auto auto;gap:0 var(--gap);margin-top:24px;padding:2px var(--side) 8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:var(--side);scrollbar-width:none}
+.theme-list{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*var(--gap))/4);grid-template-rows:auto auto auto auto;gap:0 var(--gap);margin-top:24px;padding:2px var(--side) 8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:var(--side);scrollbar-width:none}
 .theme-list::-webkit-scrollbar{display:none}
 .theme-list[hidden]{display:none}
 .theme{display:grid;grid-row:1/-1;grid-template-rows:subgrid;scroll-snap-align:start}

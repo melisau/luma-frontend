@@ -474,7 +474,7 @@
       '<p class="party-names"></p><button type="button" class="cake-front scene-open"></button><canvas class="party-air" aria-hidden="true"></canvas>',
     editor: {
       fields: ['paper_color'],
-      paper: 'PASTA RENGİ',
+      paper: 'Pasta rengi',
       age: true,
       note: 'Misafir dokunur, mumlar üflenir ve davetiye açılır. Etkinlik adında yaş varsa (örneğin “Ela 5 yaşında”) pastanın üzerinde rakam mumlar yanar. Pasta iki renktir: çilekli ve çikolatalı.',
     },
@@ -750,7 +750,7 @@
       '<div class="night-stars"></div><img class="night-sea" alt=""><p class="party-names"></p><canvas class="party-air" aria-hidden="true"></canvas><button type="button" class="spark-front scene-open"><i></i><canvas aria-hidden="true"></canvas></button>',
     editor: {
       fields: ['paper_color'],
-      paper: 'HAVAİ FİŞEK RENGİ',
+      paper: 'Havai fişek rengi',
       note: 'Misafir maytaba dokunur, havai fişek yükselir ve isim gökyüzüne kıvılcımlarla yazılır. Sonrasında gökyüzü kaydırdıkça patlar. Koyu davetiye renkleriyle güzel durur.',
     },
     labels: {
@@ -1119,7 +1119,7 @@
       '<p class="party-names"></p><button type="button" class="castle-front scene-open"><canvas></canvas></button>',
     editor: {
       fields: ['paper_color'],
-      paper: 'ŞATO RENGİ',
+      paper: 'Şato rengi',
       note: 'Misafir taçlı karta dokunur, kart açılır ve içinden kâğıttan bir şato yükselir. Kaydırdıkça şatonun kapısından içeri girilir, akşam olur ve pencereler yanar. Pembe ve buz mavisi olarak iki rengi vardır.',
     },
     labels: {
@@ -1261,7 +1261,7 @@
       '<div class="race-road" aria-hidden="true"><i class="race-grid"></i><p class="party-names"></p></div><button type="button" class="race-front scene-open"></button><div class="race-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><canvas class="party-air" aria-hidden="true"></canvas>',
     editor: {
       fields: ['paper_color'],
-      paper: 'ARABA RENGİ',
+      paper: 'Araba rengi',
       cars: true,
       age: true,
       note: 'Misafir dokunur, ışıklar söner ve araba kalkar; sonra davetiyeyi kaydırdıkça araba pist boyunca ilerler. Etkinlik adında yaş varsa arabanın numarası olur. Kırmızı, mavi ve sarı araba vardır.',
@@ -1664,7 +1664,7 @@
       '<p class="party-names"></p><button type="button" class="luxe-front scene-open"></button><canvas class="party-air" aria-hidden="true"></canvas>',
     editor: {
       fields: ['paper_color'],
-      paper: 'KUTU RENGİ',
+      paper: 'Kutu rengi',
       age: true,
       note: 'Misafir hediye kutusuna dokunur, kapak kalkar ve altın balonlar yükselir. Etkinlik adında yaş varsa folyo balonlar o yaşı yazar. Kalan gün sayısı da altın folyo balonlarla gösterilir. Siyah ve şampanya kutu vardır.',
     },

@@ -5,7 +5,7 @@ body.guest-draft .editor-preview-layout{--stick:20px}
 .editor-panel[hidden]{display:none}
 .editor-preview-layout>.editor-grid{grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
 .step-heading{grid-column:1/-1}
-.step-heading h2{font:500 36px/1.1 var(--serif);letter-spacing:-.02em;color:var(--color-primary);margin:0 0 6px}
+.step-heading h2{font:600 28px/1.2 var(--sans);letter-spacing:-.025em;color:var(--color-text);margin:0 0 6px}
 .step-heading h2:focus{outline:none}
 .step-heading p{margin:0 0 4px;font-size:15px;line-height:1.5;color:var(--color-text-muted);max-width:60ch}
 
@@ -13,7 +13,7 @@ body.guest-draft .editor-preview-layout{--stick:20px}
 .editor-rail-steps{display:grid;gap:4px}
 .editor-rail button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--color-text-muted);font:500 15px/1.2 var(--sans);text-align:left;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out)}
 .editor-rail button:hover{background:#25463b0d}
-.editor-rail button[aria-current]{background:#e6ede2;color:#1c382f}
+.editor-rail button[aria-current]{background:var(--brand-sage-soft);color:var(--color-primary)}
 .editor-rail b{font-weight:inherit}.editor-rail button[aria-current] b{font-weight:700}
 .editor-rail svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .editor-rail em{margin-left:auto;font-style:normal;color:#2f6b4e}.editor-rail .is-ready em::before{content:"✓"}
@@ -33,7 +33,7 @@ body.guest-draft .editor-preview-layout{--stick:20px}
 /* One main action at a time: "Devam" until the last step, saving after it. */
 .editor-grid:not([data-step=photos]) .editor-actions [type=submit]{background:var(--color-surface);border:1px solid var(--color-border-strong);color:var(--color-primary)}
 
-.editor-mobile-preview{position:sticky;top:var(--stick);display:grid;justify-items:center;gap:14px;min-width:0;max-height:none;padding:18px 16px 20px;overflow:visible;border:0;border-radius:20px;background:#dfe6d9}
+.editor-mobile-preview{position:sticky;top:var(--stick);display:grid;justify-items:center;gap:14px;min-width:0;max-height:none;padding:18px 16px 20px;overflow:visible;border:0;border-radius:20px;background:var(--brand-sage-soft)}
 .preview-switch{display:flex;padding:4px;border-radius:12px;background:#fff}
 .preview-switch button{min-height:40px;padding:0 18px;border:0;border-radius:9px;background:none;color:var(--color-text);font:600 14px var(--sans);cursor:pointer}
 .preview-switch button[aria-pressed=true]{background:var(--color-primary);color:#fff}
@@ -63,7 +63,7 @@ body.guest-draft .editor-preview-layout{--stick:20px}
   .editor-rail button{position:relative;flex-direction:column;justify-content:center;gap:4px;min-height:52px;padding:0;font-size:12px;text-align:center}
   .editor-rail em{position:absolute;top:2px;right:calc(50% - 22px);font-size:12px;font-weight:700}
   .editor-rail .invitation-progress-note{display:none}
-  .step-heading h2{font-size:30px}
+  .step-heading h2{font-size:24px}
   .editor-preview-layout .editor-actions{position:static;flex-wrap:nowrap;box-shadow:none}
   .editor-preview-layout .editor-actions>span{display:none}
   .editor-actions>.editor-next,.editor-actions>[type=submit]{flex:1}
