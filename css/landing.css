@@ -38,7 +38,7 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:var(--gap) 40px;align-items:end;padding-block:clamp(28px,5vh,56px) clamp(28px,4.6vh,44px)}
 .hero h1{font-size:clamp(38px,4.1vw,58px);line-height:1.08}
 .hero-copy>p{max-width:40ch;color:var(--muted);font-size:18px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.hero-actions .button{padding:0 22px}
 
 /* Invitations to try: one sideways row per event type, cut only by the edge of the screen. */
 .themes-bar{display:flex;align-items:center;gap:16px 24px}
@@ -135,8 +135,8 @@ details p{max-width:60ch;margin:4px 40px 10px 0;color:var(--muted)}
   :root{--gap:14px;--radius:18px}
   body{font-size:16px}
   .site-header{gap:4px;min-height:64px}.wordmark{font-size:32px}
-  .hero{padding-block:16px 26px}.hero h1{font-size:clamp(34px,9.8vw,42px)}.hero-copy>p{font-size:16px}
-  .hero-actions{gap:8px;margin-top:18px}.hero-actions .button{flex:1 1 auto;min-height:50px;padding:0 16px;font-size:15px}
+  .hero{padding-block:16px 26px}.hero h1{font-size:clamp(31px,8.7vw,42px)}.hero-copy>p{font-size:16px}
+  .hero-actions{margin-top:18px}.hero-actions .button{flex:1}.hero-actions .button-quiet{display:none} /* the invitations to try are right below */
   .themes-bar{flex-direction:column;align-items:stretch;gap:10px}.theme-tabs button{flex:auto;padding:0 8px;font-size:14px}.rail-buttons{display:none}
   .themes-hint{font-size:14px}
   .theme-list{margin-top:14px;grid-auto-columns:min(66vw,260px)}
