@@ -70,6 +70,7 @@
         bauble(BAUBLES[kind][color], `left:${x}%;top:${y}%;--s:${size}%;--i:${index}`),
       ),
     );
+  const nightKind = appearance => closest(appearance, { mor: '#4A2F6E', yesil: '#1F3B34' });
   // The two outer parts are shown only on a wide screen, where one branch is not long enough.
   const garland = kind =>
     make(
@@ -217,9 +218,10 @@
     markup:
       '<div class="night-stars"></div><div class="big-moon"></div><p class="party-names"></p><button type="button" class="halloween-front scene-open"></button>',
     editor: {
-      fields: [],
+      fields: ['paper_color'],
+      paper: 'Gecenin rengi',
       paper: '',
-      note: 'Misafir balkabağına dokunur, içindeki mum yanar ve yarasalar havalanır. Kalan gün sayısı balkabaklarına oyulmuş olarak görünür, sonda balkabakları tek tek yanar. Koyu davetiye renkleriyle güzel durur.',
+      note: 'Misafir balkabağına dokunur, içindeki mum yanar ve yarasalar havalanır. Kalan gün sayısı balkabaklarına oyulmuş olarak görünür, sonda balkabakları tek tek yanar. Mor gece ve karanlık orman vardır; koyu davetiye renkleriyle güzel durur.',
     },
     labels: {
       tr: labels(
@@ -233,13 +235,15 @@
         'Do you dare to come?',
       ),
     },
-    front(layer, { name }) {
+    front(layer, { name, appearance }) {
+      layer.dataset.kind = nightKind(appearance);
       nameOn(layer, name);
       layer.querySelector('.big-moon').append(pic('moon'));
       layer.querySelector('.scene-open').append(pumpkin('a'));
       layer.append(bats('door', 9), mist());
     },
-    decorate(root, data) {
+    decorate(root, data, appearance) {
+      root.dataset.kind = nightKind(appearance);
       party(root, data, {
         tr: words(
           'Cadılar gecesi',
@@ -944,7 +948,7 @@
       kind === 'kalp'
         ? pic('card/heart-kirmizi')
         : kind === 'cicek'
-          ? pic('card/front-pembe')
+          ? pic('card/cover-pembe')
           : pic('../birthday/round-altin'),
     );
     const things = make(

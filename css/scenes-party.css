@@ -38,7 +38,7 @@
 /* ---- Yılbaşı ---- */
 .newyear-opening{--night:#0a1f16;--off:3.25s;color:#fdf3dc;background:radial-gradient(90vmax 70vmax at 50% 62%,#255a40,#0000 70%),var(--night)}
 .newyear-opening[data-kind=gece]{--night:#0a1128;background:radial-gradient(90vmax 70vmax at 50% 62%,#2b3f7c,#0000 70%),var(--night)}
-.newyear-opening .party-names{top:max(23svh,130px);font-family:'Playfair Display',Georgia,serif;color:#fdf3dc}
+.newyear-opening .party-names{top:max(23svh,150px);font-family:'Playfair Display',Georgia,serif;color:#fdf3dc}
 .bokeh{position:absolute;inset:0;background:radial-gradient(circle at 14% 34%,#ffd68a59 0 5.5vmin,#ffd68a00 6vmin),radial-gradient(circle at 86% 26%,#ffb86b45 0 8vmin,#ffb86b00 8.6vmin),radial-gradient(circle at 70% 52%,#ffe7b03b 0 4vmin,#ffe7b000 4.5vmin),radial-gradient(circle at 24% 72%,#ff9b7a30 0 7vmin,#ff9b7a00 7.6vmin),radial-gradient(circle at 93% 78%,#ffd68a45 0 5vmin,#ffd68a00 5.5vmin),radial-gradient(circle at 50% 18%,#fff1cf2e 0 3.4vmin,#fff1cf00 3.9vmin),radial-gradient(circle at 5% 90%,#ffcf8a33 0 9vmin,#ffcf8a00 9.6vmin)}
 .garland{position:absolute;left:50%;top:-3svh;z-index:2;width:max(128vw,58svh);translate:-50% 0;pointer-events:none;filter:drop-shadow(0 14px 14px #0006)}
 .garland-part{position:relative}
@@ -86,6 +86,7 @@
 
 /* ---- Halloween ---- */
 .halloween-opening{color:#ffd9a0;background:radial-gradient(80vmax 60vmax at 50% 34%,#3b2a5e,#0000 70%),linear-gradient(#0c0a18,#150f22 60%,#0a0710)}
+.halloween-opening[data-kind=yesil]{background:radial-gradient(80vmax 60vmax at 50% 34%,#1f5a48,#0000 70%),linear-gradient(#08120f,#0c1f19 60%,#050b09)}
 .halloween-opening .party-names{font-family:'Playfair Display',Georgia,serif;color:#ffd9a0;text-shadow:0 2px 22px #0a0710}
 .big-moon{position:absolute;left:50%;top:18svh;width:min(66vw,34svh);translate:-50% 0;filter:sepia(.55) saturate(1.5) brightness(1.02) drop-shadow(0 0 60px #ffd58a4d)}
 .big-moon img{display:block;width:100%}
@@ -101,10 +102,11 @@
 .mist i{position:absolute;inset:0 -60%;background:radial-gradient(38% 46% at 22% 88%,#9d93c04d,#0000),radial-gradient(34% 40% at 55% 96%,#b7aed44a,#0000),radial-gradient(40% 52% at 84% 90%,#8f86b84d,#0000)}
 .mist i+i{inset:0 -50%;scale:-1 1;opacity:.8}
 .invitation[data-scene=halloween]{--serif:'Playfair Display',Georgia,serif;background:var(--invite-background)}
-.invitation[data-scene=halloween] .invite-hero{background:radial-gradient(80vmax 60vmax at 50% 30%,color-mix(in srgb,var(--invite-background),#6a4ca8 52%),#0000 70%),linear-gradient(var(--invite-background),color-mix(in srgb,var(--invite-background),#4a2f6e 26%) 62%,var(--invite-background))}
+.invitation[data-scene=halloween] .invite-hero{background:radial-gradient(80vmax 60vmax at 50% 30%,color-mix(in srgb,var(--invite-background),var(--night,#6a4ca8) 52%),#0000 70%),linear-gradient(var(--invite-background),color-mix(in srgb,var(--invite-background),var(--night,#4a2f6e) 26%) 62%,var(--invite-background))}
 .invitation[data-scene=halloween] .big-moon{top:33svh;left:62%;width:min(44vw,24svh)}
 .invitation[data-scene=halloween] .party-pin .big-moon{top:43svh}
 .halloween-stage .big-moon{transform:translateY(calc(var(--cover,0)*16svh))}
+.invitation[data-scene=halloween][data-kind=yesil]{--night:#2f8a6b}
 .invitation[data-scene=halloween] .hero-copy{padding-top:max(14svh,90px)}
 .invitation[data-scene=halloween] .hero-copy>*{text-shadow:0 1px 3px var(--invite-background),0 0 26px var(--invite-background),0 0 10px var(--invite-background)}
 .halloween-stage .pumpkin{position:absolute;left:calc(50% + var(--x)*min(1vw,.62svh));bottom:calc(3svh + var(--i)*1.1svh);width:calc(var(--s)*min(1vw,.60svh));translate:-50% 0;z-index:calc(3 - var(--i))}
@@ -113,11 +115,11 @@
 .pumpkin-digit{position:relative;width:var(--n);margin-inline:-1cqw;transform:translateY(calc((1 - clamp(0,calc(var(--pin,1)*5 - var(--i)*.5),1))*20cqh));opacity:clamp(.15,calc(var(--pin,1)*6 - var(--i)*.6),1)}
 .pumpkin-digit>img{position:relative;display:block;width:100%}
 .pumpkin-digit>i{position:absolute;inset:-30%;background:radial-gradient(#ff9a2e59,#ff7a1a1c 36%,#0000 64%)}
-.invitation[data-scene=halloween] .detail-grid article{margin:0 0 72px;padding:52px 22px 34px;border-radius:20px;background:color-mix(in srgb,var(--invite-background),#7c63b8 17%)}
+.invitation[data-scene=halloween] .detail-grid article{margin:0 0 72px;padding:52px 22px 34px;border-radius:20px;background:color-mix(in srgb,var(--invite-background),var(--night,#7c63b8) 17%)}
 .invitation[data-scene=halloween] .detail-grid{margin-top:96px}
 .invitation[data-scene=halloween] .card-thing{position:absolute;left:50%;top:-58px;width:96px;translate:-50% 0}
 .invitation[data-scene=halloween] .card-thing .pumpkin{--lit:clamp(0,calc(var(--q,1)*2.4 - 1),1)}
-.invitation[data-scene=halloween] .scene-reply{background:radial-gradient(90vmax 70vmax at 50% 40%,color-mix(in srgb,var(--invite-background),#6a4ca8 50%),#0000 70%)}
+.invitation[data-scene=halloween] .scene-reply{background:radial-gradient(90vmax 70vmax at 50% 40%,color-mix(in srgb,var(--invite-background),var(--night,#6a4ca8) 50%),#0000 70%)}
 .invitation[data-scene=halloween] .party-pin h2{text-shadow:0 0 26px var(--invite-background),0 0 8px var(--invite-background)}
 .pumpkin-patch{position:absolute;inset:auto 0 3svh;z-index:2;height:44svh}
 .pumpkin-patch .pumpkin{--lit:clamp(0,calc(var(--pin,1)*9 - var(--i)*1.1),1);position:absolute;left:calc(50% + var(--x)*min(1vw,.9svh));bottom:calc(var(--y)*1svh + 5svh);width:calc(var(--s)*min(1vw,.62svh));translate:-50% 0;z-index:calc(6 - var(--y))}
@@ -271,10 +273,10 @@
 .ticket-kind{margin:0 -26px 30px;padding:15px 0 14px;font:700 16px/1.2 'Manrope',Arial,sans-serif;color:#fff;background:color-mix(in srgb,var(--ticket,#1c4c96),#0b1420 22%)}
 .ticket .party-names{position:static;padding:0;font:600 clamp(28px,min(13cqw,calc(150cqw/var(--letters,14))),52px)/1.08 'Playfair Display',Georgia,serif;opacity:1!important}
 .ticket-day{margin:16px 0 0;font:600 17px/1.3 'Manrope',Arial,sans-serif;opacity:.8}
-.ticket-stub{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 18px;padding:22px 26px 20px;text-align:left;border-top:2px dashed #22303c40;border-radius:0 0 14px 14px;-webkit-mask:radial-gradient(circle 12px at 0 0,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 12px at 100% 0,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 12px at 0 0,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 12px at 100% 0,#0000 98%,#000) 100% 0/51% 100% no-repeat}
+.ticket-stub{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:22px 26px 20px;text-align:left;border-top:2px dashed #22303c40;border-radius:0 0 14px 14px;-webkit-mask:radial-gradient(circle 12px at 0 0,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 12px at 100% 0,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 12px at 0 0,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 12px at 100% 0,#0000 98%,#000) 100% 0/51% 100% no-repeat}
 .ticket-stub p{margin:0;font:600 15px/1.3 'Manrope',Arial,sans-serif}
-.ticket-wish{opacity:.72}
-.ticket-code{grid-area:1/2/3/3;width:96px;height:46px;background:repeating-linear-gradient(90deg,#22303c 0 2px,#0000 2px 5px,#22303c 5px 6px,#0000 6px 10px,#22303c 10px 13px,#0000 13px 15px)}
+.ticket-wish{opacity:.72;white-space:nowrap}
+.ticket-code{grid-area:1/2/3/3;width:min(96px,27cqw);height:46px;background:repeating-linear-gradient(90deg,#22303c 0 2px,#0000 2px 5px,#22303c 5px 6px,#0000 6px 10px,#22303c 10px 13px,#0000 13px 15px)}
 .invitation[data-scene=tour]{--serif:'Playfair Display',Georgia,serif}
 .invitation[data-scene=tour] .hero-copy>*{text-shadow:0 1px 18px #ffffff80}
 .invitation[data-scene=tour]:is([data-trip=seaside],[data-trip=history]) .hero-copy{color:#fff}
