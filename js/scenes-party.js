@@ -220,7 +220,6 @@
     editor: {
       fields: ['paper_color'],
       paper: 'Gecenin rengi',
-      paper: '',
       note: 'Misafir balkabağına dokunur, içindeki mum yanar ve yarasalar havalanır. Kalan gün sayısı balkabaklarına oyulmuş olarak görünür, sonda balkabakları tek tek yanar. Mor gece ve karanlık orman vardır; koyu davetiye renkleriyle güzel durur.',
     },
     labels: {

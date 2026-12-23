@@ -242,7 +242,7 @@
 .roll-far{--tile:calc(var(--u)*30);--high:.155;--low:calc(var(--u)*5 + 5svh);--time:150s;background-image:url('../assets/images/opening/party/far.webp');opacity:.9}
 .roll-near{--tile:calc(var(--u)*24);--high:.20;--low:calc(var(--u)*3.1 + 5svh);--time:62s;background-image:url('../assets/images/opening/party/near.webp')}
 .roll-road{--tile:calc(var(--u)*24);--high:.085;--low:calc(var(--u)*1.2 + 5svh);--time:15s;background-image:url('../assets/images/opening/party/road.webp')}
-.trip-bus::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--u)*1.25 + 5svh);background:linear-gradient(#93874f,#6f6c3c)}
+.trip-bus::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--u)*1.25 + 5svh);background:linear-gradient(#87875a,#6d7044 60%,#5c6139)}
 .bus{position:absolute;left:50%;bottom:calc(var(--u)*1.62 + 5svh);width:calc(var(--u)*13.2);translate:-50% 0;transform:translateX(calc(var(--go,var(--cover,0))*10vw - 3vw))}
 .bus>img{display:block;width:100%}
 .bus>.bus-wheel{position:absolute;width:7.9%;top:74.2%;left:26.9%;translate:-50% -50%}
@@ -391,9 +391,9 @@
 .invitation[data-scene=concert] .party-pin{padding-top:26svh}
 @media(min-aspect-ratio:5/4){.concert-opening .gig,.concert-stage .gig{--gig:min(100vw,120svh)}.crowd,.concert-stage .crowd{width:max(100vw,120svh)}}
 @media(prefers-reduced-motion:no-preference){
-.concert-opening .gig{filter:brightness(.42) saturate(.7);transition:filter .25s .12s,transform 2.4s cubic-bezier(.4,0,.2,1)}
+.concert-opening .gig{filter:brightness(.72) saturate(.85);transition:filter .25s .12s,transform 2.4s cubic-bezier(.4,0,.2,1)}
 .concert-opening .gig-beams{opacity:0;transition:opacity .3s .1s}
-.concert-opening .gig-screen span{opacity:.62;transition:opacity .3s}
+.concert-opening .gig-screen span{opacity:.9;transition:opacity .3s}
 .concert-opening.is-open .gig{filter:none;transform:scale(1.07)}
 .concert-opening.is-open .gig-beams{opacity:1}
 .concert-opening.is-open .gig-screen span{opacity:1}
