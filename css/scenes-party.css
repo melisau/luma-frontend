@@ -221,24 +221,24 @@
 .trip{--u:min(7vw,6.6svh);position:absolute;inset:0;overflow:hidden;background:linear-gradient(#5aa9dd,#a9d6ee 46%,#e4f2f4 70%)}
 .trip-clouds{position:absolute;inset:0}
 .trip-clouds img{position:absolute;width:calc(var(--s)*min(1vw,.8svh))}
-.trip-sea{position:absolute;inset:auto 0 0;height:47svh;background:url('../assets/images/opening/party/sea.webp') 50% 0/max(100%,75svh) auto no-repeat,linear-gradient(#0000 40%,#0b3c60 60%)}
+.trip-sea{position:absolute;inset:auto 0 0;height:47svh;background:url('../assets/images/opening/party/sea.webp') 50% 0/max(100%,96svh) auto no-repeat,linear-gradient(#0000 40%,#0b3c60 60%)}
 .trip-sea::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 60%,#0b3c6066)}
 .ship{position:absolute;left:50%;bottom:36svh;width:min(116vw,96svh);translate:-50% 0;transform:translateX(calc(var(--go,var(--cover,0))*22vw - 5vw))}
 .ship img{display:block;width:100%}
 .roll{position:absolute;left:0;bottom:var(--low);width:calc(100% + var(--tile));height:calc(var(--tile)*var(--high));background:repeat-x 0 100%/var(--tile) 100%}
 .trip-bus{background:linear-gradient(#5aa9dd,#bfe0ee 52%,#eef5ee 64%)}
-.roll-far{--tile:calc(var(--u)*30);--high:.155;--low:calc(var(--u)*6.4);--time:150s;background-image:url('../assets/images/opening/party/far.webp');opacity:.9}
-.roll-near{--tile:calc(var(--u)*24);--high:.20;--low:calc(var(--u)*3.1);--time:62s;background-image:url('../assets/images/opening/party/near.webp')}
-.roll-road{--tile:calc(var(--u)*24);--high:.085;--low:calc(var(--u)*1.2);--time:15s;background-image:url('../assets/images/opening/party/road.webp')}
-.trip-bus::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--u)*1.25);background:#9a8b5c}
-.bus{position:absolute;left:50%;bottom:calc(var(--u)*1.62);width:calc(var(--u)*13.2);translate:-50% 0;transform:translateX(calc(var(--go,var(--cover,0))*10vw - 3vw))}
+.roll-far{--tile:calc(var(--u)*30);--high:.155;--low:calc(var(--u)*5 + 5svh);--time:150s;background-image:url('../assets/images/opening/party/far.webp');opacity:.9}
+.roll-near{--tile:calc(var(--u)*24);--high:.20;--low:calc(var(--u)*3.1 + 5svh);--time:62s;background-image:url('../assets/images/opening/party/near.webp')}
+.roll-road{--tile:calc(var(--u)*24);--high:.085;--low:calc(var(--u)*1.2 + 5svh);--time:15s;background-image:url('../assets/images/opening/party/road.webp')}
+.trip-bus::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--u)*1.25 + 5svh);background:linear-gradient(#93874f,#6f6c3c)}
+.bus{position:absolute;left:50%;bottom:calc(var(--u)*1.62 + 5svh);width:calc(var(--u)*13.2);translate:-50% 0;transform:translateX(calc(var(--go,var(--cover,0))*10vw - 3vw))}
 .bus>img{display:block;width:100%}
 .bus>.bus-wheel{position:absolute;width:7.9%;top:74.2%;left:26.9%;translate:-50% -50%}
 .bus>.bus-wheel:nth-of-type(3){left:36%}.bus>.bus-wheel:nth-of-type(4){left:78.4%}
 .trip-seaside{background:#0b5a78}
 .beach{position:absolute;left:50%;bottom:0;width:max(100vw,92svh);aspect-ratio:1;translate:-50% 0}
 .beach img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.beach::before{content:"";position:absolute;inset:auto -50vw 99.5%;height:100svh;background:linear-gradient(#063a5a,#0f6d88)}
+.beach::after{content:"";position:absolute;inset:auto -50vw 80%;height:100svh;background:linear-gradient(#07405f,#0f6483 78%,#0f648300)}
 .beach .surf{transform:translateY(calc(var(--go,var(--cover,0))*5%))}
 .parasol{position:absolute;left:50%;bottom:4svh;width:min(96vw,54svh);translate:-50% 0}
 .parasol img{display:block;width:100%}
@@ -247,7 +247,7 @@
 .temple{position:absolute;left:50%;bottom:0;width:max(178vw,104svh);translate:-50% 0;transform:scale(calc(1 + var(--cover,0)*.10));transform-origin:50% 80%}
 .temple img{display:block;width:100%}
 .column{position:absolute;bottom:-5svh;height:74svh;filter:brightness(.72) saturate(1.05)}
-.column-left{left:-4svh;transform:translateX(calc(var(--cover,0)*-16vw))}
+.column-left{left:-7.5svh;transform:translateX(calc(var(--cover,0)*-16vw))}
 .column-right{right:-5svh;height:34svh;transform:translateX(calc(var(--cover,0)*16vw))}
 .trip-winter{--u:min(6vw,5.4svh);background:linear-gradient(#4f8fce,#a8cdea 48%,#e9f2f9 72%)}
 .peaks{position:absolute;left:50%;bottom:24svh;width:max(190vw,120svh);translate:-50% 0;transform:translateX(calc(var(--cover,0)*-5vw))}

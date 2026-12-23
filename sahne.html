@@ -1,7 +1,8 @@
-<!doctype html><meta charset=utf-8><body style="margin:0;font:14px sans-serif;background:#ddd"><div id=b style="height:34px"></div><div id=f aria-hidden=true style="display:flex;gap:6px"></div><script>
-const q=new URLSearchParams(location.search),w=q.get('w')||360,h=q.get('h')||900,F=q.get('s').split(',').map(s=>{const i=document.createElement('iframe');i.src='app.html?ornek='+s;i.style.cssText=`width:${w}px;height:${h}px;border:0;flex:none`;f.append(i);return i});
-const btn=(t,g)=>{const x=document.createElement('button');x.textContent=t;x.onclick=g;b.append(x)};
-const each=g=>F.forEach(i=>{const d=i.contentDocument,r=d.getElementById('invitation');g(d,r,i.contentWindow)});
-btn('Ac',()=>each(d=>d.querySelector('.scene-open')?.click()));
-for(const [t,sel,k] of [['Kapak','#inviteHero',0],['Kapak yarim','#inviteHero',.45],['Hikaye','#story',.2],['Sayac','#inviteCountdown',.45],['Bilgi','#details',.1],['Bilgi alt','#details',.9],['Program','.logistics-section',0],['Yanit bas','.scene-reply',.15],['Yanit','.scene-reply',.5],['Yanit son','.scene-reply',.8],['Ani','#memories',0]])btn(t,()=>each((d,r)=>{const e=r.querySelector(sel);if(e)r.scrollTo({top:r.scrollTop+e.getBoundingClientRect().top+k*r.clientHeight*(sel=='#inviteCountdown'||sel=='.scene-reply'?.82:1),behavior:'instant'})}));
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#ddd"><div id=f style="display:flex;gap:6px"></div><script>
+// ?s=samples&g=states : a state is ac900 (900 ms after the tap, frozen) or a place in the invitation
+const q=new URLSearchParams(location.search),w=q.get('w')||360,h=q.get('h')||800,S=q.get('s').split(','),G=(q.get('g')||'kapali').split(','),n=Math.max(S.length,G.length);
+const P={kapak:['#inviteHero',0],yarim:['#inviteHero',.45],hikaye:['#story',-.1],hikaye2:['#story',.5],sayac:['#inviteCountdown',.4],bilgi:['#details',0],bilgi2:['#details',.7],program:['.logistics-section',-.1],yanit0:['.scene-reply',.12],yanit:['.scene-reply',.4],yanit2:['.scene-reply',.78],ani:['#memories',0],foto:['.photo-print',-.2]};
+for(let k=0;k<n;k++){const i=document.createElement('iframe'),g=G[k%G.length],s=S[k%S.length];i.src='app.html?ornek='+s+(q.get('en')?'&lang=en':'');i.style.cssText=`width:${w}px;height:${h}px;border:0;flex:none`;f.append(i);
+i.onload=()=>{const W=i.contentWindow,D=i.contentDocument;let t=0;const wait=setInterval(()=>{const o=D.querySelector('.scene-open');if(!o||t++<8)return;clearInterval(wait);if(g=='kapali')return;const m=/^ac(\d+)$/.exec(g);o.click();if(m){setTimeout(()=>{D.getAnimations().forEach(a=>a.pause());W.eval('clearTimeout(LumaScenes.timer)');D.querySelector('.scene-opening')?.halt?.()},+m[1]);return}
+setTimeout(()=>{const r=D.getElementById('invitation'),[sel,a]=P[g],e=r.querySelector(sel);if(!e)return;r.scrollTo({top:r.scrollTop+e.getBoundingClientRect().top+a*r.clientHeight,behavior:'instant'})},5200)},250)}}
 </script>
