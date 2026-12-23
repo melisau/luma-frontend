@@ -235,7 +235,7 @@
 .trip>video::-webkit-media-controls{display:none!important}
 .trip>:is(video,.trip-photo){display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%)}
 .trip::after{content:"";position:absolute;inset:0;background:var(--shade)}
-.trip-ship{--at:50% 10%;--shade:linear-gradient(#0000 46%,#0b1226c7 82%)}
+.trip-ship{--shade:linear-gradient(#0a2c5c8c,#0a2c5c59 24%,#0000 44%)}
 .trip-bus{--shade:linear-gradient(#0d1a2673,#0d1a2633 34%,#0000 50%)}
 .trip-seaside{--shade:linear-gradient(#04384a59,#04384a26 40%,#0000 55%)}
 @media(min-aspect-ratio:1/1){.trip-seaside{--shade:linear-gradient(90deg,#0000 42%,#04384a4d 64%)}.tour-opening[data-trip=seaside] .ticket{left:69%}.invitation[data-scene=tour][data-trip=seaside] :is(.hero-copy,.party-pin){padding-left:42%}}
@@ -259,19 +259,63 @@
 .invitation[data-scene=tour][data-trip] .hero-copy>*{text-shadow:0 1px 3px #0006,0 2px 26px #0007}
 .invitation[data-scene=tour] .hero-copy .hero-rsvp{text-shadow:none!important}
 .invitation[data-scene=tour] .hero-copy{padding-top:max(8svh,54px)}
-.tour-opening:is([data-trip=ship],[data-trip=bus]) .ticket{top:63%}
-.invitation[data-scene=tour][data-trip=ship] .hero-copy{inset:0;height:100svh;padding-bottom:max(5svh,30px);justify-content:flex-end}
+/* The ship sails under the words and the ticket, which stay in the sky. */
+.tour-opening[data-trip=ship] .ticket{top:25%}
+@media(max-aspect-ratio:1/1){.trip-ship>video{transform:scale(1.1);transform-origin:50% 0}.invitation[data-scene=tour][data-trip=ship] .hero-copy{padding-top:max(6.4svh,54px)}}
+@media(max-aspect-ratio:1/1) and (max-height:700px){.invitation[data-scene=tour][data-trip=ship] .hero-copy{padding-top:34px}}
+.tour-opening[data-trip=bus] .ticket{top:63%}
 .flap-row{gap:2cqw}
 .flap{position:relative;width:min(calc(74cqw/max(2,var(--count,2))),50cqh);aspect-ratio:.72;container-type:size;border-radius:5cqw;background:linear-gradient(#2a2d33,#17191d 49.6%,#000 49.7% 50.6%,#24272c 50.7%,#1a1c20);box-shadow:0 20px 34px -14px #0008,inset 0 1px 0 #ffffff26}
 .flap-row .flap b{position:absolute;inset:0;display:grid;place-items:center;font:700 88cqh/1 'Manrope',Arial,sans-serif;letter-spacing:-.04em;color:#f6f1e2!important;clip-path:inset(0 0 50.4% 0);transform-origin:50% 50%;--turn:clamp(0,calc(var(--pin,1)*6 - .3 - var(--i)*.7),1);transform:perspective(120cqh) rotateX(calc((1 - var(--turn))*-88deg))}
 .flap-row .flap b+b{clip-path:inset(50.4% 0 0 0);transform:none;opacity:calc(var(--turn)*4 - 3)}
-.invitation[data-scene=tour] .detail-grid article{margin:0 0 18px;padding:34px 24px;border-radius:16px;background:var(--invite-background)}
+.invitation[data-scene=tour]{--route:color-mix(in srgb,var(--invite-heading,#1c4c96),#0000 0%)}
+.invitation[data-scene=tour] #details .detail-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;max-width:420px;margin-inline:auto}
+@media(min-width:900px){.invitation[data-scene=tour] #details .detail-grid{grid-template-columns:repeat(auto-fit,minmax(0,340px));justify-content:center;align-items:start;gap:34px;max-width:1100px}}
+.invitation[data-scene=tour] #details article{overflow:clip;margin:0;padding:0 24px 30px;border:0;border-radius:18px;background:var(--invite-background);box-shadow:0 22px 34px -24px #0a1a2a80}
+.invitation[data-scene=tour] #details article>:is(i,svg){display:none}
+/* The date: a boarding pass with a strip, a tear line and its code. */
+.pass-strip{margin:0 -24px 28px;padding:14px 16px 13px;font:700 15px/1.2 'Manrope',Arial,sans-serif;color:#fff;background:color-mix(in srgb,var(--route),#0b1420 14%)}
+.invitation[data-scene=tour] #details article:has(.pass-strip){padding-bottom:104px;border-radius:18px;-webkit-mask:radial-gradient(circle 11px at 0 calc(100% - 82px),#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% calc(100% - 82px),#0000 96%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 calc(100% - 82px),#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% calc(100% - 82px),#0000 96%,#000) 100% 0/51% 100% no-repeat}
+#details article .ticket-code{position:absolute;left:24px;right:24px;bottom:22px;width:auto;height:38px;opacity:.82}
+#details article .ticket-code::before{content:"";position:absolute;inset:-23px 0 auto;border-top:2px dashed color-mix(in srgb,var(--route),#0000 62%)}
+/* The place: a drawn map; the way is drawn as the card comes up and the pin lands at its end. */
+.trip-map{position:relative;height:190px;margin:0 -24px 28px;background:color-mix(in srgb,var(--route),#fff 82%)}
+.trip-map.by-water{background:color-mix(in srgb,var(--route),#d9eef6 78%)}
+.trip-map svg{display:block;width:100%;height:100%}
+.trip-map :is(.land,.park){fill:#f4ead3;stroke:#fff;stroke-width:4}
+.trip-map .park{fill:color-mix(in srgb,var(--route),#fff 68%);stroke:none}
+.trip-map .line{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;opacity:.8}
+.trip-map .river{fill:none;stroke:#b9dcea;stroke-width:13}
+.trip-map .road{fill:none;stroke:#fff;stroke-width:7}
+.trip-map .way-ahead{fill:none;stroke:var(--route);stroke-width:3;stroke-dasharray:1 8;stroke-linecap:round;opacity:.55}
+.trip-map .way{fill:none;stroke:var(--route);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.1;stroke-dashoffset:calc(1 - clamp(0,var(--q,1)*1.6 - .5,1))}
+.trip-map .way-start{fill:#fff;stroke:var(--route);stroke-width:4}
+.map-pin{transform:translateY(calc((1 - clamp(0,var(--q,1)*4 - 3,1))*-46px));opacity:clamp(0,calc(var(--q,1)*6 - 4.4),1)}
+.map-pin path{fill:#d8402f}.map-pin circle{fill:#fff}
+/* The note: a luggage tag on its string. */
+.invitation[data-scene=tour] #details article:has(.tag-hole){overflow:visible;padding:74px 30px 34px;border-radius:0 0 18px 18px;box-shadow:none;background:none;filter:drop-shadow(0 16px 16px #0a1a2a2e);transform-origin:50% 0;transform:rotate(calc((1 - var(--q,1))*-7deg - 1.2deg));margin-top:30px}
+.invitation[data-scene=tour] #details article:has(.tag-hole)::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:18px;background:var(--invite-background);clip-path:polygon(24% 0,76% 0,100% 62px,100% 100%,0 100%,0 62px)}
+.tag-hole{position:absolute;left:50%;top:20px;width:28px;height:28px;translate:-50% 0;box-sizing:border-box;border:7px solid var(--route);border-radius:50%;background:var(--invite-details-background)}
+.tag-hole::before{content:"";position:absolute;left:50%;bottom:50%;width:3px;height:66px;translate:-50% 0;rotate:5deg;transform-origin:50% 100%;border-radius:3px;background:color-mix(in srgb,var(--route),#fff 25%)}
+/* The program: every stop is on the line and the ship, the coach... goes from one to the next. */
+.invitation[data-scene=tour] .logistics-section:has(article:not(.hidden)){padding-block:11svh 13svh;background:var(--invite-background)}
+.invitation[data-scene=tour] .logistics-section .detail-grid{max-width:420px;margin-inline:auto}
+.invitation[data-scene=tour] #detail_schedule:has(.trip-line){position:relative;margin-top:30px;text-align:left;color:inherit;opacity:1}
+.invitation[data-scene=tour] #detail_schedule:has(.trip-line) .scene-line{position:relative;padding:15px 0 27px 86px;font-size:19px;line-height:1.4;opacity:calc(.35 + var(--q,1)*.65);transform:none}
+.invitation[data-scene=tour] #detail_schedule:has(.trip-line) .scene-line b{margin-bottom:5px;color:var(--route)}
+.invitation[data-scene=tour] #detail_schedule:has(.trip-line) .scene-line::before{content:"";position:absolute;z-index:1;left:23px;top:20px;width:18px;height:18px;box-sizing:border-box;border:4px solid var(--route);border-radius:50%;background:var(--invite-background)}
+.trip-line{position:absolute;left:32px;top:28px;bottom:50px;width:0}
+.trip-line::before,.trip-line i{content:"";position:absolute;left:-2px;top:0;width:4px;height:100%;border-radius:4px;background:color-mix(in srgb,var(--route),#0000 78%)}
+.trip-line{--gone:clamp(0,calc(var(--p,1)*1.9 - .55),1)}
+.trip-line i{background:var(--route);transform-origin:50% 0;transform:scaleY(var(--gone))}
+.trip-line b{position:absolute;z-index:2;left:-25px;top:calc(var(--gone)*100% - 25px);display:grid;place-items:center;width:50px;height:50px;box-sizing:border-box;border-radius:50%;color:#fff;background:var(--route);box-shadow:0 0 0 5px var(--invite-background),0 12px 18px -6px #0a1a2a80}
+.trip-line svg{width:29px;height:29px;fill:currentColor}
 .invitation[data-scene=tour] .party-pin{padding-top:12svh}
 .invitation[data-scene=tour] .party-pin h2{max-width:14ch}
-.invitation[data-scene=tour]:is([data-trip=ship],[data-trip=bus]) .party-pin{justify-content:flex-end;padding-bottom:max(9svh,54px)}
+.invitation[data-scene=tour][data-trip=bus] .party-pin{justify-content:flex-end;padding-bottom:max(9svh,54px)}
 .party-pin .trip:has(.trip-photo){--shade:linear-gradient(#0000 52%,#141c24b3 84%)}
 .invitation[data-scene=tour][data-trip] .party-pin h2{color:#fff;text-shadow:0 1px 3px #0006,0 2px 26px #0007}
-@media(min-aspect-ratio:5/4){.invitation[data-scene=tour][data-trip=ship] .hero-copy{padding-bottom:3svh}.invitation[data-scene=tour]:is([data-trip=ship],[data-trip=bus]) .party-pin h2{max-width:none}}
+@media(min-aspect-ratio:5/4){.invitation[data-scene=tour]:is([data-trip=ship],[data-trip=bus]) .party-pin h2{max-width:none}}
 @media(min-aspect-ratio:5/4){.invitation[data-scene=baby] .party-pin .air-balloon{left:72%}}
 @media(prefers-reduced-motion:no-preference){
 .trip-photo{animation:arrive 16s ease-out both;transform-origin:62% 46%}
@@ -394,7 +438,19 @@
 .pop-cover>*{position:absolute;inset:0;backface-visibility:hidden}
 .pop-cover-inside{transform:rotateX(180deg)}
 .pop-cover-front{display:grid;place-items:center;align-content:center;gap:4%;box-shadow:inset 0 0 0 calc(var(--card)*.03) var(--paper),inset 0 0 0 calc(var(--card)*.034) color-mix(in srgb,var(--ink),#fff 40%)}
-.pop-cover-front img{width:44%;height:calc(var(--card)*.28);object-fit:contain;filter:drop-shadow(0 8px 8px #4a2f2c40)}
+.pop-motif{position:relative;width:62%;aspect-ratio:1.55}
+.pop-motif img{position:absolute;height:auto;transform:translateX(-50%) rotate(var(--r));filter:drop-shadow(0 6px 6px #4a2f2c38)}
+.pop-base::before{content:"";position:absolute;inset:4%;border:1px solid color-mix(in srgb,var(--ink),#0000 62%);border-radius:3px}
+/* The envelope it came in lies under the card. */
+.card-envelope{--card:min(80vw,44svh);position:absolute;left:50%;top:46%;width:calc(var(--card)*1.04);height:calc(var(--card)*.76);translate:-50% -50%;rotate:-7deg;border-radius:7px;background:url('/assets/images/paper/cotton-paper.webp') center/420px,var(--envelope,#d99a8b);background-blend-mode:multiply;box-shadow:0 26px 36px -14px #4a2f2c73}
+.envelope-flap{position:absolute;inset:0;border-radius:7px;background:linear-gradient(#0000001f,#0000 60%);clip-path:polygon(0 0,100% 0,50% 62%)}
+.card-opening[data-kind=kalp]{--envelope:#b9303f}.card-opening[data-kind=kutlama]{--envelope:#5f86bd}
+/* Petals, hearts and paper that drift down round the card. */
+.card-air{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.card-air i{position:absolute;top:calc(var(--y)*1%);width:calc(17px*var(--s));height:calc(15px*var(--s));opacity:.85;background:var(--piece);rotate:calc(var(--y)*7deg)}
+.air-cicek i{--piece:linear-gradient(135deg,#fff,color-mix(in srgb,#efb3a4,#f3cdd2 calc(var(--c)*33%)));border-radius:82% 12% 70% 40%}
+.air-kalp i{--piece:color-mix(in srgb,#c22a3d,#f0a9b4 calc(var(--c)*33%));clip-path:path('M8.5 15C3 10.5 0 8 0 4.5A4.4 4.4 0 0 1 8.5 2.5 4.4 4.4 0 0 1 17 4.5C17 8 14 10.5 8.5 15Z');width:17px;height:15px;scale:var(--s)}
+.air-kutlama i{--piece:color-mix(in srgb,#d8ab4e,#5f8fd0 calc(var(--c)*33%));width:calc(9px*var(--s));height:calc(15px*var(--s));border-radius:2px}
 .pop-cover-front p{margin:0;padding:0 9%;font:400 clamp(26px,min(calc(var(--card)*.15),calc(var(--card)*2.1/var(--letters,14))),64px)/1.05 'Great Vibes',cursive;color:var(--ink)}
 /* Closed: the cover lies on the card, seen from above. It turns up and becomes the back. */
 .card-opening .pop-table{top:46%}
@@ -410,7 +466,14 @@
 .invitation[data-scene=card] .invite-hero{background:radial-gradient(90vmax 80vmax at 40% 20%,#fff,color-mix(in srgb,var(--invite-background),var(--invite-details-background) 50%) 60%,var(--invite-details-background))}
 .invitation[data-scene=card] .hero-copy h1{font-family:'Great Vibes',cursive;font-weight:400;letter-spacing:0;line-height:1.08;font-size:clamp(46px,min(17vw,calc(560vw/var(--letters,20)),11svh),116px)}
 .card-stage .pop-table{--card:min(71vw,46svh);top:62svh;--turn:calc(var(--lean,0)*1deg + var(--cover,0)*-16deg)}
-.invitation[data-scene=card] .story-section{padding:18svh 28px 12svh}
+.invitation[data-scene=card] .story-section{padding:26svh 44px 24svh;overflow:clip;background:linear-gradient(var(--invite-details-background),var(--invite-background))}
+.invitation[data-scene=card] .story-section::before{content:"";position:absolute;z-index:0;inset:13svh max(16px,calc(50% - 290px)) 11svh;border-radius:8px;background:url('/assets/images/paper/cotton-paper.webp') center/420px,#fffdf8;background-blend-mode:multiply;box-shadow:inset 0 0 0 9px #fffdf8,inset 0 0 0 10px color-mix(in srgb,var(--invite-heading),#0000 55%),0 34px 50px -30px #4a2f2c99}
+.invitation[data-scene=card] .story-section>*{position:relative;z-index:1}
+.invitation[data-scene=card] .story-section>:is(.note-top,.note-bottom){position:absolute;z-index:2;left:50%;width:min(64vw,330px);translate:-50% 0;pointer-events:none}
+.invitation[data-scene=card] .note-top{top:calc(13svh - min(26vw,130px))}
+.invitation[data-scene=card] .note-bottom{bottom:calc(11svh - min(14vw,70px));scale:.72}
+.invitation[data-scene=card] :is(.note-top,.note-bottom) .pop-motif{width:100%}
+.note-top .pop-motif{transform:rotate(calc((var(--pass,.5) - .5)*8deg))}
 .invitation[data-scene=card] .story-section>#inviteStoryText{max-width:30ch;font:500 clamp(25px,6.9vw,36px)/1.42 'Cormorant Garamond',Georgia,serif}
 .photo-print{width:min(74vw,400px);margin:12svh auto 0;padding:14px 14px 54px;background:#fff;box-shadow:0 30px 50px -24px #4a2f2c80,0 2px 6px #4a2f2c1f;transform:rotate(calc((var(--pass,.5) - .5)*-9deg - 2deg))}
 .photo-print i{display:block;aspect-ratio:4/5;background:center/cover}
@@ -423,5 +486,11 @@
 .card-stage .pop-table{animation:lean 7s ease-in-out infinite alternate}
 .invitation[data-scene=card]{--late:2.6s}
 }
+@media(prefers-reduced-motion:no-preference){
+.card-air i{top:-4%;animation:drift-down var(--t) linear var(--d) infinite}
+.card-opening .card-envelope{transition:opacity .6s,transform 1s}
+.card-opening.is-open .card-envelope{opacity:0;transform:translateY(30svh)}
+}
+@keyframes drift-down{to{transform:translate(calc((var(--c) - 1.5)*26px),108svh) rotate(calc(260deg + var(--c)*60deg))}}
 @property --lean{syntax:'<number>';inherits:true;initial-value:0}
 @keyframes lean{from{--lean:-7}to{--lean:7}}

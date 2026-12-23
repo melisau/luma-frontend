@@ -206,6 +206,7 @@ window.LumaScenes = {
 
     const schedule = root.querySelector('#detail_schedule');
     this.programLines(schedule, data.schedule);
+    if (schedule) theme?.program?.(root, schedule);
     if (root.dataset.scene === 'badge') schedule?.append(this.part('scene-rail', '', 'span'));
     if (root.dataset.scene === 'curtain' && schedule?.querySelector('.scene-line b'))
       schedule.append(this.part('scene-cord', '<i></i>', 'span'));

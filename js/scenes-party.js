@@ -557,7 +557,7 @@
     winter: 'kis',
   };
   // The names stay while the browser keeps pictures for a month, so a new cut raises the number.
-  const CUT = '?v=2';
+  const CUT = '?v=4';
   const cut = name =>
     `${IMAGES}trip/${name}${matchMedia('(min-aspect-ratio:1/1)').matches ? '-genis' : ''}`;
   const film = mode => {
@@ -626,6 +626,54 @@
     );
     return make('ticket', main, stub);
   };
+  // What the details are written on: a boarding pass, a map with the way to the meeting point and a luggage tag.
+  // The map is drawn, not a real one, so it promises no place; the link under it leads to the real map.
+  const BY_WATER = ['ship', 'seaside'];
+  const map = mode => {
+    const water = BY_WATER.includes(mode),
+      ground = water
+        ? `<path class="land" d="M-10 -10H118C112 14 84 20 78 44S52 74 30 76 6 96 -10 92Z"/>
+           <path class="land" d="M206 190C204 160 226 150 246 146S274 116 300 112 326 104 332 106V190Z"/>
+           <path class="land" d="M148 62C158 50 184 52 188 64S172 84 160 82 140 72 148 62Z"/>
+           <path class="land" d="M96 138C104 130 120 132 122 142S108 156 100 152 90 144 96 138Z"/>
+           <path class="line" d="M224 40q8-7 16 0t16 0M250 62q8-7 16 0t16 0M34 120q8-7 16 0t16 0M52 150q8-7 16 0t16 0"/>`
+        : `<path class="park" d="M-10 -10H92C96 22 70 40 48 44S10 62 -10 58Z"/>
+           <path class="park" d="M196 190C196 158 222 146 252 148S300 128 332 130V190Z"/>
+           <path class="river" d="M-10 118C40 104 74 132 122 118S196 70 236 74 296 40 332 46"/>
+           <path class="road" d="M-10 84H332M112 -10V190M214 -10 196 190M-10 156 120 150M214 34 332 14"/>`,
+      way = water
+        ? 'M62 58C92 96 128 104 150 100S206 78 224 100 244 132 252 136'
+        : 'M30 155 112 150V84H258';
+    const [x, y] = water ? [252, 136] : [258, 84];
+    return scenes.part(
+      `trip-map ${water ? 'by-water' : 'by-land'}`,
+      `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">${ground}
+       <path class="way-ahead" d="${way}"/><path class="way" pathLength="1" d="${way}"/>
+       <circle class="way-start" cx="${water ? 62 : 30}" cy="${water ? 58 : 155}" r="6"/>
+       <g transform="translate(${x} ${y})"><g class="map-pin"><path d="M0 0C-5-12-15-18-15-30A15 15 0 0 1 15-30C15-18 5-12 0 0Z"/><circle cy="-30" r="5.5"/></g></g></svg>`,
+    );
+  };
+  // What travels down the program, one stop after the other.
+  const RIDES = {
+    ship: '<path d="M4 25h32l-5 9H10Z"/><path d="M9 23v-6h20l3 6ZM13 15v-5h11l2 5Z"/><path d="M16 8V4h5v4Z"/>',
+    bus: '<path fill-rule="evenodd" d="M4 11a3 3 0 0 1 3-3h25a4 4 0 0 1 4 4v15H4ZM8 12v6h7v-6ZM17 12v6h7v-6ZM26 12v6h7v-6Z"/><circle cx="12" cy="29" r="4"/><circle cx="28" cy="29" r="4"/>',
+    seaside: '<path d="M18 4v21H6C12 20 16 13 18 4ZM21 9c5 4 9 10 10 16H21Z"/><path d="M5 28h30l-5 7H11Z"/>',
+    history: '<path d="M20 4 36 13H4ZM7 15h5v14H7ZM17.5 15h5v14h-5ZM28 15h5v14h-5ZM4 31h32v4H4Z"/>',
+    winter: '<path d="M3 9 37 3v2.5L21.5 8.3V13H30a4 4 0 0 1 4 4v13a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5V17a4 4 0 0 1 4-4h8.5V8.8L3 11.5Z"/>',
+  };
+  const onTheWay = (root, mode, lang) => {
+    const en = lang === 'en',
+      [date, venue, note] = root.querySelectorAll('#details article');
+    if (date) {
+      const strip = scenes.part('pass-strip');
+      strip.textContent = `${en ? 'Boarding pass' : 'Biniş kartı'} · ${TRIPS[mode][en ? 1 : 0]}`;
+      date.prepend(strip);
+      date.append(scenes.part('ticket-code'));
+    }
+    venue?.prepend(map(mode));
+    note?.prepend(scenes.part('tag-hole'));
+  };
+
   join('travel', 'tour', {
     duration: 2500,
     markup: '<button type="button" class="tour-front scene-open"></button>',
@@ -691,6 +739,7 @@
         ),
       });
       stage(root, 'tour-stage', trip(mode));
+      onTheWay(root, mode, data.language);
       digitRow(root, 'flap-row', (digit, index) => {
         const flap = make('flap', ...list(2, () => document.createElement('b')));
         for (const half of flap.children) half.textContent = digit;
@@ -702,6 +751,11 @@
       const pin = make('party-pin', ...reply.children);
       reply.append(pin);
       pin.prepend(trip(root.dataset.trip, true));
+    },
+    program(root, schedule) {
+      if (!schedule.querySelector('.scene-line b')) return;
+      const ride = `<i></i><b><svg viewBox="0 0 40 40">${RIDES[root.dataset.trip]}</svg></b>`;
+      schedule.append(scenes.part('trip-line', ride, 'span'));
     },
     drive(root) {
       root.querySelector('.flap-row')?.build?.();
@@ -951,6 +1005,42 @@
       ['../birthday/box-sampanya-closed', 50, 56, -9, 78, 0],
     ],
   };
+  // Petals, hearts or paper in the air around the card.
+  const cardAir = kind =>
+    make(
+      `card-air air-${kind}`,
+      ...scatter(`air-${kind}`, 16, (random, index) =>
+        styled(
+          document.createElement('i'),
+          `left:${(random() * 100).toFixed(1)}%;--s:${(0.6 + random() * 0.9).toFixed(2)};--t:${(9 + random() * 8).toFixed(1)}s;--d:${(-random() * 17).toFixed(1)}s;--y:${(random() * 100).toFixed(0)};--c:${index % 4}`,
+        ),
+      ),
+    );
+  // The picture on the cover, from the back to the front: [picture, left %, width %, bottom %, turn]
+  const COVERS = {
+    cicek: [
+      ['card/back-pembe', 50, 100, 4, 0],
+      ['card/cover-pembe', 50, 62, 0, 0],
+    ],
+    kalp: [
+      ['card/back-kirmizi', 50, 100, 4, 0],
+      ['card/heart-pembe', 24, 30, 20, -14],
+      ['card/heart-altin', 77, 28, 22, 13],
+      ['card/heart-kirmizi', 50, 48, 2, 0],
+    ],
+    kutlama: [
+      ['../birthday/round-inci', 24, 32, 8, -8],
+      ['../birthday/round-mavi', 77, 32, 6, 8],
+      ['../birthday/round-altin', 50, 38, 14, 0],
+    ],
+  };
+  const motif = kind =>
+    make(
+      `pop-motif motif-${kind}`,
+      ...COVERS[kind].map(([name, x, wide, y, turn]) =>
+        styled(pic(name), `left:${x}%;width:${wide}%;bottom:${y}%;--r:${turn}deg`),
+      ),
+    );
   const popUp = (kind, title, photo) => {
     const card = make('pop-card'),
       back = make('pop-back'),
@@ -968,13 +1058,7 @@
       make('pop-cover-front', Object.assign(document.createElement('p'), { textContent: title })),
       make('pop-cover-inside'),
     );
-    cover.firstChild.prepend(
-      kind === 'kalp'
-        ? pic('card/heart-kirmizi')
-        : kind === 'cicek'
-          ? pic('card/cover-pembe')
-          : pic('../birthday/round-altin'),
-    );
+    cover.firstChild.prepend(motif(kind));
     const things = make(
       'pop-things',
       ...POPUPS[kind]().map(([name, x, wide, y, depth, turn], index) =>
@@ -1007,7 +1091,9 @@
       const kind = cardKind(appearance);
       layer.dataset.kind = kind;
       layer.style.setProperty('--letters', Math.max(12, name.length));
-      layer.querySelector('.scene-open').append(popUp(kind, name, ownPhoto()));
+      layer
+        .querySelector('.scene-open')
+        .append(make('card-envelope', make('envelope-flap')), cardAir(kind), popUp(kind, name, ownPhoto()));
     },
     decorate(root, data, appearance) {
       const kind = cardKind(appearance);
@@ -1023,7 +1109,14 @@
         en: words('A note for you', '', '', 'What we have shared', 'Leave a photo of your own.'),
       });
       root.querySelector('.party-photo')?.remove();
-      stage(root, 'card-stage', popUp(kind, name, ownPhoto()));
+      stage(root, 'card-stage', cardAir(kind), popUp(kind, name, ownPhoto()));
+      // The note is written on a sheet of its own, with the same flowers, hearts or balloons laid on it.
+      const story = root.querySelector('#story');
+      for (const place of ['top', 'bottom']) {
+        const laid = scenes.part(`note-${place}`);
+        laid.append(motif(kind));
+        story?.append(laid);
+      }
       const photo = ownPhoto();
       if (photo) {
         const print = scenes.part('photo-print', '<i></i>');

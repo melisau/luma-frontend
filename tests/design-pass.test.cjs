@@ -24,7 +24,7 @@ test('every text on the landing page has a Turkish version', () => {
 test('landing images exist and carry their size, so the page does not jump', () => {
   const html = read('index.html');
   for (const [tag, src] of html.matchAll(/<img [^>]*src="([^"]+)"[^>]*>/g)) {
-    assert.ok(fs.existsSync(path.join(__dirname, '..', src)), src);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', src.split('?')[0])), src);
     assert.match(tag, /width="\d+" height="\d+"/, src);
   }
 });
