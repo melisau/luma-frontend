@@ -139,6 +139,7 @@ button:disabled,.create-btn:disabled,.submit-btn:disabled{opacity:.55;cursor:not
 .nav-item{border-radius:10px;font-size:14px}
 .auth-card{border:0;box-shadow:none;border-radius:0;background:none}
 .auth-card small,.auth-card .legal-links{color:var(--color-text-muted)}
+.auth-card :is(.auth-switch,small),.auth-card>.app-language-switch{text-align:left;margin-left:0}
 .app-language-switch{gap:0;padding:0;border:0;background:none}
 .app-language-switch button{min-width:36px;min-height:40px;border-radius:8px;background:none;color:var(--color-text-muted);font-size:14px;font-weight:600}
 .app-language-switch button[aria-pressed=true]{background:none;color:var(--color-text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
@@ -154,6 +155,7 @@ body.guest-draft .editor-heading h1{margin:0;padding-left:18px;border-left:1px s
 body.guest-draft .editor-heading-actions{gap:8px}
 body.guest-draft #dataLoadFeedback.hidden+*{margin-top:0}
 .guest-draft-auth-actions button{min-height:40px;padding:0 16px;border:0;border-radius:10px;background:none;font-size:14px}
+.guest-draft-auth-actions{order:9}
 .guest-draft-auth-actions button:hover{background:var(--brand-sage-soft)}
 .guest-draft-auth-actions button:last-child{order:9;background:var(--color-primary);color:#fff}.guest-draft-auth-actions button:last-child:hover{background:var(--color-primary-hover)}
 body.guest-draft .editor-preview-layout{padding-top:12px}
