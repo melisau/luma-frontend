@@ -16,7 +16,7 @@ function load(files, context = {}) {
   for (const file of files) vm.runInContext(read(file), sandbox);
   return sandbox.window;
 }
-const { LumaScenes: scenes, LumaBirthday: birthday } = load(['js/scenes.js', 'js/scenes-birthday.js']);
+const { LumaScenes: scenes, LumaBirthday: birthday } = load(['js/scenes.js', 'js/scenes-birthday.js', 'js/scenes-party.js']);
 const app = read('app.html');
 
 test('every scrolling theme can be chosen in the editor and explains its settings', () => {
@@ -103,7 +103,12 @@ test('opening settings follow the theme in the preview', () => {
 });
 
 test('looks made for a scrolling theme set that theme', () => {
-  const { LumaLooks: looks, LumaScenes } = load(['js/scenes.js', 'js/scenes-birthday.js', 'js/looks.js']);
+  const { LumaLooks: looks, LumaScenes } = load([
+    'js/scenes.js',
+    'js/scenes-birthday.js',
+    'js/scenes-party.js',
+    'js/looks.js',
+  ]);
   const doors = looks.LOOKS.filter(look => look.opening);
   assert.ok(doors.length >= 9);
   for (const look of doors) {
@@ -347,7 +352,7 @@ test('ready-made stickers belong to real looks, exist as pictures and stay few',
 });
 
 test('an age chosen in the editor comes before the one in the name', () => {
-  const window = load(['js/scenes.js', 'js/scenes-birthday.js']);
+  const window = load(['js/scenes.js', 'js/scenes-birthday.js', 'js/scenes-party.js']);
   const { ageOf, ageIn } = window.LumaBirthday;
   assert.equal(ageOf('Ela 5 Yaşında'), '5');
   for (const [age, shown] of [[9, '9'], ['18', '18'], [100, '100'], [null, '5'], ['', '5'], [0, '5'], [121, '5']]) {
@@ -371,4 +376,32 @@ test('the photo in the gate has a place of its own and never shows among the oth
   assert.match(layers, /if\(item\.position==='scene-portrait'\)return;/);
   assert.match(layers, /this\.portrait=layers\.filter/);
   assert.ok(app.includes('/js/gate-portrait.js') && app.includes('/css/gate-portrait.css'));
+});
+
+test('every picture the party, trip and card themes use is in the repository', () => {
+  const images = path.join(__dirname, '../assets/images');
+  const has = file => assert.ok(fs.existsSync(path.join(images, file)), file);
+  const used = [...read('css/scenes-party.css').matchAll(/\/assets\/images\/([\w./-]+\.webp)/g)].map(match => match[1]);
+  assert.ok(used.length > 8);
+  used.forEach(has);
+  const digits = [...'0123456789'];
+  const names = [
+    ...['dial', 'hour', 'minute', 'pine', 'moon', 'ground', 'satur', 'ship', 'temple', 'column', 'peaks', 'surf'],
+    ...['pumpkin', 'moon', 'blocks/pembe', 'blocks/mavi', 'blocks/krem', 'neon/renkli', 'neon/altin'].flatMap(kind =>
+      digits.map(digit => `${kind}-${digit}`),
+    ),
+    ...['back', 'mid', 'front'].flatMap(part => [`card/${part}-pembe`, `card/${part}-kirmizi`]),
+  ];
+  names.forEach(name => has(`opening/party/${name}.webp`));
+});
+
+test('the kinds of trip in the editor are the ones the theme can draw', () => {
+  const { LumaParty } = load(['js/scenes.js', 'js/scenes-birthday.js', 'js/scenes-party.js']);
+  const trips = Object.keys(LumaParty.TRIPS).sort();
+  assert.equal(trips.join(), 'bus,history,seaside,ship,winter');
+  // The select in the editor is built from this same list, and a trip is a boat trip until one is chosen.
+  const presentation = read('js/presentation.js');
+  assert.ok(presentation.includes('LumaParty?.TRIPS'));
+  assert.match(presentation, /trip:'ship'/);
+  assert.equal(scenes.EDITOR.travel.trips, true);
 });

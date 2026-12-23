@@ -3,7 +3,8 @@
 window.LumaLooks = {
   EVENT_TYPES: {
     wedding: 'Düğün', engagement: 'Nişan', nikah: 'Nikâh', henna: 'Kına gecesi', circumcision: 'Sünnet düğünü',
-    birthday: 'Doğum günü', baby_shower: 'Baby shower', corporate: 'Kurumsal etkinlik', other: 'Diğer'
+    birthday: 'Doğum günü', baby_shower: 'Baby shower', new_year: 'Yılbaşı partisi', halloween: 'Halloween', party: 'Parti',
+    concert: 'Konser', travel: 'Gezi ve tur', greeting: 'Tebrik kartı', corporate: 'Kurumsal etkinlik', other: 'Diğer'
   },
   FONTS: { classic: 'Klasik · Zarif serif', modern: 'Modern · Belirgin başlıklar', script: 'El yazısı · İsimler kaligrafik', clean: 'Sade · Yalın yazı' },
   LOOKS: [
@@ -61,6 +62,69 @@ window.LumaLooks = {
     { id: 'altin-sampanya', name: 'Altın Balon · Şampanya', note: 'Şampanya rengi kutu, altın ve inci balonlar', types: ['birthday'], font: 'modern', opening: 'gold_balloons',
       envelope: { envelope_color: '#25463B', paper_color: '#EADCC8', ribbon_color: '#718CA2' },
       palette: { background: '#FAF4EA', text: '#3F3326', heading: '#80591C', hero_text: '#FFFFFF', details_background: '#F2E7D5', memory_background: '#FAF4EA', memory_text: '#3F3326', badge_background: '#80591C', badge_text: '#FFFFFF', button_background: '#80591C', button_text: '#FFFFFF', countdown_background: '#F2E7D5', countdown_text: '#5E4114' } },
+    { id: 'yilbasi-cam', name: 'Yılbaşı · Çam yeşili', note: 'Çam dalları, kırmızı ve altın süsler, gece yarısını vuran saat', types: ['new_year'], solo: true, font: 'modern', opening: 'new_year_party',
+      envelope: { envelope_color: '#25463B', paper_color: '#1F4A36', ribbon_color: '#718CA2' },
+      palette: { background: '#0B1F16', text: '#F1EBDC', heading: '#F0CB7E', hero_text: '#FFFFFF', details_background: '#10291E', memory_background: '#0B1F16', memory_text: '#F1EBDC', badge_background: '#A3182C', badge_text: '#FFFFFF', button_background: '#F0CB7E', button_text: '#14241B', countdown_background: '#0B1F16', countdown_text: '#F1EBDC' } },
+    { id: 'yilbasi-gece', name: 'Yılbaşı · Gece mavisi', note: 'Lacivert ve gümüş süsler, karlı bir gece', types: ['new_year'], solo: true, font: 'modern', opening: 'new_year_party',
+      envelope: { envelope_color: '#25463B', paper_color: '#16244A', ribbon_color: '#718CA2' },
+      palette: { background: '#0A1128', text: '#E9EDF7', heading: '#E9D3A0', hero_text: '#FFFFFF', details_background: '#101A38', memory_background: '#0A1128', memory_text: '#E9EDF7', badge_background: '#3B5384', badge_text: '#FFFFFF', button_background: '#E9D3A0', button_text: '#10182C', countdown_background: '#0A1128', countdown_text: '#E9EDF7' } },
+    { id: 'halloween-mor', name: 'Halloween · Gece moru', note: 'Balkabağının mumu yanar, yarasalar havalanır', types: ['halloween'], solo: true, font: 'modern', opening: 'halloween_night',
+      envelope: { envelope_color: '#25463B', paper_color: '#4A2F6E', ribbon_color: '#718CA2' },
+      palette: { background: '#0E0A18', text: '#EFE6F2', heading: '#FFB45A', hero_text: '#FFFFFF', details_background: '#171026', memory_background: '#0E0A18', memory_text: '#EFE6F2', badge_background: '#6A3FA0', badge_text: '#FFFFFF', button_background: '#F08A24', button_text: '#1A0D04', countdown_background: '#0E0A18', countdown_text: '#EFE6F2' } },
+    { id: 'halloween-orman', name: 'Halloween · Karanlık orman', note: 'Yeşile çalan bir gece, yanan balkabakları', types: ['halloween'], solo: true, font: 'modern', opening: 'halloween_night',
+      envelope: { envelope_color: '#25463B', paper_color: '#1F3B34', ribbon_color: '#718CA2' },
+      palette: { background: '#08120F', text: '#E8EFE6', heading: '#FFB45A', hero_text: '#FFFFFF', details_background: '#0E1D18', memory_background: '#08120F', memory_text: '#E8EFE6', badge_background: '#2F6B4E', badge_text: '#FFFFFF', button_background: '#F08A24', button_text: '#1A0D04', countdown_background: '#08120F', countdown_text: '#E8EFE6' } },
+    { id: 'uzay-kirmizi', name: 'Uzay · Kırmızı roket', note: 'Ay’dan kalkan roket, gezegenler, Ay taşından rakamlar', types: ['birthday', 'party'], solo: true, font: 'modern', opening: 'space_trip',
+      envelope: { envelope_color: '#25463B', paper_color: '#B3211C', ribbon_color: '#718CA2' },
+      palette: { background: '#050817', text: '#E9ECF7', heading: '#FFF1CF', hero_text: '#FFFFFF', details_background: '#050817', memory_background: '#050817', memory_text: '#E9ECF7', badge_background: '#C8372B', badge_text: '#FFFFFF', button_background: '#FFD27A', button_text: '#141A30', countdown_background: '#050817', countdown_text: '#E9ECF7' } },
+    { id: 'uzay-mavi', name: 'Uzay · Mavi roket', note: 'Mavi roket ve yıldızlı bir gece', types: ['birthday', 'party'], solo: true, font: 'modern', opening: 'space_trip',
+      envelope: { envelope_color: '#25463B', paper_color: '#1D3F9A', ribbon_color: '#718CA2' },
+      palette: { background: '#050817', text: '#E9ECF7', heading: '#CFE0FF', hero_text: '#FFFFFF', details_background: '#050817', memory_background: '#050817', memory_text: '#E9ECF7', badge_background: '#3F66C8', badge_text: '#FFFFFF', button_background: '#CFE0FF', button_text: '#0F1A38', countdown_background: '#050817', countdown_text: '#E9ECF7' } },
+    { id: 'bebek-pembe', name: 'Bebek Balonu · Pembe', note: 'Bulutların arasından yükselen ayıcık, ahşap küpler', types: ['baby_shower'], solo: true, font: 'modern', opening: 'baby_balloon',
+      envelope: { envelope_color: '#25463B', paper_color: '#F2C6C2', ribbon_color: '#718CA2' },
+      palette: { background: '#FFF7F3', text: '#5A3A3C', heading: '#96434D', hero_text: '#FFFFFF', details_background: '#FBE3DF', memory_background: '#FFF7F3', memory_text: '#5A3A3C', badge_background: '#A9505B', badge_text: '#FFFFFF', button_background: '#96434D', button_text: '#FFFFFF', countdown_background: '#FFF7F3', countdown_text: '#5A3A3C' } },
+    { id: 'bebek-mavi', name: 'Bebek Balonu · Mavi', note: 'Açık mavi gökyüzü, mavi balon ve ahşap küpler', types: ['baby_shower'], solo: true, font: 'modern', opening: 'baby_balloon',
+      envelope: { envelope_color: '#25463B', paper_color: '#A9C9E4', ribbon_color: '#718CA2' },
+      palette: { background: '#F6FAFD', text: '#2B4055', heading: '#2C5A85', hero_text: '#FFFFFF', details_background: '#DCEAF5', memory_background: '#F6FAFD', memory_text: '#2B4055', badge_background: '#2F6391', badge_text: '#FFFFFF', button_background: '#2C5A85', button_text: '#FFFFFF', countdown_background: '#F6FAFD', countdown_text: '#2B4055' } },
+    { id: 'bebek-krem', name: 'Bebek Balonu · Krem', note: 'Cinsiyeti sürpriz kalanlar için krem ve bal rengi', types: ['baby_shower'], solo: true, font: 'modern', opening: 'baby_balloon',
+      envelope: { envelope_color: '#25463B', paper_color: '#EAD9B8', ribbon_color: '#718CA2' },
+      palette: { background: '#FFFBF2', text: '#4B3A22', heading: '#7A5420', hero_text: '#FFFFFF', details_background: '#F6EAD0', memory_background: '#FFFBF2', memory_text: '#4B3A22', badge_background: '#7A5420', badge_text: '#FFFFFF', button_background: '#7A5420', button_text: '#FFFFFF', countdown_background: '#FFFBF2', countdown_text: '#4B3A22' } },
+    { id: 'tur-gemi', name: 'Yolculuk · Gemi', note: 'Okyanusta ilerleyen gemi; tekne ve gemi turları', types: ['travel'], solo: true, font: 'modern', opening: 'travel', trip: 'ship',
+      envelope: { envelope_color: '#25463B', paper_color: '#1C4C96', ribbon_color: '#718CA2' },
+      palette: { background: '#F4F9FC', text: '#1D3246', heading: '#163F68', hero_text: '#FFFFFF', details_background: '#DCEBF4', memory_background: '#F4F9FC', memory_text: '#1D3246', badge_background: '#B4532F', badge_text: '#FFFFFF', button_background: '#163F68', button_text: '#FFFFFF', countdown_background: '#F4F9FC', countdown_text: '#1D3246' } },
+    { id: 'tur-otobus', name: 'Yolculuk · Otobüs', note: 'Tepelerin arasından geçen tur otobüsü', types: ['travel'], solo: true, font: 'modern', opening: 'travel', trip: 'bus',
+      envelope: { envelope_color: '#25463B', paper_color: '#1C4C97', ribbon_color: '#718CA2' },
+      palette: { background: '#FBFAF1', text: '#2C3522', heading: '#2F5130', hero_text: '#FFFFFF', details_background: '#EAEFD9', memory_background: '#FBFAF1', memory_text: '#2C3522', badge_background: '#A8501F', badge_text: '#FFFFFF', button_background: '#2F5130', button_text: '#FFFFFF', countdown_background: '#FBFAF1', countdown_text: '#2C3522' } },
+    { id: 'tur-sahil', name: 'Yolculuk · Deniz kenarı', note: 'Kumsala vuran dalgalar, şemsiye ve şezlonglar', types: ['travel'], solo: true, font: 'modern', opening: 'travel', trip: 'seaside',
+      envelope: { envelope_color: '#25463B', paper_color: '#D9503C', ribbon_color: '#718CA2' },
+      palette: { background: '#FDF8EF', text: '#24414A', heading: '#0D5C70', hero_text: '#FFFFFF', details_background: '#F3E6CF', memory_background: '#FDF8EF', memory_text: '#24414A', badge_background: '#B8452F', badge_text: '#FFFFFF', button_background: '#0D5C70', button_text: '#FFFFFF', countdown_background: '#FDF8EF', countdown_text: '#24414A' } },
+    { id: 'tur-tarih', name: 'Yolculuk · Tarihi gezi', note: 'Gün batımında antik tapınak ve sütunlar', types: ['travel'], solo: true, font: 'modern', opening: 'travel', trip: 'history',
+      envelope: { envelope_color: '#25463B', paper_color: '#8A5A34', ribbon_color: '#718CA2' },
+      palette: { background: '#FCF6EC', text: '#43321F', heading: '#7A4A20', hero_text: '#FFFFFF', details_background: '#F2E3CB', memory_background: '#FCF6EC', memory_text: '#43321F', badge_background: '#7A4A20', badge_text: '#FFFFFF', button_background: '#7A4A20', button_text: '#FFFFFF', countdown_background: '#FCF6EC', countdown_text: '#43321F' } },
+    { id: 'tur-kis', name: 'Yolculuk · Kış tatili', note: 'Karlı dağlar, çamlar ve teleferik', types: ['travel'], solo: true, font: 'modern', opening: 'travel', trip: 'winter',
+      envelope: { envelope_color: '#25463B', paper_color: '#B3201E', ribbon_color: '#718CA2' },
+      palette: { background: '#F6FAFD', text: '#22364A', heading: '#1F4468', hero_text: '#FFFFFF', details_background: '#DFEBF5', memory_background: '#F6FAFD', memory_text: '#22364A', badge_background: '#A8201E', badge_text: '#FFFFFF', button_background: '#A8201E', button_text: '#FFFFFF', countdown_background: '#F6FAFD', countdown_text: '#22364A' } },
+    { id: 'disko-renkli', name: 'Disko · Renkli', note: 'Dönen aynalı küre, duvarda gezen ışıklar, neon rakamlar', types: ['party', 'birthday'], solo: true, font: 'modern', opening: 'disco_party',
+      envelope: { envelope_color: '#25463B', paper_color: '#7A1E8C', ribbon_color: '#718CA2' },
+      palette: { background: '#0B0714', text: '#F1EAF7', heading: '#FFC9E4', hero_text: '#FFFFFF', details_background: '#150D24', memory_background: '#0B0714', memory_text: '#F1EAF7', badge_background: '#B0297A', badge_text: '#FFFFFF', button_background: '#FF9CCB', button_text: '#2A0A1C', countdown_background: '#0B0714', countdown_text: '#F1EAF7' } },
+    { id: 'disko-altin', name: 'Disko · Altın', note: 'Altın ışıklar; şık bir gece', types: ['party', 'new_year', 'birthday'], solo: true, font: 'modern', opening: 'disco_party',
+      envelope: { envelope_color: '#25463B', paper_color: '#C9973F', ribbon_color: '#718CA2' },
+      palette: { background: '#0D0906', text: '#F4ECDD', heading: '#F6D58F', hero_text: '#FFFFFF', details_background: '#19120A', memory_background: '#0D0906', memory_text: '#F4ECDD', badge_background: '#8A5F1C', badge_text: '#FFFFFF', button_background: '#F6D58F', button_text: '#1C1408', countdown_background: '#0D0906', countdown_text: '#F4ECDD' } },
+    { id: 'konser-mor', name: 'Konser · Mor', note: 'Sahne ışıkları, dev ekran ve kalabalık', types: ['concert', 'party'], solo: true, font: 'clean', opening: 'concert_stage',
+      envelope: { envelope_color: '#25463B', paper_color: '#5B2A8C', ribbon_color: '#718CA2' },
+      palette: { background: '#07050E', text: '#EFEAF7', heading: '#FFFFFF', hero_text: '#FFFFFF', details_background: '#120C20', memory_background: '#07050E', memory_text: '#EFEAF7', badge_background: '#7A3FC0', badge_text: '#FFFFFF', button_background: '#D9B3FF', button_text: '#1C0A30', countdown_background: '#07050E', countdown_text: '#EFEAF7' } },
+    { id: 'konser-amber', name: 'Konser · Amber', note: 'Sıcak sahne ışıkları; akustik ve caz geceleri', types: ['concert'], solo: true, font: 'clean', opening: 'concert_stage',
+      envelope: { envelope_color: '#25463B', paper_color: '#B3541E', ribbon_color: '#718CA2' },
+      palette: { background: '#0B0705', text: '#F6ECE2', heading: '#FFFFFF', hero_text: '#FFFFFF', details_background: '#1A110B', memory_background: '#0B0705', memory_text: '#F6ECE2', badge_background: '#A84A18', badge_text: '#FFFFFF', button_background: '#FFC078', button_text: '#241003', countdown_background: '#0B0705', countdown_text: '#F6ECE2' } },
+    { id: 'tebrik-cicek', name: 'Tebrik Kartı · Çiçek', note: 'Açılınca buket yükselir; anneler günü, teşekkür, geçmiş olsun', types: ['greeting'], solo: true, font: 'script', opening: 'greeting_card',
+      envelope: { envelope_color: '#25463B', paper_color: '#E9B7A6', ribbon_color: '#718CA2' },
+      palette: { background: '#FFFAF6', text: '#4A2F2C', heading: '#9A4A4A', hero_text: '#FFFFFF', details_background: '#F6E4DA', memory_background: '#FFFAF6', memory_text: '#4A2F2C', badge_background: '#9A4A4A', badge_text: '#FFFFFF', button_background: '#9A4A4A', button_text: '#FFFFFF', countdown_background: '#FFFAF6', countdown_text: '#4A2F2C' } },
+    { id: 'tebrik-kalp', name: 'Tebrik Kartı · Kalp', note: 'Güller ve saten kalpler; sevgililer günü, yıl dönümü', types: ['greeting'], solo: true, font: 'script', opening: 'greeting_card',
+      envelope: { envelope_color: '#25463B', paper_color: '#A3182C', ribbon_color: '#718CA2' },
+      palette: { background: '#FFF8F6', text: '#4A1F26', heading: '#8F1427', hero_text: '#FFFFFF', details_background: '#F8E0DC', memory_background: '#FFF8F6', memory_text: '#4A1F26', badge_background: '#8F1427', badge_text: '#FFFFFF', button_background: '#8F1427', button_text: '#FFFFFF', countdown_background: '#FFF8F6', countdown_text: '#4A1F26' } },
+    { id: 'tebrik-kutlama', name: 'Tebrik Kartı · Kutlama', note: 'Balonlar ve hediye kutusu; doğum günü, mezuniyet, yeni iş', types: ['greeting'], solo: true, font: 'script', opening: 'greeting_card',
+      envelope: { envelope_color: '#25463B', paper_color: '#24467A', ribbon_color: '#718CA2' },
+      palette: { background: '#F8FBFF', text: '#22344D', heading: '#24467A', hero_text: '#FFFFFF', details_background: '#E0EAF5', memory_background: '#F8FBFF', memory_text: '#22344D', badge_background: '#24467A', badge_text: '#FFFFFF', button_background: '#24467A', button_text: '#FFFFFF', countdown_background: '#F8FBFF', countdown_text: '#22344D' } },
     { id: 'perde-gece', name: 'Saten Perde · Gece', note: 'Gece mavisi saten; gala ve akşam davetleri', types: ['corporate', 'wedding', 'birthday', 'henna', 'circumcision', 'other'], font: 'classic', opening: 'satin_curtain',
       envelope: { envelope_color: '#25463B', paper_color: '#1E3058', ribbon_color: '#718CA2' },
       palette: { background: '#080E20', text: '#EEF0F6', heading: '#EBD3A0', hero_text: '#FFFFFF', details_background: '#080E20', memory_background: '#080E20', memory_text: '#EEF0F6', badge_background: '#3B5384', badge_text: '#FFFFFF', button_background: '#EBD3A0', button_text: '#10182C', countdown_background: '#080E20', countdown_text: '#EEF0F6' } },
@@ -113,19 +177,29 @@ window.LumaLooks = {
       palette: { background: '#FFFFFF', text: '#181818', heading: '#181818', hero_text: '#FFFFFF', details_background: '#F4F4F2', memory_background: '#FFFFFF', memory_text: '#181818', badge_background: '#151515', badge_text: '#FFFFFF', button_background: '#151515', button_text: '#FFFFFF', countdown_background: '#151515', countdown_text: '#FFFFFF' } }
   ],
 
+  // What the name field suggests, where "Ela'nın Doğum Günü" would be odd.
+  NAME_HINTS: {
+    corporate: 'Örn. Yıl Sonu Buluşması 2027', new_year: 'Örn. 2027\'ye Merhaba', halloween: 'Örn. Cadılar Gecesi',
+    party: 'Örn. Disko Gecesi', concert: 'Örn. Yaz Konseri', travel: 'Örn. Ege Turu', greeting: 'Örn. Canım Annem'
+  },
+
   // Openings made for one kind of event; every other opening suits all of them.
   ONLY_FOR: {
     event_badge: 'corporate', birthday_cake: 'birthday', fireworks: 'birthday', princess_castle: 'birthday',
-    race_track: 'birthday', forest_party: 'birthday', gold_balloons: 'birthday'
+    race_track: 'birthday', forest_party: 'birthday', gold_balloons: 'birthday',
+    new_year_party: 'new_year', halloween_night: 'halloween', space_trip: ['birthday', 'party'], baby_balloon: 'baby_shower',
+    travel: 'travel', disco_party: ['party', 'new_year', 'birthday'], concert_stage: ['concert', 'party'], greeting_card: 'greeting'
   },
   // The looks made for this event type, and nothing else. A look already chosen stays in the list,
   // at its end, so the owner still sees what the invitation wears after changing the event type.
   forType(eventType, current = '') {
     const fits = look => look.types.includes(eventType), chosen = this.find(current);
-    const looks = this.LOOKS.filter(fits).map(look => ({ ...look, fits: true }));
+    // What was made for this very event comes before what suits several.
+    const own = look => Boolean(this.ONLY_FOR[look.opening]);
+    const looks = this.LOOKS.filter(fits).sort((a, b) => own(b) - own(a)).map(look => ({ ...look, fits: true }));
     return chosen && !fits(chosen) ? [...looks, { ...chosen, fits: false }] : looks;
   },
-  suits(opening, eventType) { return !this.ONLY_FOR[opening] || this.ONLY_FOR[opening] === eventType; },
+  suits(opening, eventType) { return !this.ONLY_FOR[opening] || [this.ONLY_FOR[opening]].flat().includes(eventType); },
   find(id) { return this.LOOKS.find(look => look.id === id) || null; },
 
   init() {
@@ -149,9 +223,10 @@ window.LumaLooks = {
   },
 
   // A picture of the opening this look sets up (assets/images/looks, one per look). A look that also suits
-  // couples has a second picture for company events and birthdays, without two people's names on it.
+  // couples has a second picture for company events and birthdays, without two people's names on it; the picture of
+  // a "solo" look never shows two names.
   pictureOf(look, eventType) {
-    const own = look.types.length > 1 && look.types.includes(eventType) && ['corporate', 'birthday'].includes(eventType);
+    const own = !look.solo && look.types.length > 1 && look.types.includes(eventType) && ['corporate', 'birthday'].includes(eventType);
     return own ? `${look.id}-${eventType}` : look.id;
   },
   swatch(look, eventType) {
@@ -172,7 +247,7 @@ window.LumaLooks = {
     const grid = document.getElementById('lookGrid'); if (!grid) return;
     const type = document.getElementById('eventTypeSelect').value || 'wedding';
     const name = document.getElementById('contentCoupleNames');
-    if (name) name.placeholder = type === 'corporate' ? 'Örn. Yıl Sonu Buluşması 2027' : 'Örn. Ela\'nın Doğum Günü';
+    if (name) name.placeholder = this.NAME_HINTS[type] || 'Örn. Ela\'nın Doğum Günü';
     const current = document.getElementById('lookInput').value;
     grid.innerHTML = this.forType(type, current).map(look => `<button type="button" class="look-option${look.id === current ? ' selected' : ''}" data-look="${look.id}" role="listitem" aria-pressed="${look.id === current}">${this.swatch(look, type)}<span class="look-body">${look.fits ? '' : '<span class="look-badge">Şu anki görünümünüz</span>'}<strong>${look.name}</strong><small>${look.note}</small></span><span class="look-check" aria-hidden="true"></span></button>`).join('');
     const stickers = document.querySelector('.look-stickers-field');
@@ -196,6 +271,7 @@ window.LumaLooks = {
     setting('opening_background_color', look.backdrop?.background || '');
     setting('opening_text_color', look.backdrop?.text || '');
     document.getElementById('lookInput').value = look.id;
+    if (look.trip) setting('trip', look.trip);
     setting('stickers', window.LumaLookStickers?.has(look.id) ? 'look' : 'none');
     LumaPresentation.apply(LumaPresentation.readEditor());
     // Tell the progress steps and the preview that both stages changed.

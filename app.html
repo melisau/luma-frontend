@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/css/ceremony-opening.css?v=letter-2" />
   <link rel="stylesheet" href="/css/scenes.css?v=badge-1" />
   <link rel="stylesheet" href="/css/scenes-birthday.css?v=hover-1" />
+  <link rel="stylesheet" href="/css/scenes-party.css?v=1" />
   <link rel="stylesheet" href="/css/look-stickers.css?v=1" />
   <link rel="stylesheet" href="/css/gate-portrait.css?v=sweet-2" />
   <link rel="stylesheet" href="/css/ui.css?v=8" />
@@ -140,7 +141,7 @@
         <a class="brand guest-draft-home" href="/" aria-label="Liora ana sayfaya dön"><span>Liora</span></a>
         <div class="editor-heading"><div><p class="eyebrow">Davetiye yönetimi</p><h1>Davetiyeni özelleştir</h1></div><div class="editor-heading-actions"><div class="guest-draft-auth-actions"><button id="guestDraftLoginBtn" type="button">Giriş yap</button><button id="guestDraftRegisterBtn" type="button">Kayıt ol</button></div><button id="editorPreviewBtn" class="ghost-btn" type="button"><i data-icon="eye"></i>Canlı önizleme</button></div></div>
         <form id="inviteEditorForm" class="editor-grid">
-          <section class="editor-panel opening-style-panel"><div class="editor-panel-head"><span>1</span><div><h2>Zarf ve açılış</h2><p>Misafirlerinizi nasıl karşılamak istersiniz? Yandaki önizleme bu bölümde açılışı gösterir.</p></div></div><label class="editor-field"><span>Açılış deneyimi</span><select id="openingStyle"><option value="classic">Klasik · Davetiyeyi doğrudan göster</option><option value="envelope" selected>Mühürlü Zarf · Tek dokunuşla aç</option><option value="arch_doors">Kemerli Kapı · Kâğıt kapılar, kaydırdıkça ilerler</option><option value="satin_curtain">Saten Perde · Kaydırdıkça sahne ışıkları</option><option value="postage_stamp">Pul · Fotoğraf pula dönüşür, kartlar üst üste gelir</option><option value="event_badge">Yaka Kartı · Kurumsal etkinlik, addan oluşan desen</option><option value="birthday_cake">Pasta · Mumlar üflenir</option><option value="fireworks">Havai Fişek · İsim kıvılcımlarla yazılır</option><option value="princess_castle">Prenses Şatosu · Açılan kâğıt şato</option><option value="race_track">Yarış Pisti · Araba davetiye boyunca gider</option><option value="forest_party">Orman · Yapraklar aralanır, çiçekler açar</option><option value="gold_balloons">Altın Balon · Hediye kutusundan yükselir</option></select></label><div class="envelope-customization"><label class="editor-field"><span>Zarf rengi</span><input type="color" id="envelope_color" value="#25463B"></label><label class="editor-field"><span>Kurdeleli kapak rengi</span><input type="color" id="paper_color" value="#fffdf7"></label><label class="editor-field"><span>Fiyonk / kurdele rengi</span><input type="color" id="ribbon_color" value="#718CA2"></label><label class="editor-field"><span>Mühür üzerindeki yazı</span><select id="seal_motif"><option value="original">Orijinal mühür · Yazısız</option><option value="monogram">Baş harfler</option></select></label><label class="editor-field seal-color-field"><span>Mühür yazısı rengi</span><input type="color" id="seal_color" value="#C9AA78"></label></div><p class="opening-description">Bu ayarlar yalnızca “Mühürlü Zarf” açılışında görünür. İlk zarfı ve kurdeleli kapağı mobil önizlemeden inceleyebilirsiniz.</p></section>
+          <section class="editor-panel opening-style-panel"><div class="editor-panel-head"><span>1</span><div><h2>Zarf ve açılış</h2><p>Misafirlerinizi nasıl karşılamak istersiniz? Yandaki önizleme bu bölümde açılışı gösterir.</p></div></div><label class="editor-field"><span>Açılış deneyimi</span><select id="openingStyle"><option value="classic">Klasik · Davetiyeyi doğrudan göster</option><option value="envelope" selected>Mühürlü Zarf · Tek dokunuşla aç</option><option value="arch_doors">Kemerli Kapı · Kâğıt kapılar, kaydırdıkça ilerler</option><option value="satin_curtain">Saten Perde · Kaydırdıkça sahne ışıkları</option><option value="postage_stamp">Pul · Fotoğraf pula dönüşür, kartlar üst üste gelir</option><option value="event_badge">Yaka Kartı · Kurumsal etkinlik, addan oluşan desen</option><option value="birthday_cake">Pasta · Mumlar üflenir</option><option value="fireworks">Havai Fişek · İsim kıvılcımlarla yazılır</option><option value="princess_castle">Prenses Şatosu · Açılan kâğıt şato</option><option value="race_track">Yarış Pisti · Araba davetiye boyunca gider</option><option value="forest_party">Orman · Yapraklar aralanır, çiçekler açar</option><option value="gold_balloons">Altın Balon · Hediye kutusundan yükselir</option><option value="new_year_party">Yılbaşı · Saat gece yarısını vurur</option><option value="halloween_night">Halloween · Balkabağının mumu yanar</option><option value="space_trip">Uzay · Roket Ay’dan kalkar</option><option value="baby_balloon">Bebek Balonu · Ayıcık bulutların arasından yükselir</option><option value="travel">Yolculuk · Bilet kopar, gezi başlar</option><option value="disco_party">Disko · Aynalı küre döner</option><option value="concert_stage">Konser · Sahne ışıkları yanar</option><option value="greeting_card">Tebrik Kartı · Açılan üç boyutlu kart</option></select></label><div class="envelope-customization"><label class="editor-field"><span>Zarf rengi</span><input type="color" id="envelope_color" value="#25463B"></label><label class="editor-field"><span>Kurdeleli kapak rengi</span><input type="color" id="paper_color" value="#fffdf7"></label><label class="editor-field"><span>Fiyonk / kurdele rengi</span><input type="color" id="ribbon_color" value="#718CA2"></label><label class="editor-field"><span>Mühür üzerindeki yazı</span><select id="seal_motif"><option value="original">Orijinal mühür · Yazısız</option><option value="monogram">Baş harfler</option></select></label><label class="editor-field seal-color-field"><span>Mühür yazısı rengi</span><input type="color" id="seal_color" value="#C9AA78"></label></div><p class="opening-description">Bu ayarlar yalnızca “Mühürlü Zarf” açılışında görünür. İlk zarfı ve kurdeleli kapağı mobil önizlemeden inceleyebilirsiniz.</p></section>
           <section class="editor-panel"><div class="editor-panel-head"><span>3</span><div><h2>Tarih ve saat</h2><p>Geri sayım ve davetiye detayları otomatik güncellenir.</p></div></div><label class="editor-field"><span>Etkinlik tarihi ve saati</span><input id="eventDateInput" type="datetime-local" required></label><div class="date-preview"><i data-icon="calendar"></i><div><small>Seçilen tarih</small><strong id="selectedDatePreview">Tarih seçilmedi</strong></div></div></section>
           <section class="editor-panel"><div class="editor-panel-head"><span>4</span><div><h2>Kapak görseli</h2><p>Yatay ve yüksek çözünürlüklü bir fotoğraf önerilir.</p></div></div><label id="coverDropzone" class="cover-dropzone"><input id="coverImageInput" type="file" accept="image/jpeg,image/png,image/webp" hidden><img id="coverPreview" src="/assets/images/wedding-hero.webp" alt="Seçilen kapak görseli önizlemesi"><span class="cover-overlay"><i data-icon="upload"></i><b>Görseli değiştir</b><small>JPG, PNG veya WebP · En fazla 3 MB</small></span></label><button id="resetCoverBtn" class="text-btn" type="button">Varsayılan görsele dön</button></section>
           <section class="editor-panel music-editor-panel"><div class="editor-panel-head"><span>5</span><div><h2>Arka plan müziği</h2><p>Misafirler davetiyeyi açtığında çalacak müziği seçin.</p></div></div><label id="musicDropzone" class="music-dropzone"><input id="musicFileInput" type="file" accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/ogg" hidden><i data-icon="upload"></i><div><b id="musicFileName">Müzik dosyası seç</b><small>MP3, M4A, WAV veya OGG · En fazla 15 MB</small></div></label><div id="musicAdminPreview" class="music-admin-preview hidden"><audio id="musicPreviewAudio" controls></audio><button id="removeMusicBtn" class="text-btn" type="button">Müziği kaldır</button></div></section>
@@ -265,7 +266,7 @@
     <div class="modal-card"><button class="modal-close" data-close-modal aria-label="Kapat">×</button><div id="modalContent"></div></div>
   </div>
   <script src="/js/config.runtime.js?v=1"></script>
-  <script src="/js/config.js?v=9"></script>
+  <script src="/js/config.js?v=10"></script>
   <script src="/js/event-data.js?v=small-fixes-1"></script>
   <script src="/js/upload.js?v=11"></script>
   <script src="/js/gallery.js?v=7"></script>
@@ -275,7 +276,8 @@
   <script src="/js/ceremony-opening.js?v=letter-2"></script>
   <script src="/js/envelope.js?v=curtain-2"></script>
   <script src="/js/scenes.js?v=hover-1"></script>
-  <script src="/js/scenes-birthday.js?v=hover-1"></script>
+  <script src="/js/scenes-birthday.js?v=party-1"></script>
+  <script src="/js/scenes-party.js?v=1"></script>
   <script src="/js/look-stickers.js?v=1"></script>
   <script src="/js/date-utils.js?v=1"></script>
   <script src="/js/rsvp-access.js?v=1"></script>
@@ -286,12 +288,12 @@
   <script src="/js/visual-layers.js?v=cover-1"></script>
   <script src="/js/gate-portrait.js?v=sweet-2"></script>
   <script src="/js/visual-editor.js?v=lowrisk-2"></script>
-  <script src="/js/presentation.js?v=sweet-2"></script>
+  <script src="/js/presentation.js?v=party-1"></script>
   <script src="/js/invitation-progress.js?v=steps-1"></script>
   <script src="/js/editor-preview.js?v=sweet-2"></script>
   <script src="/js/editor-steps.js?v=sweet-2"></script>
-  <script src="/js/looks.js?v=types-1"></script>
-  <script src="/js/wording.js?v=1"></script>
+  <script src="/js/looks.js?v=party-1"></script>
+  <script src="/js/wording.js?v=2"></script>
   <script src="/js/invite-sender.js?v=1"></script>
   <script src="/js/story-image.js?v=3"></script>
   <script src="/js/admin-session.js?v=1"></script>
@@ -300,8 +302,8 @@
   <script src="/js/app/03-guests.js?v=split-1"></script>
   <script src="/js/app/04-account.js?v=split-1"></script>
   <script src="/js/app/05-profile.js?v=cover-1"></script>
-  <script src="/js/app/06-editor.js?v=cover-1"></script>
+  <script src="/js/app/06-editor.js?v=party-1"></script>
   <script src="/js/app/07-invitation.js?v=onetap-2"></script>
   <script src="/js/modal-focus.js?v=1"></script>
-  <script src="/js/app-i18n.js?v=types-1"></script></body>
+  <script src="/js/app-i18n.js?v=party-1"></script></body>
 </html>
