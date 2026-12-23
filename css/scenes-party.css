@@ -45,7 +45,7 @@
 .garland-part>img{display:block;width:100%}
 .garland-part+.garland-part{display:none;position:absolute;top:0;left:-96%;width:100%}
 .garland-part+.garland-right{left:96%}
-@media(min-aspect-ratio:1/1){.garland{width:max(46vw,62svh)}.garland-part+.garland-part{display:block}}
+@media(min-aspect-ratio:1/1){.garland{width:max(37vw,52svh);top:-7svh}.newyear-opening .party-names{top:19svh}.newyear-opening .clock{--clock:46svh}.invitation[data-scene=newyear] .hero-copy{padding-top:24svh}.newyear-stage .clock{bottom:-22svh}.garland-part+.garland-part{display:block}}
 .garland .bauble{position:absolute;width:var(--s);translate:-50% 0;transform-origin:50% -10%}
 .bauble>img{display:block;width:100%}
 .clock{position:absolute;left:50%;aspect-ratio:1;width:var(--clock);translate:-50% 0}
@@ -61,7 +61,7 @@
 .newyear-stage .garland{transform:translateY(calc(var(--cover,0)*-9svh))}
 .bauble-row{--n:min(calc(82cqw/max(2,var(--count,2))),62cqh)}
 .bauble-row .bauble{position:relative;width:var(--n);container-type:inline-size;margin-inline:.6cqw;transform-origin:50% -70%;rotate:calc((.5 - var(--pin,.5))*(14deg - var(--i)*6deg));top:calc((var(--i) - .5)*3cqh)}
-.bauble-row .bauble::before{content:"";position:absolute;left:50%;bottom:98%;width:1.5px;height:14svh;background:linear-gradient(#e8c98200,#e8c982 60%)}
+.bauble-row .bauble::before{content:"";position:absolute;left:50%;bottom:98%;width:1.5px;height:9svh;background:linear-gradient(#e8c98200,#e8c982 60%)}
 .bauble-row b{position:absolute;inset:14% 0 0;display:grid;place-items:center;font:600 52cqw/1 'Playfair Display',Georgia,serif;font-variant-numeric:lining-nums;color:#fff6e0!important;text-shadow:0 1px 0 #0003,0 0 14px #0006}
 .bauble-row [data-color=altin] b,.bauble-row [data-color=gumus] b{color:#2a1c0a!important;text-shadow:0 1px 0 #ffffff66}
 .invitation[data-scene=newyear] .detail-grid article{margin:0 0 22px;padding:104px 22px 34px;border-radius:20px;background:color-mix(in srgb,var(--invite-details-background),#fff 7%)}
@@ -186,7 +186,7 @@
 @keyframes liftoff{0%{transform:none}6%{transform:translate(-2px,0)}10%{transform:translate(2px,-1px)}14%{transform:translate(-2px,0)}18%{transform:translate(2px,-1px)}22%{transform:translate(-1px,-2px);animation-timing-function:cubic-bezier(.62,0,.9,.55)}100%{transform:translate(0,-125svh)}}
 @keyframes float{from{translate:0 -6px}to{translate:0 8px}}
 
-@media(min-aspect-ratio:1/1){.moon-ground{width:110vw;bottom:auto;top:54svh}.space-stage .planet-satur{right:6vw}.space-stage .planet-moon{left:6vw}}
+@media(min-aspect-ratio:1/1){.moon-ground{width:110vw;bottom:auto;top:54svh}.space-stage .planet-satur{right:6vw}.space-stage .planet-moon{left:6vw}.landing .rocket{--rocket:14svh}}
 
 /* ---- Baby shower ---- */
 .baby-opening{--off:2.5s;--sky:#f6cfcb;--sky2:#fdeee6;color:#7a3f45;background:linear-gradient(var(--sky),var(--sky2) 72%)}
@@ -291,7 +291,7 @@
 .invitation[data-scene=tour] .party-pin h2{max-width:14ch}
 .invitation[data-scene=tour]:is([data-trip=seaside],[data-trip=history]) .party-pin h2{color:#fff;text-shadow:0 1px 20px #0b2a4080}
 .invitation[data-scene=tour]:not([data-trip=seaside],[data-trip=history]) .party-pin h2{text-shadow:0 1px 18px #ffffff80}
-@media(min-aspect-ratio:5/4){.ship{width:min(66vw,96svh)}.temple{width:max(100vw,120svh);bottom:calc(-1*max(0px,100vw*.555 - 74svh))}.trip-history .column{display:none}.beach{bottom:auto;top:calc(-1*max(0px,100vw*.62 - 78svh))}.parasol{bottom:auto;top:calc(100vw*.62 - 78svh + 40svh);width:50svh}.peaks{width:max(100vw,150svh);bottom:16svh}.cabin{width:15svh}}
+@media(min-aspect-ratio:5/4){.ship{width:min(66vw,96svh)}.temple{width:max(100vw,120svh);bottom:calc(-1*max(0px,100vw*.555 - 74svh))}.trip-history .column{display:none}.beach{bottom:auto;top:-15vw}.parasol{bottom:1svh;width:50svh}.party-pin .ship{left:74%}.party-pin .parasol{left:70%}.invitation[data-scene=baby] .party-pin .air-balloon{left:72%}.peaks{width:max(100vw,150svh);bottom:16svh}.cabin{width:15svh}}
 @media(prefers-reduced-motion:no-preference){
 .roll:not(.roll-firs){animation:roll var(--time) linear infinite}
 .bus-wheel{animation:wheel 1.6s linear infinite}
