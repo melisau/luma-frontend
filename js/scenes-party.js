@@ -588,6 +588,7 @@
       else if (video.src) go();
       else {
         video.preload = 'auto';
+        video.autoplay = !video.waiting;
         video.src = `${source}.mp4${CUT}`;
       }
     }).observe(video);
