@@ -572,18 +572,24 @@
     video.setAttribute('muted', '');
     video.setAttribute('playsinline', '');
     video.tabIndex = -1;
-    // The first picture is enough for a guest who wants less motion, is saving data or has a slow connection:
-    // a sharp picture is better than a film that keeps stopping.
+    // The first picture is enough for a guest who wants less motion, is saving data or has a very slow connection.
     const line = navigator.connection;
-    if (scenes.calm() || line?.saveData || /2g|3g/.test(line?.effectiveType || '')) return video;
-    // It is fetched when it is first seen and only runs while it can be seen.
+    if (scenes.calm() || line?.saveData || /2g/.test(line?.effectiveType || '')) return video;
+    // It is fetched when it is first seen, starts once enough of it is there to go on without stopping (until then
+    // its first picture stands still) and only runs while it can be seen.
+    let seen = false;
+    const go = () => {
+      if (seen && !video.waiting) video.play().catch(() => {});
+    };
+    video.addEventListener('canplaythrough', go);
     new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !video.src) {
+      seen = entry.isIntersecting;
+      if (!seen) video.pause();
+      else if (video.src) go();
+      else {
         video.preload = 'auto';
         video.src = `${source}.mp4${CUT}`;
       }
-      if (entry.isIntersecting && !video.waiting) video.play().catch(() => {});
-      else video.pause();
     }).observe(video);
     return video;
   };

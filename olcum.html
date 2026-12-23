@@ -3,13 +3,13 @@
 const q=new URLSearchParams(location.search),W0=+q.get('w')||1440,H0=+q.get('h')||760,load=+q.get('yuk')||0,base=q.get('c')?`../${q.get('c')}/`:'',o=document.getElementById('o');
 for(let k=0;k<(+q.get('isci')||0);k++)new Worker(URL.createObjectURL(new Blob(['for(;;);'])));
 const nap=t=>new Promise(r=>setTimeout(r,t));
-(async()=>{o.textContent=`${W0}x${H0} dpr ${devicePixelRatio} yuk ${load}ms isci ${q.get('isci')||0} cekirdek ${navigator.hardwareConcurrency} ${q.get('c')||'yeni'}\n`;
+(async()=>{o.textContent=`${W0}x${H0} dpr ${devicePixelRatio} yuk ${load}ms isci ${q.get('isci')||0} cekirdek ${navigator.hardwareConcurrency} ${q.get('c')||'yeni'} baglanti ${navigator.connection?.effectiveType} rtt ${navigator.connection?.rtt} hiz ${navigator.connection?.downlink}\n`;
 for(const s of q.get('s').split(',')){const i=document.createElement('iframe');i.style.cssText=`width:${W0}px;height:${H0}px;border:0;display:block`;const t0=performance.now();i.src=base+'app.html?ornek='+s;f.replaceChildren(i);
 await new Promise(r=>i.onload=r);const w=i.contentWindow,d=i.contentDocument,el=()=>performance.now()-t0;let open;while(!(open=d.querySelector('.scene-open')))await nap(20);const shown=el();
 let first=0;const vids=()=>[...d.querySelectorAll('.trip video')].filter(v=>v.src);for(let k=0;k<250&&!first;k++){const v=vids().find(v=>v.currentTime>0&&!v.paused);if(v)first=el();else await nap(20)}
 const run=async ms=>{const gaps=[];let last=0,go=true;const q0=vids().map(v=>[v,v.getVideoPlaybackQuality()]);const step=t=>{if(last)gaps.push(t-last);last=t;const e=performance.now()+load;while(performance.now()<e);if(go)w.requestAnimationFrame(step)};w.requestAnimationFrame(step);await nap(ms);go=false;let drop=0,tot=0;for(const v of vids()){const a=q0.find(x=>x[0]==v)?.[1],b=v.getVideoPlaybackQuality();drop+=b.droppedVideoFrames-(a?.droppedVideoFrames||0);tot+=b.totalVideoFrames-(a?.totalVideoFrames||0)}gaps.sort((a,b)=>a-b);return `${(1000/(gaps.reduce((a,b)=>a+b,0)/gaps.length)).toFixed(0)} kare/sn, en uzun ${gaps.at(-1).toFixed(0)}ms, >50ms ${gaps.filter(g=>g>50).length}/${gaps.length}, video ${tot} kare dusen ${drop}, oynayan ${vids().filter(v=>!v.paused).length}`};
 const a=await run(3000);open.click();const b=await run(3000),c=await run(4000);
-const r=w.performance.getEntriesByType('resource').filter(e=>/trip\/.*(mp4|webp)/.test(e.name)).map(e=>e.name.split('/').pop().split('?')[0]+' '+(e.encodedBodySize/1e6).toFixed(2)+'MB '+e.duration.toFixed(0)+'ms').join(', ');
+const r=w.performance.getEntriesByType('resource').filter(e=>/trip\/.*(mp4|webp)/.test(e.name)).map(e=>e.name.split('/').pop().split('?')[0]+' '+e.duration.toFixed(0)+'ms').join(', ');
 o.textContent+=`\n${s}: kapak ${shown.toFixed(0)}ms, video basladi ${first?first.toFixed(0)+'ms':'yok'}, boy ${vids()[0]?vids()[0].videoWidth+'x'+vids()[0].videoHeight:'-'}\n  kapali: ${a}\n  acilirken: ${b}\n  acik: ${c}\n  ${r}\n`}
 o.textContent+='\nBITTI';f.style.display='none'})();
 </script>
