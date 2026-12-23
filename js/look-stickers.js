@@ -89,17 +89,22 @@ window.LumaLookStickers = {
     this.attach(root);
   },
   measure(root) {
+    this.read(root)?.();
+  },
+  // Reads where the layers are and gives back the writing, so a scene can do its own reading in between.
+  read(root) {
     const screen = root.clientHeight,
       layers = [...root.querySelectorAll('.look-stickers')];
     if (!screen || !layers.length) return;
     const origin = root.getBoundingClientRect().top,
       calm = matchMedia('(prefers-reduced-motion: reduce)').matches,
       boxes = layers.map(layer => layer.getBoundingClientRect());
-    layers.forEach((layer, index) => {
-      const { top, height } = boxes[index],
-        pass = calm ? 0.5 : (origin + screen - top) / (screen + height);
-      layer.style.setProperty('--pass', Math.min(1, Math.max(0, pass)).toFixed(4));
-    });
+    return () =>
+      layers.forEach((layer, index) => {
+        const { top, height } = boxes[index],
+          pass = calm ? 0.5 : (origin + screen - top) / (screen + height);
+        layer.style.setProperty('--pass', Math.min(1, Math.max(0, pass)).toFixed(4));
+      });
   },
   attach(root) {
     this.stop?.();
@@ -111,9 +116,13 @@ window.LumaLookStickers = {
         this.measure(root);
       });
     };
-    root.addEventListener('scroll', queue, { passive: true });
+    // A scene follows the scroll already and moves the stickers along with the rest.
+    const led = Boolean(root.dataset.scene && root.sceneCleanup);
+    if (led) root.readStickers = () => this.read(root);
+    else root.addEventListener('scroll', queue, { passive: true });
     addEventListener('resize', queue);
     this.stop = () => {
+      delete root.readStickers;
       root.removeEventListener('scroll', queue);
       removeEventListener('resize', queue);
       cancelAnimationFrame(queued);

@@ -836,6 +836,15 @@ const SAMPLE_OTHERS = {
       'Uykusuz gecelerin, vazgeçmediğin sabahların karşılığı bugün. Seninle ne kadar gurur duyduğumuzu bilmeni istiyoruz.',
     signature: 'Ailen',
   },
+  'tebrik-resmi': {
+    ...SAMPLE_CARD,
+    names: 'Tebrikler Deniz',
+    tagline: 'Yeni görevin kutlu olsun',
+    storyTitle: 'Yeni bir başlangıç',
+    storyText:
+      'Bu göreve emeğinle, sabrınla ve titizliğinle geldin. Yeni işinde başarılarının devamını diliyor, seninle çalışmış olmaktan gurur duyuyoruz.',
+    signature: 'Çalışma arkadaşların',
+  },
 };
 function openSampleInvitation() {
   const set = (id, value) => {

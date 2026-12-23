@@ -423,9 +423,10 @@
 .card-opening[data-kind=kalp]{background:radial-gradient(90vmax 80vmax at 40% 24%,#fbeeec,#ecd0cc 70%,#dcb5b1)}
 .card-opening[data-kind=kutlama]{background:radial-gradient(90vmax 80vmax at 40% 24%,#eef3f8,#cfdcea 70%,#b5c6da)}
 .pop-table{--card:min(80vw,44svh);position:absolute;left:50%;width:var(--card);height:calc(var(--card)*.72);translate:-50% 0;perspective:calc(var(--card)*3.4);perspective-origin:50% -46%}
-.pop-card{--paper:#fffaf3;--ink:#9a4a4a;position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(0deg) rotateY(var(--turn,0deg))}
-.pop-card[data-card=kalp]{--paper:#fff6f4;--ink:#8f1427}
-.pop-card[data-card=kutlama]{--paper:#f8fbff;--ink:#24467a}
+.pop-card{--paper:#fffaf3;--ink:#9a4a4a;--shell:#efc9bd;--foil:linear-gradient(115deg,#f8e3ab,#c8963f 28%,#fff1c9 47%,#b98434 70%,#f1d28b);position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--card-spin)) rotateY(var(--card-turn))}
+.pop-card[data-card=resmi]{--paper:#f7f3e8;--ink:#23262b;--shell:#262b34}
+.pop-card[data-card=kalp]{--paper:#fff6f4;--ink:#8f1427;--shell:#a81f34}
+.pop-card[data-card=kutlama]{--paper:#f8fbff;--ink:#24467a;--shell:#2f5796}
 .pop-card>*{position:absolute;left:0;width:100%}
 :is(.pop-back,.pop-base,.pop-cover>*){background:url('/assets/images/paper/cotton-paper.webp') center/420px,var(--paper);background-blend-mode:multiply;border-radius:6px}
 .pop-base{top:0;height:100%;transform-origin:50% 0;transform:rotateX(66deg);box-shadow:0 34px 40px -10px #4a2f2c59}
@@ -433,28 +434,57 @@
 .pop-back{bottom:100%;height:100%;transform-origin:50% 100%;transform:rotateX(8deg);box-shadow:inset 0 -40px 50px -40px #4a2f2c40,0 6px 20px #4a2f2c26}
 .pop-photo{position:absolute;inset:7% 9%;border-radius:4px;background:center/cover;box-shadow:0 0 0 6px #fff,0 4px 16px #4a2f2c40}
 .pop-things{bottom:100%;height:100%;transform-style:preserve-3d;transform-origin:50% 100%;transform:translateY(4%) scaleY(var(--up,1))}
-.pop-things img{position:absolute;bottom:0;transform:translateX(-50%) translateZ(var(--z)) rotate(var(--r));filter:drop-shadow(0 10px 8px #4a2f2c33)}
+.pop-things>*{position:absolute;bottom:0;transform:translateX(-50%) translateZ(var(--z)) rotate(var(--r));filter:drop-shadow(0 10px 8px #4a2f2c33)}
 .pop-cover{top:0;height:100%;transform-origin:50% 0;transform-style:preserve-3d;display:none}
 .pop-cover>*{position:absolute;inset:0;backface-visibility:hidden}
 .pop-cover-inside{transform:rotateX(180deg)}
-.pop-cover-front{display:grid;place-items:center;align-content:center;gap:4%;box-shadow:inset 0 0 0 calc(var(--card)*.03) var(--paper),inset 0 0 0 calc(var(--card)*.034) color-mix(in srgb,var(--ink),#fff 40%)}
+/* The cover: coloured board, a foil line, a cream panel glued on it, and the flowers and the name on top. */
+.pop-cover>.pop-cover-front{display:grid;place-items:center;align-content:center;gap:3%;transform-style:preserve-3d;background-color:var(--shell);box-shadow:inset 0 1px 0 #ffffff59,0 18px 30px -14px #4a2f2c80}
+.pop-cover-front::before{content:"";position:absolute;inset:3.4% 2.5%;border:max(1.5px,calc(var(--card)*.005)) solid;border-image:var(--foil) 1;transform:translateZ(1px);backface-visibility:hidden}
+.pop-cover-front::after{content:"";position:absolute;z-index:-1;inset:8.5% 6.2%;border-radius:4px;background:url('/assets/images/paper/cotton-paper.webp') center/420px,var(--paper);background-blend-mode:multiply;box-shadow:0 2px 3px #0003,0 9px 16px -4px #0006;transform:translateZ(3px);backface-visibility:hidden}
+.pop-cover-front .pop-motif{width:56%;transform:translateZ(22px);backface-visibility:hidden}
+.pop-cover-front p{transform:translateZ(12px);backface-visibility:hidden}
+[data-card=resmi] .pop-cover-front::after{background:#1d2128;box-shadow:inset 0 0 0 1px #c8963f66,0 9px 16px -4px #000a}
+.pop-drawn svg{display:block;width:100%;overflow:visible}
+/* The back of the closed card, and the sheets in between. */
+:is(.pop-rear,.pop-sheet,.card-turn){display:none}
+.pop-rear{top:0;height:100%;padding:0 11%;box-sizing:border-box;place-items:center;align-content:center;gap:4.5%;text-align:center;border-radius:6px;background:url('/assets/images/paper/cotton-paper.webp') center/420px,var(--paper);background-blend-mode:multiply;color:var(--ink);transform:translateZ(-6px) rotateY(180deg);backface-visibility:hidden}
+.pop-rear::before{content:"";position:absolute;inset:4.6% 3.4%;border:max(1.5px,calc(var(--card)*.005)) solid;border-image:var(--foil) 1}
+.pop-rear .pop-motif{width:21%}
+.pop-rear p{margin:0;max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+.rear-tagline{font:500 clamp(15px,calc(var(--card)*.052),24px)/1.3 'Cormorant Garamond',Georgia,serif}
+.pop-rear .rear-title{font:400 clamp(25px,calc(var(--card)*.115),54px)/1.1 'Great Vibes',cursive}
+.rear-from{font:600 clamp(14px,calc(var(--card)*.047),21px)/1.3 'Cormorant Garamond',Georgia,serif}
+.pop-sheet{top:0;height:100%;border-radius:6px;background:color-mix(in srgb,var(--paper),#8a7464 calc(var(--n)*5%));transform:translateZ(calc(var(--n)*-1px))}
+[data-card=resmi] :is(.pop-cover-front p,.rear-title,.pop-base p){font-family:'Playfair Display',Georgia,serif;font-weight:500;letter-spacing:.01em}
+[data-card=resmi] .pop-cover-front p{font-size:clamp(21px,min(calc(var(--card)*.092),calc(var(--card)*1.45/var(--letters,14))),46px);color:#f3dca6}
+.pop-card[data-card=resmi] .rear-title{font-size:clamp(20px,calc(var(--card)*.072),36px)}
+[data-card=resmi] .pop-base p{font-size:clamp(17px,calc(var(--card)*.062),30px)}
 .pop-motif{position:relative;width:62%;aspect-ratio:1.55}
-.pop-motif img{position:absolute;height:auto;transform:translateX(-50%) rotate(var(--r));filter:drop-shadow(0 6px 6px #4a2f2c38)}
+.pop-motif>*{position:absolute;height:auto;transform:translateX(-50%) rotate(var(--r));filter:drop-shadow(0 6px 6px #4a2f2c38)}
 .pop-base::before{content:"";position:absolute;inset:4%;border:1px solid color-mix(in srgb,var(--ink),#0000 62%);border-radius:3px}
 /* The envelope it came in lies under the card. */
 .card-envelope{--card:min(80vw,44svh);position:absolute;left:50%;top:46%;width:calc(var(--card)*1.04);height:calc(var(--card)*.76);translate:-50% -50%;rotate:-7deg;border-radius:7px;background:url('/assets/images/paper/cotton-paper.webp') center/420px,var(--envelope,#d99a8b);background-blend-mode:multiply;box-shadow:0 26px 36px -14px #4a2f2c73}
 .envelope-flap{position:absolute;inset:0;border-radius:7px;background:linear-gradient(#0000001f,#0000 60%);clip-path:polygon(0 0,100% 0,50% 62%)}
-.card-opening[data-kind=kalp]{--envelope:#b9303f}.card-opening[data-kind=kutlama]{--envelope:#5f86bd}
+.card-opening[data-kind=resmi]{--envelope:#d9cba8;background:radial-gradient(90vmax 80vmax at 40% 24%,#f1efe9,#d5d2ca 70%,#b9b6af)}.card-opening[data-kind=kalp]{--envelope:#b9303f}.card-opening[data-kind=kutlama]{--envelope:#5f86bd}
 /* Petals, hearts and paper that drift down round the card. */
 .card-air{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .card-air i{position:absolute;top:calc(var(--y)*1%);width:calc(17px*var(--s));height:calc(15px*var(--s));opacity:.85;background:var(--piece);rotate:calc(var(--y)*7deg)}
 .air-cicek i{--piece:linear-gradient(135deg,#fff,color-mix(in srgb,#efb3a4,#f3cdd2 calc(var(--c)*33%)));border-radius:82% 12% 70% 40%}
 .air-kalp i{--piece:color-mix(in srgb,#c22a3d,#f0a9b4 calc(var(--c)*33%));clip-path:path('M8.5 15C3 10.5 0 8 0 4.5A4.4 4.4 0 0 1 8.5 2.5 4.4 4.4 0 0 1 17 4.5C17 8 14 10.5 8.5 15Z');width:17px;height:15px;scale:var(--s)}
+.air-resmi i{--piece:linear-gradient(120deg,#f6dfa6,#b98434);width:calc(4px*var(--s));height:calc(13px*var(--s));border-radius:1px}
 .air-kutlama i{--piece:color-mix(in srgb,#d8ab4e,#5f8fd0 calc(var(--c)*33%));width:calc(9px*var(--s));height:calc(15px*var(--s));border-radius:2px}
 .pop-cover-front p{margin:0;padding:0 9%;font:400 clamp(26px,min(calc(var(--card)*.15),calc(var(--card)*2.1/var(--letters,14))),64px)/1.05 'Great Vibes',cursive;color:var(--ink)}
 /* Closed: the cover lies on the card, seen from above. It turns up and becomes the back. */
 .card-opening .pop-table{top:46%}
-.card-opening .pop-cover{display:block;transform:rotateX(0deg)}
+.card-opening .pop-table{touch-action:none;cursor:grab}
+.card-opening .pop-card{--card-tilt:16deg;transform:rotateX(var(--card-tilt)) rotateY(var(--card-turn));transition:--card-turn .95s cubic-bezier(.4,.05,.2,1),--card-tilt .8s,rotate .5s}
+.pop-card.is-held.is-held{transition:none}
+.card-opening .pop-sheet{display:block}.card-opening .pop-rear{display:grid}
+.card-opening .card-turn{display:block;position:absolute;z-index:7;left:50%;bottom:calc(max(4svh,env(safe-area-inset-bottom)) + 58px);translate:-50% 0;min-height:44px;padding:0 22px;border:1.5px solid #0000;border-radius:99px;font:600 15px/1 'Manrope',Arial,sans-serif;white-space:nowrap;color:#3a2523;background:#fffc;cursor:pointer}
+.card-opening .card-turn:focus-visible{outline:2px solid #3a2523;outline-offset:3px}
+.card-opening.is-open .card-turn{visibility:hidden}
+.card-opening .pop-cover{display:block;transform:translateZ(1px) rotateX(0deg)}
 .card-opening .pop-back{display:none}
 .card-opening .pop-base{transform:none}
 .card-opening .pop-things{--up:0;opacity:0}
@@ -465,7 +495,10 @@
 .invitation[data-scene=card] :is(.hero-rsvp,.hero-date,.hero-place){display:none}
 .invitation[data-scene=card] .invite-hero{background:radial-gradient(90vmax 80vmax at 40% 20%,#fff,color-mix(in srgb,var(--invite-background),var(--invite-details-background) 50%) 60%,var(--invite-details-background))}
 .invitation[data-scene=card] .hero-copy h1{font-family:'Great Vibes',cursive;font-weight:400;letter-spacing:0;line-height:1.08;font-size:clamp(46px,min(17vw,calc(560vw/var(--letters,20)),11svh),116px)}
-.card-stage .pop-table{--card:min(71vw,46svh);top:62svh;--turn:calc(var(--lean,0)*1deg + var(--cover,0)*-16deg)}
+.card-stage .pop-table{pointer-events:auto;touch-action:pan-y;cursor:grab}
+.card-stage .pop-card{--card-turn:calc(var(--cover,0)*-16deg);transition:--card-spin .9s cubic-bezier(.2,1.2,.4,1)}
+.invitation[data-scene=card][data-kind=resmi] .hero-copy h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(34px,min(11vw,calc(400vw/var(--letters,20)),9svh),84px)}
+.card-stage .pop-table{--card:min(71vw,46svh);top:62svh}
 .invitation[data-scene=card] .story-section{padding:26svh 44px 24svh;overflow:clip;background:linear-gradient(var(--invite-details-background),var(--invite-background))}
 .invitation[data-scene=card] .story-section::before{content:"";position:absolute;z-index:0;inset:13svh max(16px,calc(50% - 290px)) 11svh;border-radius:8px;background:url('/assets/images/paper/cotton-paper.webp') center/420px,#fffdf8;background-blend-mode:multiply;box-shadow:inset 0 0 0 9px #fffdf8,inset 0 0 0 10px color-mix(in srgb,var(--invite-heading),#0000 55%),0 34px 50px -30px #4a2f2c99}
 .invitation[data-scene=card] .story-section>*{position:relative;z-index:1}
@@ -478,12 +511,15 @@
 .photo-print{width:min(74vw,400px);margin:12svh auto 0;padding:14px 14px 54px;background:#fff;box-shadow:0 30px 50px -24px #4a2f2c80,0 2px 6px #4a2f2c1f;transform:rotate(calc((var(--pass,.5) - .5)*-9deg - 2deg))}
 .photo-print i{display:block;aspect-ratio:4/5;background:center/cover}
 @media(prefers-reduced-motion:no-preference){
-.card-opening.is-open .pop-card{transition:transform 1.5s cubic-bezier(.5,0,.2,1)}
+.card-opening.is-open .pop-card{--card-tilt:0deg}
+/* The sway is a plain rotation, so the graphics card does it and nothing is worked out again per frame. */
+.card-opening .pop-card{animation:card-sway-wide 5s ease-in-out infinite alternate}
+.card-opening.is-open :is(.pop-rear,.pop-sheet){opacity:0;transition:opacity .2s .75s}
 .card-opening.is-open .pop-base{transform:rotateX(66deg);transition:transform 1.5s cubic-bezier(.5,0,.2,1) .15s}
-.card-opening.is-open .pop-cover{transform:rotateX(170deg);transition:transform 1.5s cubic-bezier(.5,0,.2,1) .1s}
+.card-opening.is-open .pop-cover{transform:translateZ(1px) rotateX(170deg);transition:transform 1.5s cubic-bezier(.5,0,.2,1) .1s}
 .card-opening.is-open .pop-table{translate:-50% calc(var(--card)*.36);transition:translate 1.5s cubic-bezier(.5,0,.2,1)}
 .card-opening.is-open .pop-things{--up:1;opacity:1;transition:transform 1.1s cubic-bezier(.3,1.35,.5,1) .95s,opacity .2s .95s}
-.card-stage .pop-table{animation:lean 7s ease-in-out infinite alternate}
+.card-stage .pop-card{animation:card-sway 7s ease-in-out infinite alternate}
 .invitation[data-scene=card]{--late:2.6s}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -492,5 +528,9 @@
 .card-opening.is-open .card-envelope{opacity:0;transform:translateY(30svh)}
 }
 @keyframes drift-down{to{transform:translate(calc((var(--c) - 1.5)*26px),108svh) rotate(calc(260deg + var(--c)*60deg))}}
-@property --lean{syntax:'<number>';inherits:true;initial-value:0}
-@keyframes lean{from{--lean:-7}to{--lean:7}}
+/* Names of their own: other looks use --turn, --spin and --tilt with other units. */
+@property --card-turn{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --card-spin{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --card-tilt{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes card-sway{from{rotate:y -7deg}to{rotate:y 7deg}}
+@keyframes card-sway-wide{from{rotate:y -9deg}to{rotate:y 9deg}}

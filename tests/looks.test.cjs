@@ -17,7 +17,7 @@ test('every look sets a full, valid palette, envelope and a known font',()=>{
   for(const type of look.types)assert.ok(Object.hasOwn(looks.EVENT_TYPES,type),`${look.id}:${type}`);
  }
 });
-const NEW_TYPES={new_year:2,halloween:2,party:4,concert:2,travel:5,greeting:3};
+const NEW_TYPES={new_year:2,halloween:2,party:4,concert:2,travel:5,greeting:4};
 test('every event type lists only the looks made for it, and enough of them',()=>{
  for(const type of Object.keys(looks.EVENT_TYPES)){
   const listed=looks.forType(type);

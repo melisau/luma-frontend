@@ -3,7 +3,7 @@
    paints what a style sheet cannot; css/scenes-party.css decides what moves. */
 (() => {
   const scenes = window.LumaScenes,
-    { make, fit, animate, join, party, stage, digitRow, confetti, burst, between } =
+    { make, fit, animate, join, party, stage, digitRow, confetti, burst, between, pinned } =
       window.LumaBirthday.kit,
     { closest } = window.LumaBirthday,
     IMAGES = '/assets/images/opening/party/',
@@ -159,10 +159,11 @@
       pin.append(garland(root.dataset.kind));
     },
     // The fireworks follow the scroll position, forwards and backwards.
-    drive(root) {
+    drive(root, screen, origin) {
       root.querySelector('.bauble-row')?.build?.();
       const canvas = root.querySelector('.party-canvas'),
-        pin = Number(root.querySelector('.scene-reply')?.style.getPropertyValue('--pin') || 0);
+        reply = root.querySelector('.scene-reply'),
+        pin = reply ? Number(pinned(reply, screen, origin).toFixed(4)) : 0;
       if (!canvas || pin === canvas.shown) return;
       canvas.shown = pin;
       const { context, width, height } = fit(canvas, 1.25),
@@ -416,7 +417,10 @@
     drive(root) {
       root.querySelector('.moon-row')?.build?.();
       const length = root.scrollHeight - root.clientHeight;
-      if (length > 0) root.style.setProperty('--far', (root.scrollTop / length).toFixed(4));
+      if (length > 0)
+        root
+          .querySelector('.space-sky')
+          ?.style.setProperty('--far', (root.scrollTop / length).toFixed(4));
     },
   });
 
@@ -980,7 +984,58 @@
   /* ---------- Tebrik kartı: a pop-up card with the sender's photo and words ---------- */
 
   const cardKind = appearance =>
-    closest(appearance, { cicek: '#E9B7A6', kalp: '#A3182C', kutlama: '#24467A' });
+    closest(appearance, { cicek: '#E9B7A6', kalp: '#A3182C', kutlama: '#24467A', resmi: '#23262B' });
+  // The formal card is cut from graphite and gold paper; its pictures are drawn here.
+  let drawn = 0;
+  const DRAWN = {
+    fan: gold => {
+      const at = (turn, far) =>
+          `${(100 - Math.cos(turn) * far).toFixed(1)} ${(120 - Math.sin(turn) * far).toFixed(1)}`,
+        step = Math.PI / 15,
+        ray = index =>
+          `<path fill="${index % 2 ? '#2b303a' : gold}" d="M100 120L${at(index * step, 98)}A98 98 0 0 1 ${at((index + 1) * step, 98)}Z"/>`;
+      return `<svg viewBox="0 0 200 120">${list(15, ray).join('')}<g fill="none" stroke="#f7f1e2" stroke-width="1.400"><path d="M2 120A98 98 0 0 1 198 120"/><path stroke-width=".7" d="M10 120A90 90 0 0 1 190 120"/></g><path fill="#f7f1e2" d="M48 120A52 52 0 0 1 152 120Z"/><path fill="none" stroke="${gold}" stroke-width="1.600" d="M54 120A46 46 0 0 1 146 120"/></svg>`;
+    },
+    steps: gold =>
+      `<svg viewBox="0 0 200 120">${[
+        [8, 34],
+        [32, 52],
+        [56, 74],
+        [80, 104],
+        [104, 104],
+        [128, 74],
+        [152, 52],
+        [176, 34],
+      ]
+        .map(
+          ([x, high], index) =>
+            `<path fill="${index % 2 === (index > 3 ? 0 : 1) ? '#39404d' : '#4a5262'}" d="M${x - 4} 120V${120 - high}h24V120Z"/><path fill="${gold}" d="M${x - 4} ${120 - high}h24v3h-24Z"/><path stroke="${gold}" stroke-width=".9" d="M${x + 4} ${128 - high}V120M${x + 12} ${128 - high}V120"/>`,
+        )
+        .join('')}</svg>`,
+    laurel: gold => {
+      const branch = list(8, index => {
+        const turn = (index / 7) * 2.1 + 0.2,
+          x = 100 - Math.sin(turn) * 50,
+          y = 62 + Math.cos(turn) * 50,
+          way = 90 + (turn * 180) / Math.PI,
+          leaf = side =>
+            `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(way + side * 34).toFixed(0)})" d="M0 0C${7 * side + 5} 5 ${7 * side + 5} 14 0 21C${7 * side - 5} 14 ${7 * side - 5} 5 0 0Z"/>`;
+        return leaf(1) + leaf(-1);
+      }).join('');
+      const half = `<g fill="${gold}" stroke="#8a6526" stroke-width=".5">${branch}</g>`;
+      return `<svg viewBox="0 0 200 120">${half}<g transform="matrix(-1 0 0 1 200 0)">${half}</g><path fill="${gold}" stroke="#8a6526" stroke-width=".6" d="M100 32l7.900 18.200 19.800 1.700-15 13 4.500 19.300L100 74l-17.200 10.200 4.500-19.300-15-13 19.800-1.700Z"/><path fill="#fff" fill-opacity=".3" d="M100 32v42l-17.200 10.200 4.500-19.300-15-13 19.800-1.700Z"/></svg>`;
+    },
+  };
+  const art = name => {
+    if (!DRAWN[name]) return pic(name);
+    const id = `foil${++drawn}`,
+      holder = make('pop-drawn');
+    holder.innerHTML = DRAWN[name](`url(#${id})`).replace(
+      '>',
+      ` aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F6DFA6"/><stop offset=".35" stop-color="#C99A45"/><stop offset=".55" stop-color="#FBECC2"/><stop offset="1" stop-color="#B07F33"/></linearGradient></defs>`,
+    );
+    return holder;
+  };
   // What stands up in the fold, from the back to the front: [picture, left %, width %, bottom %, depth, turn]
   const POPUPS = {
     cicek: () => [
@@ -1003,6 +1058,11 @@
       ['card/heart-altin', 30, 26, 16, 40, -10],
       ['../birthday/round-mavi', 70, 22, 14, 46, 5],
       ['../birthday/box-sampanya-closed', 50, 56, -9, 78, 0],
+    ],
+    resmi: () => [
+      ['fan', 50, 104, 0, 0, 0],
+      ['steps', 50, 78, 0, 36, 0],
+      ['laurel', 50, 74, 2, 78, 0],
     ],
   };
   // Petals, hearts or paper in the air around the card.
@@ -1033,14 +1093,100 @@
       ['../birthday/round-mavi', 77, 32, 6, 8],
       ['../birthday/round-altin', 50, 38, 14, 0],
     ],
+    resmi: [
+      ['fan', 50, 100, 0, 0],
+      ['laurel', 50, 62, -4, 0],
+    ],
   };
   const motif = kind =>
     make(
       `pop-motif motif-${kind}`,
       ...COVERS[kind].map(([name, x, wide, y, turn]) =>
-        styled(pic(name), `left:${x}%;width:${wide}%;bottom:${y}%;--r:${turn}deg`),
+        styled(art(name), `left:${x}%;width:${wide}%;bottom:${y}%;--r:${turn}deg`),
       ),
     );
+  const line = (className, text) =>
+    Object.assign(document.createElement('p'), { className, textContent: text });
+  const written = selector => {
+    const element = document.querySelector(selector);
+    return element && !element.classList.contains('hidden') ? element.textContent.trim() : '';
+  };
+  // The closed card has a back too, with who it is from.
+  const rear = kind => {
+    const side = make('pop-rear', motif(kind)),
+      words = [
+        ['rear-tagline', written('#inviteTagline')],
+        ['rear-title', written('#storyTitle') || written('#story h2')],
+        ['rear-from', written('.signature')],
+      ];
+    side.append(...words.filter(([, text]) => text).map(([className, text]) => line(className, text)));
+    return side;
+  };
+  // Lets a finger or the mouse turn the card. A drag is not a tap, so it does not open it.
+  const turnable = (table, { free }) => {
+    const card = table.firstChild;
+    let from = null,
+      start = 0,
+      turn = 0,
+      dragged = false;
+    const show = value => card.style.setProperty(free ? '--card-turn' : '--card-spin', `${value.toFixed(1)}deg`);
+    table.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button) return;
+      from = event.clientX;
+      start = turn;
+      dragged = false;
+    });
+    table.addEventListener('pointermove', event => {
+      if (from !== null) follow(event);
+    });
+    const follow = event => {
+      const gone = event.clientX - from;
+      if (!dragged) {
+        if (Math.abs(gone) < 7) return;
+        dragged = true;
+        card.classList.add('is-held');
+        table.setPointerCapture?.(event.pointerId);
+      }
+      turn = free ? start + gone * 0.62 : Math.min(62, Math.max(-62, gone * 0.4));
+      show(turn);
+    };
+    const release = event => {
+      if (from === null) return;
+      // A quick flick ends further on than its last move.
+      if (event.type === 'pointerup') follow(event);
+      from = null;
+      card.classList.remove('is-held');
+      if (!dragged) return;
+      // It goes on to the side it was turned towards.
+      const lean = Math.sign(turn - start) * 60;
+      turn = free ? Math.round((turn + lean) / 180) * 180 : 0;
+      show(turn);
+    };
+    table.addEventListener('pointerup', release);
+    table.addEventListener('pointercancel', release);
+    table.addEventListener('dragstart', event => event.preventDefault());
+    table.addEventListener('touchmove', event => dragged && event.stopPropagation(), { passive: true });
+    table.addEventListener(
+      'click',
+      event => {
+        if (!dragged) return;
+        dragged = false;
+        event.stopPropagation();
+        event.preventDefault();
+      },
+      true,
+    );
+    return {
+      flip(way = 1) {
+        turn += way * 180;
+        show(turn);
+      },
+      face() {
+        turn = Math.round(turn / 360) * 360;
+        show(turn);
+      },
+    };
+  };
   const popUp = (kind, title, photo) => {
     const card = make('pop-card'),
       back = make('pop-back'),
@@ -1063,7 +1209,7 @@
       'pop-things',
       ...POPUPS[kind]().map(([name, x, wide, y, depth, turn], index) =>
         styled(
-          pic(name),
+          art(name),
           `left:${x}%;width:${wide}%;bottom:${y}%;--z:${depth}px;--r:${turn}deg;--i:${index}`,
         ),
       ),
@@ -1077,23 +1223,47 @@
   };
   join('greeting_card', 'card', {
     duration: 3300,
-    markup: '<button type="button" class="card-front scene-open"></button>',
+    markup: '<button type="button" class="card-front scene-open"></button><button type="button" class="card-turn"></button>',
     editor: {
       fields: ['paper_color'],
       paper: 'Kart çeşidi',
-      note: 'Davetiye değil, tebrik kartı: misafir karta dokunur, kapak açılır ve içinden üç boyutlu bir buket, kalpler ya da balonlar yükselir. Kapak fotoğrafınız kartın içinde durur, mesajınız altında okunur. Açık renk çiçek, kırmızı kalp, mavi kutlama kartı verir. Geri sayım, mekân ve katılım bölümleri bu kartta gösterilmez.',
+      note: 'Davetiye değil, tebrik kartı: misafir karta dokunur, kapak açılır ve içinden üç boyutlu bir buket, kalpler ya da balonlar yükselir. Kapak fotoğrafınız kartın içinde durur, mesajınız altında okunur. Misafir kartı açmadan önce çevirip arkasını da okuyabilir. Açık renk çiçek, kırmızı kalp, mavi kutlama, koyu gri resmi tebrik kartı verir. Geri sayım, mekân ve katılım bölümleri bu kartta gösterilmez.',
     },
     labels: {
       tr: labels('Kartı aç', 'Kartı açmak için dokunun', 'Sevgiyle'),
       en: labels('Open the card', 'Tap to open the card', 'With love'),
     },
-    front(layer, { name, appearance }) {
+    front(layer, { name, appearance, lang }) {
       const kind = cardKind(appearance);
       layer.dataset.kind = kind;
       layer.style.setProperty('--letters', Math.max(12, name.length));
+      const table = popUp(kind, name, ownPhoto()),
+        card = table.firstChild;
+      // Sheets between the cover and the back give the card its thickness.
+      card.prepend(...list(5, index => styled(make('pop-sheet'), `--n:${index + 1}`)), rear(kind));
       layer
         .querySelector('.scene-open')
-        .append(make('card-envelope', make('envelope-flap')), cardAir(kind), popUp(kind, name, ownPhoto()));
+        .append(make('card-envelope', make('envelope-flap')), cardAir(kind), table);
+      layer.card = turnable(table, { free: true });
+      const button = layer.querySelector('.card-turn');
+      button.textContent = lang === 'en' ? 'Turn the card over' : 'Kartı çevir';
+      button.addEventListener('click', event => {
+        event.stopPropagation();
+        layer.card.flip();
+      });
+      layer.addEventListener('keydown', event => {
+        const way = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (way && !layer.classList.contains('is-open')) layer.card.flip(way);
+      });
+    },
+    open(layer) {
+      layer.card.face();
+      // The sway comes to rest from wherever it is.
+      const card = layer.querySelector('.pop-card');
+      card.style.rotate = getComputedStyle(card).rotate;
+      card.style.animation = 'none';
+      card.getBoundingClientRect();
+      card.style.rotate = 'y 0deg';
     },
     decorate(root, data, appearance) {
       const kind = cardKind(appearance);
@@ -1109,7 +1279,9 @@
         en: words('A note for you', '', '', 'What we have shared', 'Leave a photo of your own.'),
       });
       root.querySelector('.party-photo')?.remove();
-      stage(root, 'card-stage', cardAir(kind), popUp(kind, name, ownPhoto()));
+      const table = popUp(kind, name, ownPhoto());
+      stage(root, 'card-stage', cardAir(kind), table);
+      turnable(table, { free: false });
       // The note is written on a sheet of its own, with the same flowers, hearts or balloons laid on it.
       const story = root.querySelector('#story');
       for (const place of ['top', 'bottom']) {

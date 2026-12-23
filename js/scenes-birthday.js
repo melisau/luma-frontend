@@ -160,13 +160,14 @@
           section,
           pinned(section, screen, origin),
         ]);
+      // The theme's own part reads positions too, so it goes before anything is written.
+      drive?.call(this, root, screen, origin);
       for (const [section, box] of boxes)
         section.style.setProperty(
           '--pass',
           between(origin + screen - box.top, 0, screen + box.height).toFixed(4),
         );
       for (const [section, value] of pins) section.style.setProperty('--pin', value.toFixed(4));
-      drive?.call(this, root, screen, origin);
     };
     theme.still = function (root, screen) {
       for (const section of root.querySelectorAll(PASSING))
@@ -1114,6 +1115,36 @@
       image.src = `${IMAGES}castle/${kind}-${String(index).padStart(2, '0')}.webp`;
       return image;
     }));
+  // The closed card is drawn as lines, not taken from the film, so it is sharp on every screen. The
+  // points are those of the film's first picture (600 x 1068); it lies over that until the card opens.
+  const COVER_COLORS = {
+    pembe: ['#E796A8', '#D0708A', '#A84FA8'],
+    buz: ['#9DB4E2', '#7590CB', '#6A5BC4'],
+  };
+  const starPath = (x, y, size) =>
+    `M${Array.from({ length: 10 }, (_, index) => {
+      const turn = (index * Math.PI) / 5 - Math.PI / 2,
+        far = index % 2 ? size * 0.44 : size;
+      return `${(x + Math.cos(turn) * far).toFixed(1)} ${(y + Math.sin(turn) * far).toFixed(1)}`;
+    }).join('L')}Z`;
+  const castleCover = kind => {
+    const [light, deep, gem] = COVER_COLORS[kind],
+      ring = Array.from({ length: 24 }, (_, index) => {
+        const turn = (index * Math.PI) / 12;
+        return starPath(300 + Math.cos(turn) * 138, 503 + Math.sin(turn) * 138, index % 2 ? 4 : 7.5);
+      }).join(''),
+      corners = [[142, 292], [457, 292], [140, 776], [460, 776]]
+        .map(([x, y]) => starPath(x, y, 17))
+        .join(''),
+      diamond = x => `M${x} 490l11 20-11 20-11-20Z`;
+    const cover = make('castle-cover');
+    cover.innerHTML = `<svg viewBox="0 0 600 1068" aria-hidden="true"><defs><linearGradient id="castlePaper" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="${light}"/><stop offset="1" stop-color="${deep}"/></linearGradient><linearGradient id="castleFoil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FBE7B2"/><stop offset=".3" stop-color="#D3A24C"/><stop offset=".5" stop-color="#FFF3CF"/><stop offset=".72" stop-color="#C08D38"/><stop offset="1" stop-color="#F3D793"/></linearGradient><filter id="castleRaise" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="2" dy="4" stdDeviation="2.6" flood-color="#5b1f3c" flood-opacity=".42"/></filter></defs>
+<path fill="${deep}" d="M518 234l7 4 5 598-6 2Z"/><path fill="url(#castlePaper)" d="M83 234H518L524 838H78Z"/><path fill="none" stroke="#fff" stroke-opacity=".45" d="M83.500 235H517.500"/>
+<g fill="none" stroke="url(#castleFoil)"><path stroke-width="3.500" d="M104 254H497L501 818H99Z"/><path stroke-width="1.600" d="M114 264H487L490 807H110Z"/></g>
+<g fill="url(#castleFoil)" filter="url(#castleRaise)"><path d="${ring}"/><path d="${corners}"/></g>
+<g filter="url(#castleRaise)"><g fill="url(#castleFoil)" stroke="#fff3cf" stroke-width=".8" stroke-linejoin="round"><path d="M212 474L257 504 300 450 343 504 388 474 374 553H227Z"/><circle cx="300" cy="429" r="11.500"/><circle cx="212" cy="455" r="10"/><circle cx="388" cy="455" r="10"/></g><path fill="none" stroke="#9a6a22" stroke-opacity=".6" stroke-width="1.500" d="M229 541H372"/><path fill="#fff" d="${diamond(256)}${diamond(344)}"/><path fill="${gem}" d="${diamond(300)}"/><path fill="#fff" fill-opacity=".35" d="M300 490l11 20h-11ZM256 490l-11 20h11Z"/></g></svg>`;
+    return cover;
+  };
   join('princess_castle', 'castle', {
     duration: 3000,
     markup:
@@ -1150,16 +1181,39 @@
       }
       canvas.wanted = `${wanted}`;
       if (canvas.shown === `${index}`) return;
-      const image = frames[index];
-      canvas.width = image.naturalWidth;
-      canvas.height = image.naturalHeight;
-      canvas.getContext('2d').drawImage(image, 0, 0);
+      // The next pictures are unpacked beside the page, not while it moves. Only a few are kept: they are large.
+      const ready = (canvas.ready ||= new Map());
+      for (const [at, sheet] of ready) {
+        if (Math.abs(at - index) < 6) continue;
+        sheet.close?.();
+        ready.delete(at);
+      }
+      if (window.createImageBitmap)
+        for (let at = index + 1; at < Math.min(FRAMES, index + 5); at++) {
+          if (ready.has(at) || !frames[at].complete || !frames[at].naturalWidth) continue;
+          ready.set(at, {});
+          fetch(frames[at].src)
+            .then(answer => answer.blob())
+            .then(createImageBitmap)
+            .then(sheet => (ready.has(at) ? ready.set(at, sheet) : sheet.close()))
+            .catch(() => ready.delete(at));
+        }
+      const image = frames[index],
+        sheet = ready.get(index);
+      if (canvas.width !== image.naturalWidth || canvas.height !== image.naturalHeight) {
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+      }
+      const context = canvas.getContext('2d');
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(sheet?.width ? sheet : image, 0, 0);
       canvas.shown = `${index}`;
     },
     front(layer, { name, appearance }) {
       layer.dataset.kind = castleKind(appearance);
       layer.querySelector('.party-names').textContent = name;
       this.paint(layer.querySelector('canvas'), loadCastle(layer.dataset.kind), 0);
+      layer.querySelector('.castle-front').append(castleCover(layer.dataset.kind));
     },
     open(layer, invitation, calm) {
       const canvas = layer.querySelector('canvas'),
@@ -1400,7 +1454,7 @@
       // A table of where the road is at every height, so scrolling only has to look things up.
       const line = svg.querySelector('.road-top'),
         total = line.getTotalLength(),
-        steps = Math.min(900, Math.ceil(total / 12)),
+        steps = Math.min(500, Math.ceil(total / 24)),
         table = [];
       for (let index = 0; index <= steps; index++) {
         const point = line.getPointAtLength((total * index) / steps);
@@ -1424,10 +1478,15 @@
         this.lay(root, screen);
         root.roadKey = `${root.clientWidth}/${root.scrollHeight}/${screen}`;
         root.carAt = null;
+        const start = origin - root.scrollTop;
+        root.stops = [...root.querySelectorAll('.scene-line')].map(line => [
+          line,
+          line.getBoundingClientRect().top - start,
+        ]);
       }
       const { from, to } = root.road,
         far = Math.max(1, root.scrollHeight - screen),
-        moved = root.scrollTop,
+        moved = (root.moved = root.scrollTop),
         // The car starts under the name and is a little further up the screen as the page goes on.
         middle = moved + screen * (0.7 - 0.18 * between(moved, 0, far)),
         // Where the road crosses the page the car sets off a little early and arrives a little late,
@@ -1489,21 +1548,18 @@
       root.carAt = length;
       const { table, step } = root.road,
         road = root.querySelector('.road'),
-        moved = root.scrollTop,
-        origin = root.getBoundingClientRect().top,
+        moved = root.moved,
         at = clamp(length / step, 0, table.length - 1),
         low = Math.min(table.length - 2, Math.floor(at)),
         [from, to] = [table[low], table[low + 1]],
         y = from[0] + (to[0] - from[0]) * (at - low),
         x = from[1] + (to[1] - from[1]) * (at - low),
-        a = table[Math.max(0, low - 2)],
-        b = table[Math.min(table.length - 1, low + 3)],
+        a = table[Math.max(0, low - 1)],
+        b = table[Math.min(table.length - 1, low + 2)],
         turn = (Math.atan2(b[1] - a[1], b[0] - a[0]) * -180) / Math.PI;
       road.querySelector('.car').style.transform =
         `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) rotate(${(180 + turn).toFixed(2)}deg)`;
-      root.style.setProperty('--car', (y - moved).toFixed(1));
-      for (const line of root.querySelectorAll('.scene-line'))
-        line.classList.toggle('is-passed', line.getBoundingClientRect().top - origin < y - moved);
+      for (const [line, top] of root.stops) line.classList.toggle('is-passed', top < y);
     },
     still(root, screen) {
       this.drive(root, screen, root.getBoundingClientRect().top);

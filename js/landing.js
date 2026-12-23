@@ -32,6 +32,12 @@
     near.unobserve(target); target.preload = 'auto';
   }), { threshold: 0.5 });
   document.querySelectorAll('.theme-film').forEach(film => near.observe(film));
+  // The covers of the other rows load only when their row is chosen, just before they come into view.
+  const covers = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    covers.unobserve(target); target.poster = target.dataset.poster;
+  }), { rootMargin: '400px 600px' });
+  document.querySelectorAll('[data-poster]').forEach(film => covers.observe(film));
   const tabs = [...document.querySelectorAll('.theme-tabs [role=tab]')];
   // One row per event type. The arrows show only when the row is wider than the screen.
   const railButtons = document.querySelector('.rail-buttons');
