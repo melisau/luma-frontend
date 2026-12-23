@@ -556,28 +556,43 @@
     history: 'tarih',
     winter: 'kis',
   };
+  // The names stay while the browser keeps pictures for a month, so a new cut raises the number.
+  const CUT = '?v=2';
   const cut = name =>
     `${IMAGES}trip/${name}${matchMedia('(min-aspect-ratio:1/1)').matches ? '-genis' : ''}`;
   const film = mode => {
     const video = document.createElement('video'),
       source = cut(SHOTS[mode]);
-    Object.assign(video, { muted: true, loop: true, playsInline: true, poster: `${source}.webp` });
+    Object.assign(video, {
+      muted: true,
+      loop: true,
+      playsInline: true,
+      poster: `${source}.webp${CUT}`,
+    });
     video.setAttribute('muted', '');
     video.setAttribute('playsinline', '');
     video.tabIndex = -1;
-    // The first picture is enough for a guest who wants less motion or is saving data.
-    if (scenes.calm() || navigator.connection?.saveData) return video;
-    video.preload = 'auto';
-    video.src = `${source}.mp4`;
-    // It only runs while it can be seen.
+    // The first picture is enough for a guest who wants less motion, is saving data or has a slow connection:
+    // a sharp picture is better than a film that keeps stopping.
+    const line = navigator.connection;
+    if (scenes.calm() || line?.saveData || /2g|3g/.test(line?.effectiveType || '')) return video;
+    // It is fetched when it is first seen and only runs while it can be seen.
     new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) video.play().catch(() => {});
+      if (entry.isIntersecting && !video.src) {
+        video.preload = 'auto';
+        video.src = `${source}.mp4${CUT}`;
+      }
+      if (entry.isIntersecting && !video.waiting) video.play().catch(() => {});
       else video.pause();
     }).observe(video);
     return video;
   };
   const photo = name =>
-    Object.assign(new Image(), { src: `${cut(name)}.webp`, alt: '', className: 'trip-photo' });
+    Object.assign(new Image(), {
+      src: `${cut(name)}.webp${CUT}`,
+      alt: '',
+      className: 'trip-photo',
+    });
   // The coach is met on the road: its photograph is on the ticket's side and at the end, the drive in between.
   const trip = (mode, parked = false) =>
     make(
@@ -634,14 +649,20 @@
       if (/^#[0-9a-f]{6}$/i.test(appearance.paper_color || ''))
         layer.style.setProperty('--ticket', appearance.paper_color);
     },
-    // The invitation's film goes on from the picture the opening has reached, and starts on the guest's tap
-    // where a phone does not let it start by itself.
+    // One film at a time keeps a phone smooth: the ticket lies on the invitation's own film, which simply goes on
+    // when it is torn. The coach still stands on its photograph, so its drive waits for the tap.
+    ready(layer) {
+      const film = document.querySelector('#invitation .tour-stage video');
+      if (!film) return;
+      if (layer.dataset.trip === 'bus') film.waiting = true;
+      else layer.querySelector('.trip').remove();
+    },
+    // The tap also starts the film where a phone does not let it start by itself.
     open(layer, invitation) {
-      const seen = layer.querySelector('video'),
-        next = invitation?.querySelector('.tour-stage video');
-      if (!next?.src) return;
-      if (seen?.src) next.currentTime = seen.currentTime;
-      for (const video of [seen, next]) video?.play().catch(() => {});
+      const film = invitation?.querySelector('.tour-stage video');
+      if (!film) return;
+      film.waiting = false;
+      if (film.src) film.play().catch(() => {});
     },
     decorate(root, data) {
       const mode = tripOf();

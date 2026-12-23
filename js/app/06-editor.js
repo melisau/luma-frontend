@@ -565,7 +565,7 @@ document.getElementById('inviteEditorForm').onsubmit = async e => {
 
 // The landing page's sample invitations (/app.html?ornek=kapi): a filled-in draft that opens the way a guest
 // sees it, in the look the visitor picked.
-// Nothing is saved; closing the preview leaves the sample in the editor to start from.
+// Nothing is saved. Closing it leads back to the home page; "Bu tasarımla başla" keeps the sample in the editor.
 const SAMPLE_INVITATION = {
   names: 'Elif & Deniz',
   tagline: 'Birlikte, en sevdiklerimizle',
@@ -837,52 +837,6 @@ const SAMPLE_OTHERS = {
     signature: 'Ailen',
   },
 };
-const SAMPLE_LOOKS = {
-  1: 'orman',
-  zarf: 'orman',
-  kapi: 'kapi-fildisi',
-  perde: 'perde-bordo',
-  pul: 'pul-deniz',
-  kurumsal: 'kart-kobalt',
-  odul: 'kart-grafit',
-  konferans: 'kart-petrol',
-  gala: 'perde-gece',
-  pasta: 'pasta-cilek',
-  fisek: 'fisek-renkli',
-  sato: 'sato-pembe',
-  yaris: 'yaris-kirmizi',
-  orman: 'orman-gelincik',
-  balon: 'altin-siyah',
-  yilbasi: 'yilbasi-cam',
-  halloween: 'halloween-mor',
-  uzay: 'uzay-kirmizi',
-  bebek: 'bebek-pembe',
-  gemi: 'tur-gemi',
-  otobus: 'tur-otobus',
-  sahil: 'tur-sahil',
-  tarih: 'tur-tarih',
-  kis: 'tur-kis',
-  disko: 'disko-renkli',
-  konser: 'konser-mor',
-  tebrik: 'tebrik-cicek',
-  kalp: 'tebrik-kalp',
-  kutlama: 'tebrik-kutlama',
-};
-SAMPLE_OTHERS['yilbasi-gece'] = SAMPLE_OTHERS['yilbasi-cam'];
-SAMPLE_OTHERS['halloween-orman'] = SAMPLE_OTHERS['halloween-mor'];
-SAMPLE_OTHERS['uzay-mavi'] = SAMPLE_OTHERS['uzay-kirmizi'];
-SAMPLE_OTHERS['bebek-mavi'] = SAMPLE_OTHERS['bebek-pembe'];
-SAMPLE_OTHERS['bebek-krem'] = SAMPLE_OTHERS['bebek-pembe'];
-SAMPLE_OTHERS['disko-altin'] = SAMPLE_OTHERS['disko-renkli'];
-SAMPLE_OTHERS['konser-amber'] = SAMPLE_OTHERS['konser-mor'];
-for (const id of Object.keys(SAMPLE_OTHERS)) SAMPLE_LOOKS[id] ??= id;
-function sampleLook() {
-  const name = new URLSearchParams(location.search).get('ornek') || '';
-  return Object.hasOwn(SAMPLE_LOOKS, name) ? SAMPLE_LOOKS[name] : null;
-}
-function isSampleRequest() {
-  return sampleLook() !== null;
-}
 function openSampleInvitation() {
   const set = (id, value) => {
     const field = document.getElementById(id);
@@ -924,8 +878,43 @@ function openSampleInvitation() {
   syncDefaultCovers();
   if (!LumaLooks.find(look)?.opening) LumaLooks.setOpening('envelope');
   LumaLooks.apply(look);
+  document.body.classList.add('sample-open');
+  document.getElementById('sampleBar').hidden = false;
+  previewEditorInvitation();
+}
+// Back to where the visitor chose it: the same page at the same place when they came from there. Links inside the
+// invitation can add steps to the history, so those are skipped as well.
+const sampleDepth = history.length;
+function leaveSampleInvitation() {
+  invitationAudio?.pause();
+  let fromHome = false;
+  try {
+    const from = new URL(document.referrer);
+    fromHome = from.origin === location.origin && /index\.html$|\/$/.test(from.pathname);
+  } catch {}
+  const home = () => location.replace('index.html#invitations');
+  if (!fromHome || sampleDepth < 2) {
+    home();
+    return;
+  }
+  const late = setTimeout(home, 900);
+  addEventListener('pagehide', () => clearTimeout(late), { once: true });
+  history.go(sampleDepth - history.length - 1);
+}
+document.getElementById('sampleClose').onclick = leaveSampleInvitation;
+document.getElementById('sampleUse').onclick = () => {
+  sampleOpen = false;
+  // Someone signed in goes to the looks of their own event.
+  if (hasAdminSession()) {
+    location.href = 'app.html#looks';
+    return;
+  }
+  document.documentElement.classList.remove('sample-loading');
+  document.body.classList.remove('sample-open');
+  document.getElementById('sampleBar').hidden = true;
   try {
     history.replaceState(null, '', location.pathname);
   } catch {}
-  previewEditorInvitation();
-}
+  closeInvitation();
+  scrollTo({ top: 0, behavior: 'instant' });
+};

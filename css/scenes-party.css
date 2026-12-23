@@ -236,6 +236,7 @@
 .trip-ship{--at:50% 10%;--shade:linear-gradient(#0000 46%,#0b1226c7 82%)}
 .trip-bus{--shade:linear-gradient(#0d1a2673,#0d1a2633 34%,#0000 50%)}
 .trip-seaside{--shade:linear-gradient(#04384a59,#04384a26 40%,#0000 55%)}
+@media(min-aspect-ratio:1/1){.trip-seaside{--shade:linear-gradient(90deg,#0000 42%,#04384a4d 64%)}.tour-opening[data-trip=seaside] .ticket{left:69%}.invitation[data-scene=tour][data-trip=seaside] :is(.hero-copy,.party-pin){padding-left:42%}}
 .trip-history{--shade:linear-gradient(#0f264a66,#0f264a26 34%,#0000 48%)}
 .trip-winter{--shade:linear-gradient(#10254a59,#10254a1f 36%,#0000 50%)}
 .trip:has(.trip-photo){--shade:linear-gradient(#0d1a2640,#0000 40%)}
