@@ -41,7 +41,11 @@
 .newyear-opening .party-names{top:max(23svh,130px);font-family:'Playfair Display',Georgia,serif;color:#fdf3dc}
 .bokeh{position:absolute;inset:0;background:radial-gradient(circle at 14% 34%,#ffd68a59 0 5.5vmin,#ffd68a00 6vmin),radial-gradient(circle at 86% 26%,#ffb86b45 0 8vmin,#ffb86b00 8.6vmin),radial-gradient(circle at 70% 52%,#ffe7b03b 0 4vmin,#ffe7b000 4.5vmin),radial-gradient(circle at 24% 72%,#ff9b7a30 0 7vmin,#ff9b7a00 7.6vmin),radial-gradient(circle at 93% 78%,#ffd68a45 0 5vmin,#ffd68a00 5.5vmin),radial-gradient(circle at 50% 18%,#fff1cf2e 0 3.4vmin,#fff1cf00 3.9vmin),radial-gradient(circle at 5% 90%,#ffcf8a33 0 9vmin,#ffcf8a00 9.6vmin)}
 .garland{position:absolute;left:50%;top:-3svh;z-index:2;width:max(128vw,58svh);translate:-50% 0;pointer-events:none;filter:drop-shadow(0 14px 14px #0006)}
-.garland>img{display:block;width:100%}
+.garland-part{position:relative}
+.garland-part>img{display:block;width:100%}
+.garland-part+.garland-part{display:none;position:absolute;top:0;left:-96%;width:100%}
+.garland-part+.garland-right{left:96%}
+@media(min-aspect-ratio:1/1){.garland{width:max(46vw,62svh)}.garland-part+.garland-part{display:block}}
 .garland .bauble{position:absolute;width:var(--s);translate:-50% 0;transform-origin:50% -10%}
 .bauble>img{display:block;width:100%}
 .clock{position:absolute;left:50%;aspect-ratio:1;width:var(--clock);translate:-50% 0}
@@ -182,6 +186,8 @@
 @keyframes liftoff{0%{transform:none}6%{transform:translate(-2px,0)}10%{transform:translate(2px,-1px)}14%{transform:translate(-2px,0)}18%{transform:translate(2px,-1px)}22%{transform:translate(-1px,-2px);animation-timing-function:cubic-bezier(.62,0,.9,.55)}100%{transform:translate(0,-125svh)}}
 @keyframes float{from{translate:0 -6px}to{translate:0 8px}}
 
+@media(min-aspect-ratio:1/1){.moon-ground{width:110vw;bottom:auto;top:54svh}.space-stage .planet-satur{right:6vw}.space-stage .planet-moon{left:6vw}}
+
 /* ---- Baby shower ---- */
 .baby-opening{--off:2.5s;--sky:#f6cfcb;--sky2:#fdeee6;color:#7a3f45;background:linear-gradient(var(--sky),var(--sky2) 72%)}
 .baby-opening[data-kind=mavi]{--sky:#9fc6e6;--sky2:#eaf4fa;color:#24476b}
@@ -193,7 +199,7 @@
 .cloud-bank{position:absolute;inset:0;pointer-events:none}
 .cloud{position:absolute;width:calc(var(--s)*min(1vw,.8svh));translate:-50% -50%}
 .cloud img{display:block;width:100%;filter:brightness(1.05)}
-@media(min-aspect-ratio:1/1){.cloud-front .cloud,.cloud-low .cloud{width:calc(var(--s)*.62vw)}}
+@media(min-aspect-ratio:1/1){.cloud-front .cloud,.cloud-low .cloud{width:calc(var(--s)*.44vw)}.baby-opening .air-balloon,.baby-stage .air-balloon.air-balloon{--balloon:36svh;bottom:12svh}}
 .invitation[data-scene=baby]{--serif:'Playfair Display',Georgia,serif}
 .invitation[data-scene=baby] .invite-hero{background:linear-gradient(var(--sky,#f6cfcb),var(--invite-background) 88%)}
 .invitation[data-scene=baby]{--sky:#f6cfcb}.invitation[data-scene=baby][data-kind=mavi]{--sky:#a9cde9}.invitation[data-scene=baby][data-kind=krem]{--sky:#ecdab4}
@@ -285,7 +291,7 @@
 .invitation[data-scene=tour] .party-pin h2{max-width:14ch}
 .invitation[data-scene=tour]:is([data-trip=seaside],[data-trip=history]) .party-pin h2{color:#fff;text-shadow:0 1px 20px #0b2a4080}
 .invitation[data-scene=tour]:not([data-trip=seaside],[data-trip=history]) .party-pin h2{text-shadow:0 1px 18px #ffffff80}
-@media(min-aspect-ratio:5/4){.ship{width:min(66vw,96svh)}.temple{width:max(100vw,120svh)}.peaks{width:max(100vw,150svh);bottom:16svh}.cabin{width:15svh}}
+@media(min-aspect-ratio:5/4){.ship{width:min(66vw,96svh)}.temple{width:max(100vw,120svh);bottom:calc(-1*max(0px,100vw*.555 - 74svh))}.trip-history .column{display:none}.beach{bottom:auto;top:calc(-1*max(0px,100vw*.62 - 78svh))}.parasol{bottom:auto;top:calc(100vw*.62 - 78svh + 40svh);width:50svh}.peaks{width:max(100vw,150svh);bottom:16svh}.cabin{width:15svh}}
 @media(prefers-reduced-motion:no-preference){
 .roll:not(.roll-firs){animation:roll var(--time) linear infinite}
 .bus-wheel{animation:wheel 1.6s linear infinite}

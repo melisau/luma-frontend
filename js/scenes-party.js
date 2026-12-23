@@ -55,9 +55,9 @@
   const newYearKind = appearance => closest(appearance, { yesil: '#1F4A36', gece: '#16244A' });
   const BAUBLES = { yesil: ['kirmizi', 'altin', 'gumus'], gece: ['lacivert', 'gumus', 'altin'] };
   const bauble = (color, style) => styled(make('bauble', pic(`bauble-${color}`)), style);
-  const garland = kind =>
+  const garlandPart = (kind, side = '') =>
     make(
-      'garland',
+      `garland-part ${side}`.trim(),
       pic('pine'),
       ...[
         [9, 30, 15, 0],
@@ -69,6 +69,14 @@
       ].map(([x, y, size, color], index) =>
         bauble(BAUBLES[kind][color], `left:${x}%;top:${y}%;--s:${size}%;--i:${index}`),
       ),
+    );
+  // The two outer parts are shown only on a wide screen, where one branch is not long enough.
+  const garland = kind =>
+    make(
+      'garland',
+      garlandPart(kind),
+      garlandPart(kind, 'garland-left'),
+      garlandPart(kind, 'garland-right'),
     );
   const clock = () =>
     make('clock', pic('dial'), pic('hour', 'clock-hour'), pic('minute', 'clock-minute'));
