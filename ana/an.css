@@ -6,20 +6,21 @@ body{--berry:#7d1035;--sun:#ffbe2e;--sky:#1d4fc4;--leaf:#1f3a16;--ink:#2a1119;--
 .split-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px;padding:clamp(40px,5vw,72px) max(var(--edge),calc((100vw - var(--wide))/2)) clamp(40px,5vw,72px) clamp(32px,5vw,80px)}
 .split-flip .split-copy{padding-inline:max(var(--edge),calc((100vw - var(--wide))/2)) clamp(32px,5vw,80px)}
 .button{border-radius:99px}.button:focus-visible{border-radius:99px}.button:hover{background:#5f0a27}
-.hero{display:grid;grid-template-columns:minmax(0,59fr) minmax(0,41fr);gap:0;align-items:stretch;padding:0;background:var(--berry);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr);gap:0;align-items:stretch;padding:0;background:var(--berry);color:#fff;min-height:min(700px,calc(100svh - 176px))}
+.hero .split-photo img{object-position:100% 50%}
 .hero .split-copy{justify-content:flex-end;gap:20px}
-.hero h1{font-size:clamp(38px,4.3vw,64px);line-height:1.04;letter-spacing:-.045em}
+.hero h1{font-size:clamp(38px,4vw,60px);line-height:1.04;letter-spacing:-.045em}
 .hero-copy>p{color:#f8d5de}
 .hero .button{background:var(--sun);color:#3a1400}.hero .button:hover{background:#ffd062}
 .hero .button-quiet{background:#ffffff24;color:#fff}.hero .button-quiet:hover{background:#ffffff3b}
 .hero :focus-visible{outline-color:#fff}
-.themes{padding-top:clamp(44px,5vw,72px)}
+.themes{padding-top:clamp(28px,3vw,44px)}
 .theme-tabs{border-radius:99px}.theme-tabs button{border-radius:99px}.theme-tabs button[aria-selected=true]{background:var(--berry);color:#fff;box-shadow:none}
 .rail-buttons button{border-radius:50%}
 .moment{margin-top:clamp(64px,8vw,112px);padding:0}
 .moment+.moment{margin-top:0}
 .split h2{font-size:clamp(32px,3.9vw,56px);line-height:1.06;letter-spacing:-.04em}
-.split-copy>p{max-width:44ch}
+.split .feature-copy p{color:inherit;max-width:44ch}
 #guests{background:var(--sun);color:#331800}
 .guest-sample{width:100%;padding:6px 24px;border-radius:24px;color:#2a1119}
 .guest-sample [data-state=yes]{color:#1d6b3d}
