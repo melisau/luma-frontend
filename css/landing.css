@@ -45,7 +45,7 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .split :focus-visible{outline-color:currentColor}
 
 .hero{grid-template-columns:minmax(0,3fr) minmax(0,2fr);min-height:min(700px,calc(100svh - 176px));background:var(--berry);color:#fff}
-.hero .split-photo img{object-position:100% 50%}
+.hero .split-photo{background:var(--berry)}.hero .split-photo img{object-position:100% 50%}
 .hero .split-copy{justify-content:flex-end;padding-left:clamp(28px,3.4vw,52px);padding-right:max(var(--edge),min(calc((100vw - var(--wide))/2),12vw))}
 .hero h1{font-size:clamp(38px,4vw,60px);line-height:1.04;letter-spacing:-.045em}
 .hero p{color:#f8d5de;font-size:18px}
@@ -147,7 +147,7 @@ details p{max-width:60ch;margin:4px 40px 10px 0;color:var(--muted)}
   .site-header nav,.header-cta{display:none}.menu-toggle{display:grid}
   .split{grid-template-columns:minmax(0,1fr);min-height:0}
   .split-photo{aspect-ratio:4/3}.hero .split-photo{aspect-ratio:1;max-height:56svh;width:100%}
-  .split-copy,.split-photos .split-copy{padding:36px var(--edge) 48px}.split-photos .split-photo{order:-1}
+  .split-copy,:is(.hero,.split-photos) .split-copy{padding:36px var(--edge) 48px}.split-photos .split-photo{order:-1}
   .closing picture{left:0}.closing img{object-position:60% 50%}
   .closing::before{background:linear-gradient(90deg,#14260de6,#14260db8 34%,#14260d00 66%)}
   .theme-list{grid-auto-columns:clamp(228px,30vw,282px)}
