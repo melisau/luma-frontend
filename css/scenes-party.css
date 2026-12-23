@@ -242,7 +242,7 @@
 .roll-far{--tile:calc(var(--u)*30);--high:.155;--low:calc(var(--u)*5 + 5svh);--time:150s;background-image:url('/assets/images/opening/party/far.webp');opacity:.9}
 .roll-near{--tile:calc(var(--u)*24);--high:.20;--low:calc(var(--u)*3.1 + 5svh);--time:62s;background-image:url('/assets/images/opening/party/near.webp')}
 .roll-road{--tile:calc(var(--u)*24);--high:.085;--low:calc(var(--u)*1.2 + 5svh);--time:15s;background-image:url('/assets/images/opening/party/road.webp')}
-.trip-bus::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--u)*1.25 + 5svh);background:url('/assets/images/opening/party/grass.webp') repeat-x 0 0/calc(var(--u)*24) 100%}
+.trip-bus::after{content:"";--tile:calc(var(--u)*24);position:absolute;left:0;bottom:0;width:calc(100% + var(--tile));height:calc(var(--u)*1.25 + 5svh);background:url('/assets/images/opening/party/grass.webp') repeat-x 0 0/var(--tile) 100%}
 .bus{position:absolute;left:50%;bottom:calc(var(--u)*1.62 + 5svh);width:calc(var(--u)*13.2);translate:-50% 0;transform:translateX(calc(var(--go,var(--cover,0))*10vw - 3vw))}
 .bus>img{display:block;width:100%}
 .bus>.bus-wheel{position:absolute;width:7.9%;top:74.2%;left:26.9%;translate:-50% -50%}
@@ -298,6 +298,7 @@
 @media(min-aspect-ratio:5/4){.ship{width:min(66vw,96svh)}.temple{width:max(100vw,120svh);bottom:calc(-1*max(0px,100vw*.555 - 74svh))}.trip-history .column{display:none}.beach{bottom:auto;top:-15vw}.parasol{bottom:1svh;width:50svh}.party-pin .ship{left:74%}.party-pin .parasol{left:70%}.invitation[data-scene=baby] .party-pin .air-balloon{left:72%}.peaks{width:max(100vw,150svh);bottom:16svh}.cabin{width:15svh}}
 @media(prefers-reduced-motion:no-preference){
 .roll:not(.roll-firs){animation:roll var(--time) linear infinite}
+.trip-bus::after{animation:roll 15s linear infinite}
 .bus-wheel{animation:wheel 1.6s linear infinite}
 .bus>img:first-child{animation:road .5s ease-in-out infinite alternate}
 .ship img{animation:swell 7s ease-in-out infinite alternate}
