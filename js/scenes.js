@@ -902,6 +902,8 @@ window.LumaScenes = {
       layer = document.createElement('section');
     layer.className = `scene-opening ${scene}-opening`;
     layer.dataset.opening = scene;
+    // It speaks the invitation's language, whatever the editor is set to.
+    layer.dataset.noI18n = '';
     layer.setAttribute('role', 'dialog');
     layer.setAttribute('aria-modal', 'true');
     layer.setAttribute('aria-label', l.dialog);
