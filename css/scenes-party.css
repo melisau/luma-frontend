@@ -263,6 +263,8 @@
 .invitation[data-scene=tour] .detail-grid article{margin:0 0 18px;padding:34px 24px;border-radius:16px;background:var(--invite-background)}
 .invitation[data-scene=tour] .party-pin{padding-top:12svh}
 .invitation[data-scene=tour] .party-pin h2{max-width:14ch}
+.invitation[data-scene=tour]:is([data-trip=ship],[data-trip=bus]) .party-pin{justify-content:flex-end;padding-bottom:max(9svh,54px)}
+.party-pin .trip:has(.trip-photo){--shade:linear-gradient(#0000 52%,#141c24b3 84%)}
 .invitation[data-scene=tour][data-trip] .party-pin h2{color:#fff;text-shadow:0 1px 3px #0006,0 2px 26px #0007}
 @media(min-aspect-ratio:5/4){.invitation[data-scene=baby] .party-pin .air-balloon{left:72%}}
 @media(prefers-reduced-motion:no-preference){
