@@ -98,6 +98,7 @@
 .mist i+i{inset:0 -50%;scale:-1 1;opacity:.8}
 .invitation[data-scene=halloween]{--serif:'Playfair Display',Georgia,serif;background:var(--invite-background)}
 .invitation[data-scene=halloween] .invite-hero{background:radial-gradient(80vmax 60vmax at 50% 30%,color-mix(in srgb,var(--invite-background),#6a4ca8 52%),#0000 70%),linear-gradient(var(--invite-background),color-mix(in srgb,var(--invite-background),#4a2f6e 26%) 62%,var(--invite-background))}
+.invitation[data-scene=halloween] .big-moon{top:33svh;left:62%;width:min(44vw,24svh)}
 .halloween-stage .big-moon{transform:translateY(calc(var(--cover,0)*16svh))}
 .invitation[data-scene=halloween] .hero-copy{padding-top:max(14svh,90px)}
 .invitation[data-scene=halloween] .hero-copy>*{text-shadow:0 1px 3px var(--invite-background),0 0 26px var(--invite-background),0 0 10px var(--invite-background)}
